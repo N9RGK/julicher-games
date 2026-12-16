@@ -1,0 +1,201 @@
+# Network games: the Meetpoint relay
+
+games.julicher.net runs **Meetpoint**, a small relay that lets players of the same game find each other and
+exchange messages. It is not a game server: it never looks inside your game's data. Your game decides what
+the messages mean, who is in charge, and how the game is kept in step.
+
+What it gives you:
+
+- **Rooms.** One player hosts a room. Others see it in a list, or join with a six-letter code.
+- **A relay.** Every player opens one WebSocket. Binary messages are passed between the players of a room,
+  each stamped with who sent it.
+- **Separation by game and protocol version.** Rooms of your game, at your protocol version, are the only
+  ones your players ever see.
+
+What it does not give you: accounts, saving, matchmaking by skill, reconnecting after a dropped connection,
+or discovery on a local network (do that yourself if you want it; Iron Hills uses UDP broadcast on the LAN
+and the relay over the internet).
+
+The reference implementation is in [`relay/server.mjs`](../relay/server.mjs). It is the same code that runs
+on the site, so you can test against your own copy.
+
+## 1. Connecting
+
+| From | URL |
+|---|---|
+| A browser game served by games.julicher.net | `wss://games.julicher.net/v1/ws?app=<app>&ver=<ver>`. Build it from the page's own address (below), so the same build also works on your local preview. |
+| A desktop or console game | `wss://games.julicher.net/v1/ws?app=<app>&ver=<ver>` (TLS, port 443). |
+| Your own local copy (testing) | `ws://127.0.0.1:3400/v1/ws?app=<app>&ver=<ver>`, or through the preview server: `ws://localhost:8080/v1/ws?...` |
+
+In a browser:
+
+```js
+const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+const ws = new WebSocket(`${proto}//${location.host}/v1/ws?app=my-game&ver=1`);
+ws.binaryType = 'arraybuffer';
+```
+
+The site's Content-Security-Policy allows WebSockets to any host, but `fetch`/XHR only to the page's own
+origin, so use the WebSocket (or the same-origin HTTP list below) for everything.
+
+Desktop clients need a WebSocket library (for example libwebsockets, IXWebSocket, websocketpp, Python
+`websockets`, Go `nhooyr.io/websocket`, Rust `tungstenite`). Use TLS (`wss://`, port 443).
+Plain `ws://games.julicher.net:80/v1/ws` also works today, which helps on systems without TLS, but it is not
+guaranteed to stay available. No `Origin` header or authentication is needed.
+
+**Parameters**
+
+- `app`: your game's network id, 3 to 32 characters of `a-z 0-9 -`. Use your game's id from `game.json`
+  and declare it there (`network.app`). Two games must never share an app id.
+- `ver`: your protocol version, 1 to 16 characters of `A-Z a-z 0-9 . -`. **Change it whenever your
+  messages or rules change** in a way old builds would not understand. Players on different versions never
+  see each other's rooms, so an old download can't join a new game and fall out of step. Use something like
+  `dev` while developing, so test rooms never appear to real players.
+
+A bad `app` or `ver` gets `400 Bad Request` and no WebSocket.
+
+## 2. Messages
+
+Over the WebSocket, **text frames are JSON control messages** and **binary frames are game data**.
+
+### Control messages you send
+
+| Message | Who | What it does |
+|---|---|---|
+| `{"t":"list"}` | anyone | Asks for the open rooms. Reply: `rooms`. |
+| `{"t":"host","name":"BOB'S GAME","max":8,"public":true,"info":{...}}` | anyone | Opens a room with you as host (peer 0). `name` up to 32 characters; `max` players 2 to 32 (default 8); `public:false` hides it from the list so only the code finds it; `info` is any JSON object up to 512 bytes, shown in the list. Reply: `hosted`. If you were in a room you leave it first. |
+| `{"t":"join","room":"<room id>","name":"ALICE"}` or `{"t":"join","code":"KQ7M2X","name":"ALICE"}` | anyone | Joins by room id (from the list) or by code (case-insensitive). Reply: `welcome`, or `error`. |
+| `{"t":"info","info":{...}}` | host | Replaces the room's info. Everyone in the room gets it; the list shows it. |
+| `{"t":"lock","locked":true}` | host | Locks the room (game under way): it leaves the list and nobody else can join. `"locked":false` opens it again. |
+| `{"t":"kick","id":3}` | host | Removes a player; they get `closed` with `why:"kicked"`. |
+| `{"t":"leave"}` | anyone | Leaves the room. If the host leaves, the room closes for everyone. |
+| `{"t":"ping"}` | anyone | Reply: `{"t":"pong"}`. Optional; the server keeps the connection alive itself. |
+
+### Control messages you receive
+
+| Message | When |
+|---|---|
+| `{"t":"rooms","rooms":[{"room","code","name","players","max","info","age"}]}` | Reply to `list`. `code` is present only for public rooms; `age` is seconds since the room opened. Locked rooms are not listed. At most 200 rooms. |
+| `{"t":"hosted","room","code","you":0}` | Your room is open. Show the code so friends can type it. |
+| `{"t":"welcome","you","host":0,"room","code","peers":[{"id","name"}],"info"}` | You joined. `you` is your peer id (1 to 254); `peers` lists who was already there, host included. |
+| `{"t":"join","id","name"}` | Someone joined your room. |
+| `{"t":"leave","id"}` | Someone left (or was kicked, or their connection dropped). |
+| `{"t":"info","info"}` | The host changed the room's info. |
+| `{"t":"closed","why"}` | You are no longer in a room. `why`: `"host left"`, `"kicked"`, `"idle"`, `"too old"`. |
+| `{"t":"error","code"}` | Something you asked for failed (codes below). Your connection stays open. |
+
+Error codes: `bad-request` (malformed or too big), `no-room` (no such room for this app and version),
+`full`, `locked`, `not-host` (a host-only message from a non-host), `too-many-rooms` (5 open rooms from one
+address), `too-fast` (rate limit; the message was dropped).
+
+### Game data (binary frames)
+
+```
+byte 0     to:   the peer id to deliver to, or 255 for everyone else in the room
+byte 1     from: filled in by the server with the sender's peer id (whatever you put there is replaced)
+byte 2...  your payload, up to 2 MB
+```
+
+- Peer ids are 0 (the host) and 1 to 254 for joiners, in the order they joined; ids are not reused.
+- A frame to 255 goes to every other player in the room; a frame to a peer id goes to that peer only, if
+  they are still there (otherwise it is dropped silently).
+- Because the server writes `from`, a player can't pretend to be someone else. It can still send you
+  anything, so check what you receive.
+- Frames between any two peers arrive in the order they were sent (one WebSocket each, TCP underneath).
+  Frames from different senders have no ordering between them.
+- Nothing is stored: a frame sent to a peer who isn't connected is lost.
+
+## 3. A room's life
+
+1. The host connects and sends `host`. The room appears in `list` (if public) for the same `app` and `ver`.
+2. Players `join` (from the list, or by code). Everyone already there gets `join`; the newcomer gets
+   `welcome` with the list of peers.
+3. When the game starts, the host sends `lock`, so the room leaves the list and can't be joined half-way
+   through. (Lock again, or don't, if your game takes players mid-game.)
+4. Play: binary frames.
+5. The room closes when the host leaves or disconnects, after 10 minutes with no messages if locked (30 if
+   not), or after 12 hours. Everyone left gets `closed`.
+
+The host is just the player who opened the room. If your host's connection drops, the room is gone; to
+carry on, someone must host a new one.
+
+## 4. Limits
+
+| Limit | Value |
+|---|---|
+| Players per room | 32 (and peer ids only go to 254 over a room's life) |
+| Binary frame | 2 MB |
+| Control message | 8 KB; room `info` 512 bytes of JSON |
+| Rate | 200 messages a second per connection, bursts up to 600. Over that, messages are dropped and you get one `too-fast` error. |
+| Rooms per address | 5 open at once |
+| Room lifetime | 12 hours; idle rooms close after 10 minutes (locked) or 30 minutes (open) |
+| Connections | Dead connections are found by WebSocket ping every 30 seconds. Browsers and good libraries answer automatically. |
+
+Send at most a few dozen messages a second per player. Batch small updates into one frame per tick.
+
+## 5. Designing the game's protocol
+
+The relay only moves bytes. Some patterns that work:
+
+- **Host is in charge.** Peer 0 runs the real game; others send their inputs to 0 and show what the host
+  sends back. Simple and cheat-resistant. The host's connection carries the most traffic.
+- **Lockstep / deterministic.** Everyone runs the same simulation from the same inputs and random seed
+  (Iron Hills does this for each shot). Very little traffic, but every machine must compute exactly the
+  same results: avoid uninitialised memory, reading the clock, and floating point that differs between
+  builds. Have the host send a full snapshot now and then (Iron Hills sends one at the start of every turn),
+  so any drift is corrected.
+- **Put a type byte first** in your payload, and a version number in your first hello message, even though
+  `ver` already separates protocols.
+- **Expect anything.** A frame may be short, garbled or hostile. Check lengths and ranges before using them.
+- **Handle `leave` and `closed`.** Players drop out; hand their part to the computer, or end the game cleanly.
+- **Mind the order of events.** A joiner may send its hello before the host's code has noticed `join`
+  arrive. Buffer frames from peers you haven't set up yet rather than dropping them.
+- **Don't hammer.** Aim (say) 10 to 30 updates a second, and send snapshots only when needed.
+
+## 6. Listing rooms over HTTP
+
+`GET /v1/apps/<app>/<ver>/rooms` returns the same array as `rooms`, as JSON (`Cache-Control: no-store`,
+`Access-Control-Allow-Origin: *`). Handy for showing a lobby before opening a WebSocket.
+`GET /v1/health` returns `ok`.
+
+## 7. Testing
+
+Run your own relay and the site preview (see the main README):
+
+```sh
+cd relay && npm install && npm start        # the relay on port 3400
+node tools/preview.mjs path/to/web-build my-game   # http://localhost:8080/play/my-game/, relay at /v1/
+```
+
+- Point desktop builds at `ws://127.0.0.1:3400/v1/ws` (make the relay address a setting or an environment
+  variable in your game).
+- `cd relay && npm test` exercises every message type against a local copy.
+- Test with two or more instances, including one in a browser if you have a browser build.
+- **Don't run automated tests or bots against games.julicher.net.** Real people play there; an automated
+  "join the first room" test can walk into their game. Use a local relay, or at least `ver=dev`.
+
+## 8. A small client in JavaScript
+
+[`examples/meetpoint-demo/meetpoint.js`](../examples/meetpoint-demo/meetpoint.js) is a complete client in
+about 80 lines (browser, or Node 22 and later). The demo page next to it hosts, lists, joins and chats.
+
+```js
+import { Meetpoint } from './meetpoint.js';
+const mp = new Meetpoint({ app: 'my-game', ver: '1' });     // URL from the page's address by default
+await mp.connect();
+mp.on('join', m => console.log(`${m.name} joined as ${m.id}`));
+mp.on('data', (from, bytes) => console.log(`from ${from}:`, bytes));
+const { code } = await mp.host({ name: "BOB'S GAME", max: 4 });
+mp.send(255, new Uint8Array([1, 2, 3]));                   // to everyone else
+```
+
+## 9. Declaring it
+
+In your `game.json`:
+
+```json
+"network": { "app": "my-game", "versions": ["3"] }
+```
+
+`app` must match the `app=` you connect with, and is normally your game's id. `versions` lists the protocol
+versions the release speaks, for the record (the relay accepts any version string).

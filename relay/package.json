@@ -1,0 +1,9 @@
+{
+  "name": "meetpoint",
+  "version": "1.0.0",
+  "description": "Rendezvous and relay for network games: lobbies, join codes, message relay over WebSocket",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs", "test": "node test.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}

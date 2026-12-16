@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetpoint demo</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; background: #15171d; color: #e8e9ee; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  input, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #3a3f4c; background: #22252f; color: inherit; }
+  button { cursor: pointer; min-height: 44px; }
+  #rooms button { display: block; width: 100%; text-align: left; margin: 4px 0; }
+  #log { background: #0e0f13; border-radius: 8px; padding: 10px; height: 260px; overflow-y: auto; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 120px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Meetpoint demo</h1>
+<p>Host a room, or join one from the list or by its code, then chat. Open this page twice to try it.</p>
+<div class="row"><input id="name" placeholder="Your name" maxlength="32"></div>
+<div id="lobby">
+  <div class="row"><button id="host">Host a room</button><button id="refresh">Refresh list</button></div>
+  <div class="row"><input id="code" placeholder="Join code" maxlength="6"><button id="joincode">Join</button></div>
+  <div id="rooms"></div>
+</div>
+<div id="room" hidden>
+  <p id="status"></p>
+  <div id="log"></div>
+  <div class="row"><input id="msg" placeholder="Say something"><button id="send">Send</button><button id="leave">Leave</button></div>
+</div>
+<script type="module">
+import { Meetpoint } from './meetpoint.js';
+
+const $ = id => document.getElementById(id);
+const log = s => { $('log').textContent += s + '\n'; $('log').scrollTop = 1e9; };
+const name = () => $('name').value.trim() || 'PLAYER';
+// ver "dev" keeps test rooms apart from real ones; a real game uses its own app id and protocol version
+const mp = new Meetpoint({ app: 'meetpoint-demo', ver: 'dev' });
+
+function inRoom(text) {
+  $('lobby').hidden = true; $('room').hidden = false;
+  $('status').textContent = text; $('log').textContent = '';
+}
+function toLobby(why) {
+  $('lobby').hidden = false; $('room').hidden = true;
+  if (why) alertLine(why);
+  refresh();
+}
+function alertLine(s) { $('rooms').textContent = s; setTimeout(refresh, 1500); }
+
+async function refresh() {
+  const rooms = await mp.list();
+  $('rooms').replaceChildren(...(rooms.length ? rooms.map(r => {
+    const b = document.createElement('button');
+    b.textContent = `${r.name}  (${r.players}/${r.max})  code ${r.code}`;
+    b.onclick = () => join({ room: r.room });
+    return b;
+  }) : [Object.assign(document.createElement('p'), { textContent: 'No open rooms.' })]));
+}
+async function join(where) {
+  try {
+    const w = await mp.join({ ...where, name: name() });
+    inRoom(`In ${w.code} as player ${w.you}. With: ${w.peers.map(p => p.name).join(', ')}`);
+  } catch (e) { alertLine(`Could not join: ${e.code}`); }
+}
+
+$('host').onclick = async () => {
+  try {
+    const h = await mp.host({ name: `${name()}'S ROOM`.toUpperCase(), max: 8 });
+    inRoom(`Hosting. Code: ${h.code}`);
+  } catch (e) { alertLine(`Could not host: ${e.code}`); }
+};
+$('refresh').onclick = refresh;
+$('joincode').onclick = () => join({ code: $('code').value.trim() });
+$('send').onclick = () => {
+  const text = $('msg').value; if (!text) return;
+  mp.send(255, text); log(`me: ${text}`); $('msg').value = '';
+};
+$('msg').onkeydown = e => { if (e.key === 'Enter') $('send').onclick(); };
+$('leave').onclick = () => { mp.leave(); toLobby(); };
+
+mp.on('join', m => log(`* ${m.name} joined (player ${m.id})`));
+mp.on('leave', m => log(`* player ${m.id} left`));
+mp.on('closed', m => toLobby(`The room closed: ${m.why}`));
+mp.on('data', (from, bytes) => log(`${mp.peers.get(from) ?? from}: ${new TextDecoder().decode(bytes)}`));
+mp.on('disconnected', () => { $('rooms').textContent = 'Lost the connection to the relay. Reload the page.'; });
+
+mp.connect().then(refresh, () => { $('rooms').textContent = 'Could not reach the relay.'; });
+</script>
+</body>
+</html>

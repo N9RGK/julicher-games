@@ -1,0 +1,24 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every game.json, download and verify its files
+        run: node tools/validate.mjs --fetch
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test
+        working-directory: relay
