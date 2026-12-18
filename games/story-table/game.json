@@ -1,0 +1,23 @@
+{
+  "id": "story-table",
+  "name": "Story Table",
+  "blurb": "A silly party adventure for kids, run by a grown-up Game Master. The GM tells the story; the heroes explore dungeons, smash barrels, solve puzzles and bonk monsters together on their own screens. Everything is read out loud.",
+  "image": "story-table.jpg",
+  "authors": [
+    "Dan Julicher"
+  ],
+  "contact": "github:N9RGK",
+  "source": "https://github.com/N9RGK/story-table",
+  "license": "MIT",
+  "play": {
+    "url": "https://github.com/N9RGK/story-table/releases/download/0.1/story-table-web.zip",
+    "size": 135058,
+    "sha256": "30105b3033dcc61e3be8792628ca81f25bff4b48f54371d05879f2a543a122c6"
+  },
+  "network": {
+    "app": "story-table",
+    "versions": [
+      "1"
+    ]
+  }
+}
