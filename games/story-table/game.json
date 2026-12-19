@@ -10,9 +10,9 @@
   "source": "https://github.com/N9RGK/story-table",
   "license": "MIT",
   "play": {
-    "url": "https://github.com/N9RGK/story-table/releases/download/v0.2.0/story-table-web.zip",
-    "size": 151035,
-    "sha256": "ab74195c2b1d10c125bf82a330691b2cd92b473675fa86610a442b3bc195296a"
+    "url": "https://github.com/N9RGK/story-table/releases/download/v0.3.0/story-table-web.zip",
+    "size": 158621,
+    "sha256": "e5caa13e175accea7b0f8f56122c310c8e6fa1a52176b016b6dbd99e272ba94f"
   },
   "network": {
     "app": "story-table",
