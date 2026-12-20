@@ -63,13 +63,16 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 | Message | Who | What it does |
 |---|---|---|
 | `{"t":"list"}` | anyone | Asks for the open rooms. Reply: `rooms`. |
-| `{"t":"host","name":"BOB'S GAME","max":8,"public":true,"info":{...}}` | anyone | Opens a room with you as host (peer 0). `name` up to 32 characters; `max` players 2 to 32 (default 8); `public:false` hides it from the list so only the code finds it; `info` is any JSON object up to 512 bytes, shown in the list. Reply: `hosted`. If you were in a room you leave it first. |
-| `{"t":"join","room":"<room id>","name":"ALICE"}` or `{"t":"join","code":"KQ7M2X","name":"ALICE"}` | anyone | Joins by room id (from the list) or by code (case-insensitive). Reply: `welcome`, or `error`. |
+| `{"t":"host","name":"BOB'S GAME","max":8,"public":true,"info":{...},"game":{"id":"...","key":"..."}}` | anyone | Opens a room with you as host (peer 0). `name` up to 32 characters; `max` players 2 to 32 (default 8); `public:false` hides it from the list so only the code finds it; `info` is any JSON object up to 512 bytes, shown in the list; `game` (optional) names the game in the relay's ledger, so it can be found again after everyone drops (section 3). Reply: `hosted`, or `error` with `taken` or `game-live`. If you were in a room you leave it first. |
+| `{"t":"join","room":"<room id>","name":"ALICE"}` or `{"t":"join","code":"KQ7M2X","name":"ALICE"}` | anyone | Joins by room id (from the list) or by code (case-insensitive). Reply: `welcome`, or `error` (`away`: the game behind that code has lost all its players for now; try again shortly). |
+| `{"t":"find","game":{"id":"...","key":"..."}}` | anyone | Asks the ledger about a game. Reply: `found`. |
 | `{"t":"info","info":{...}}` | host | Replaces the room's info. Everyone in the room gets it; the list shows it. |
 | `{"t":"lock","locked":true}` | host | Locks the room (game under way): it leaves the list and nobody else can join. `"locked":false` opens it again. |
 | `{"t":"kick","id":3}` | host | Removes a player; they get `closed` with `why:"kicked"`. |
-| `{"t":"leave"}` | anyone | Leaves the room. If the host leaves, the room closes for everyone. |
-| `{"t":"ping"}` | anyone | Reply: `{"t":"pong"}`. Optional; the server keeps the connection alive itself. |
+| `{"t":"give","id":2}` | host | Makes that player the room's host. Everyone gets `owner` with `why:"given"`; you stay in the room as a player. |
+| `{"t":"leave"}` | anyone | Leaves the room. If the host leaves, the player with the lowest id still there becomes host (`owner`, `why:"left"`). The room closes when its last player leaves. |
+| `{"t":"ping","ts":123}` | anyone | Reply: `{"t":"pong","ts":123}` (`ts` is optional and comes back as sent: use it to time the round trip). The server keeps the connection alive itself. |
+| `{"t":"tm",...}` | anyone | Optional telemetry: how your machine and link are doing (below). No reply. |
 
 ### Control messages you receive
 
@@ -77,16 +80,21 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 |---|---|
 | `{"t":"rooms","rooms":[{"room","code","name","players","max","info","age"}]}` | Reply to `list`. `code` is present only for public rooms; `age` is seconds since the room opened. Locked rooms are not listed. At most 200 rooms. |
 | `{"t":"hosted","room","code","you":0}` | Your room is open. Show the code so friends can type it. |
-| `{"t":"welcome","you","host":0,"room","code","peers":[{"id","name"}],"info"}` | You joined. `you` is your peer id (1 to 254); `peers` lists who was already there, host included. |
+| `{"t":"welcome","you","host","room","code","peers":[{"id","name"}],"info"}` | You joined. `you` is your peer id (1 to 254); `host` is the current host's peer id; `peers` lists who was already there, host included. |
 | `{"t":"join","id","name"}` | Someone joined your room. |
 | `{"t":"leave","id"}` | Someone left (or was kicked, or their connection dropped). |
 | `{"t":"info","info"}` | The host changed the room's info. |
-| `{"t":"closed","why"}` | You are no longer in a room. `why`: `"host left"`, `"kicked"`, `"idle"`, `"too old"`. |
+| `{"t":"owner","id","was","why"}` | The room has a new host, `id`, who may now send the host's messages. `why`: `"left"` (the host left; sent before their `leave`) or `"given"`. |
+| `{"t":"perf","scores":[{"id","score"}]}` | To the host, every few seconds, once players send telemetry: how fit each player's machine and link are to host, lower being better. A game can use it to `give` the room to a better host. |
+| `{"t":"found","state","room","code","players"}` | Reply to `find`. `state`: `"live"` (a room is open: join it by `room` or `code`), `"away"` (all its players dropped a moment ago; the first to `host` it again gets its old `code`), or `"none"`. |
+| `{"t":"closed","why"}` | You are no longer in a room. `why`: `"kicked"`, `"idle"`, `"too old"`. |
 | `{"t":"error","code"}` | Something you asked for failed (codes below). Your connection stays open. |
 
 Error codes: `bad-request` (malformed or too big), `no-room` (no such room for this app and version),
-`full`, `locked`, `not-host` (a host-only message from a non-host), `too-many-rooms` (5 open rooms from one
-address), `too-fast` (rate limit; the message was dropped).
+`away` (see `join`), `full`, `locked`, `not-host` (a host-only message from a non-host), `too-many-rooms` (5 open
+rooms from one address), `too-fast` (rate limit; the message was dropped), `taken` (that game id belongs to
+another key), `game-live` (that game already has an open room; the error carries its `room` id and its `join`
+code, so join it instead).
 
 ### Game data (binary frames)
 
@@ -96,7 +104,8 @@ byte 1     from: filled in by the server with the sender's peer id (whatever you
 byte 2...  your payload, up to 2 MB
 ```
 
-- Peer ids are 0 (the host) and 1 to 254 for joiners, in the order they joined; ids are not reused.
+- Peer ids are 0 (the player who opened the room) and 1 to 254 for joiners, in the order they joined; ids are
+  not reused. The host can change (`owner`), so don't assume the host is 0.
 - A frame to 255 goes to every other player in the room; a frame to a peer id goes to that peer only, if
   they are still there (otherwise it is dropped silently).
 - Because the server writes `from`, a player can't pretend to be someone else. It can still send you
@@ -113,11 +122,23 @@ byte 2...  your payload, up to 2 MB
 3. When the game starts, the host sends `lock`, so the room leaves the list and can't be joined half-way
    through. (Lock again, or don't, if your game takes players mid-game.)
 4. Play: binary frames.
-5. The room closes when the host leaves or disconnects, after 10 minutes with no messages if locked (30 if
-   not), or after 12 hours. Everyone left gets `closed`.
+5. If the host leaves or drops, the player with the lowest id becomes host (`owner`). The room closes when its
+   last player leaves, after 10 minutes with no messages if locked (30 if not), or after 12 hours.
 
-The host is just the player who opened the room. If your host's connection drops, the room is gone; to
-carry on, someone must host a new one.
+**Getting a game back after everyone drops.** If all the players lose their connections at once (the relay's
+own internet link dropping, say), the room closes. A game that sent `game` with `host` is kept in the relay's
+ledger for 3 minutes after its last activity: no game state, only that it exists, its join code and its
+players. Joining its code meanwhile answers `away`. The first player to `host` it again, with the same
+`game` id and key, gets the old join code back, so everyone else's join by code works again; anyone else who
+tries to host it gets `game-live`, with the room to join instead. Make `id` unique to the game and `key` a
+random secret that only its players know (your game's own sync is a good place to share it).
+
+**Telemetry.** A game may send `{"t":"tm",...}` every few seconds (at most one every 2 seconds is kept) with
+any of: `sim` and `draw` (`[p50, p95]` milliseconds for a game step and a picture), `fps`, `rtt` (your own
+measured round trip, ms), `q` (bytes waiting to be sent), `up`, `down`, `lan` (bytes per second), `rc`
+(reconnects), `host` (true if you host), `plat`, `build` and `turn`. The relay keeps it for 30 days to
+show how games and links perform, with each player's name but never an address (a player's network is kept
+only as a salted hash). It also uses the latest report to score who should host (`perf`).
 
 ## 4. Limits
 
@@ -129,7 +150,8 @@ carry on, someone must host a new one.
 | Rate | 200 messages a second per connection, bursts up to 600. Over that, messages are dropped and you get one `too-fast` error. |
 | Rooms per address | 5 open at once |
 | Room lifetime | 12 hours; idle rooms close after 10 minutes (locked) or 30 minutes (open) |
-| Connections | Dead connections are found by WebSocket ping every 30 seconds. Browsers and good libraries answer automatically. |
+| Connections | Dead connections are found by WebSocket ping every 10 seconds (one missed ping and the connection is closed, so within 20 seconds). Browsers and good libraries answer automatically. |
+| Ledger | A game named with `game` is remembered for 3 minutes after its last message |
 
 Send at most a few dozen messages a second per player. Batch small updates into one frame per tick.
 
