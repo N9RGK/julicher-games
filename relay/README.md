@@ -11,3 +11,6 @@ npm test                # starts its own copy on port 3499 and checks every mess
 
 Then point your game at `ws://127.0.0.1:3400/v1/ws?app=<app>&ver=<ver>`, or serve your browser build with
 `node ../tools/preview.mjs <folder> <id>`, which passes `/v1/` through to it.
+
+Options (environment): `TELEMETRY_DIR=<folder>` keeps what games report (`tm`, see the docs) as one JSON-lines
+file a day; `PROBES=on` also measures the machine's own internet link and Cloudflare tunnel, as the live relay does.
