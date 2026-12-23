@@ -113,13 +113,15 @@ export function createTelemetry({ dir, probes, now = Date.now }) {
 
   // A player's fitness to host: lower is better. Their round trip to the relay counts once (every message the host
   // settles crosses it), their slowest frames twice (a slow host holds up every turn), and a backlog of unsent
-  // data is taken as an upload too slow for the game.
+  // data is taken as an upload too slow for the game. No pictures at all: its window is out of sight, and the
+  // browser may put it to sleep.
   function score(ws) {
     const r = ws.tm?.report;
     if (!r || now() - ws.tm.reportAt > 3 * STEP_MS || ws.tm.rttAvg === undefined) return undefined;
     const frame = (r.sim?.[1] ?? 0) + (r.draw?.[1] ?? 0);
     const backlog = (r.q ?? 0) > 64 * 1024 ? 250 : 0;
-    return Math.round(ws.tm.rttAvg + 2 * frame + backlog);
+    const outOfSight = r.fps === 0 ? 1000 : 0;
+    return Math.round(ws.tm.rttAvg + 2 * frame + backlog + outOfSight);
   }
   function scores(room) {
     const out = [];
