@@ -10,7 +10,9 @@
 //
 // Over the WebSocket, text frames are JSON control messages and binary frames are game data:
 //   -> {"t":"list"}                                    <- {"t":"rooms","rooms":[{room,code,name,players,max,info}]}
-//   -> {"t":"host","name","max","public","info","game"} <- {"t":"hosted","room","code","you":0}
+//   -> {"t":"host","name","max","public","info","game","quiet"} <- {"t":"hosted","room","code","you":0}
+//        quiet: ms, optional: an owner who sends nothing for this long, while another player still does, loses the
+//        room to that player. (A sleeping game keeps its socket: the browser or system answers the pings for it.)
 //        game: {id,key}, optional: the game's identity in the ledger (ledger.mjs). Hosting a game the ledger still
 //        remembers, with its key, gives the room the game's old join code; error game-live (with the live room's
 //        id as room and its join code as join) if that game has a live room already.
@@ -22,7 +24,8 @@
 //   -> {"t":"tm",...}                telemetry: how this player's machine and link are doing (telemetry.mjs)
 //   <- {"t":"join","id","name"}   <- {"t":"leave","id"}   <- {"t":"info","info"}   <- {"t":"closed","why"}
 //   <- {"t":"owner","id","was","why"}  the room has a new owner, who may use the owner's messages. why "left": the owner
-//                                 left and the lowest id still in it took over (sent before that "leave"); why "given".
+//                                 left and the lowest id still in it took over (sent before that "leave"); why "given";
+//                                 why "quiet": the owner is still in the room but went silent (see host, quiet).
 //   <- {"t":"perf","scores":[{id,score}]}   to the owner, every few seconds: each player's fitness to host (lower is better)
 //   <- {"t":"error","code"}       codes: bad-request, no-room, away (the game's players are all gone for now: try
 //                                 again), full, locked, not-host, too-many-rooms, too-fast, taken, game-live
@@ -49,8 +52,12 @@ const LIMIT = {
   lifeMs: 12 * 3600e3,    // any room closes
   list: 200,              // rooms returned by a list
   info: 512,              // bytes of room info
+  quietMin: Number(process.env.QUIET_MIN_MS) || 3000,   // the shortest silence that may cost an owner the room
 };
-const PING_MS = Number(process.env.PING_MS) || 10e3;   // a socket that misses one ping is dropped, so a dead one goes within 20 s
+const PING_MS = Number(process.env.PING_MS) || 10e3;
+const MISSED_PINGS = 2;       // in a row, and the socket is dropped: a short outage is left to TCP to mend
+const GAME_ASLEEP_MS = Number(process.env.GAME_ASLEEP_MS) || 5000;
+const STEADY_MS = 2000;       // how long a player must have been talking again to be trusted with the room
 const PERF_MS = Number(process.env.PERF_MS) || 10e3;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DASH_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), 'dash');
@@ -120,6 +127,32 @@ function changeOwner(r, id, why) {
   log('room owner', r.key, r.code, was, '->', id, why);
   tm.event({ t: 'owner', app: r.key, room: r.code, was, id, why });
 }
+const quietFor = ws => Date.now() - ws.heard;
+function hear(ws) {
+  const now = Date.now();
+  if (now - ws.heard > STEADY_MS + 1000) ws.talkingSince = now;
+  ws.heard = now;
+}
+function someoneAwake(r) {
+  const awake = [...r.peers].filter(([id, ws]) => id !== r.owner && quietFor(ws) < r.quietMs && Date.now() - ws.talkingSince >= STEADY_MS);
+  const [id] = awake.find(([, ws]) => !ws.name?.startsWith('~')) ?? awake[0] ?? [];
+  return id;
+}
+function relieveSleepingOwners() {
+  for (const r of rooms.values()) {
+    if (!r.quietMs || quietFor(r.peers.get(r.owner)) < r.quietMs) continue;
+    const id = someoneAwake(r);
+    if (id !== undefined) changeOwner(r, id, 'quiet');
+  }
+}
+const everyoneAsleep = r => r.quietMs > 0 && [...r.peers.values()].every(ws => quietFor(ws) > GAME_ASLEEP_MS);
+function nextPeerId(r) {                // in joining order; past 254, round again through the ids nobody holds
+  for (let tries = 0; tries < 254; tries++) {
+    const id = r.next;
+    r.next = r.next % 254 + 1;
+    if (!r.peers.has(id)) return id;
+  }
+}
 function leaveRoom(ws, why = 'left') {
   const r = ws.room;
   if (!r) return;
@@ -141,7 +174,11 @@ function host(ws, m) {
   if (JSON.stringify(info).length > LIMIT.info) return send(ws, { t: 'error', code: 'bad-request' });
   const game = m.game === undefined ? null : m.game;
   if (game && !okGame(game)) return send(ws, { t: 'error', code: 'bad-request' });
-  const claim = game ? ledger.claim(ws.key, game) : { entry: null };
+  let claim = game ? ledger.claim(ws.key, game) : { entry: null };
+  if (claim.refused === 'game-live' && everyoneAsleep(claim.entry.room)) {
+    closeRoom(claim.entry.room, 'replaced');
+    claim = ledger.claim(ws.key, game);
+  }
   if (claim.refused === 'game-live') return send(ws, { t: 'error', code: 'game-live', room: claim.entry.room.id, join: claim.entry.code });
   if (claim.refused) return send(ws, { t: 'error', code: claim.refused });
   const room = {
@@ -149,6 +186,7 @@ function host(ws, m) {
     name: clean(m.name, 32) || 'GAME', max: Math.max(2, Math.min(LIMIT.players, Number(m.max) || 8)),
     public: m.public !== false, locked: false, info, peers: new Map([[0, ws]]), next: 1, owner: 0,
     born: Date.now(), last: Date.now(), lastPerf: 0,
+    quietMs: m.quiet === undefined ? 0 : Math.max(LIMIT.quietMin, Number(m.quiet) || 0),
   };
   rooms.set(room.id, room); codes.set(room.code, room);
   if (!lobbies.has(ws.key)) lobbies.set(ws.key, new Set());
@@ -166,8 +204,8 @@ function join(ws, m) {
   if (!room && !m.room && ledger.heldCode(code)?.lobby === ws.key) return send(ws, { t: 'error', code: 'away' });
   if (!room || room.key !== ws.key) return send(ws, { t: 'error', code: 'no-room' });
   if (room.locked) return send(ws, { t: 'error', code: 'locked' });
-  if (room.peers.size >= room.max || room.next > 254) return send(ws, { t: 'error', code: 'full' });
-  const id = room.next++;
+  if (room.peers.size >= room.max) return send(ws, { t: 'error', code: 'full' });
+  const id = nextPeerId(room);
   ws.name = clean(m.name, 32) || 'PLAYER';
   const peers = [...room.peers].map(([pid, p]) => ({ id: pid, name: p.name }));
   others(room, -1, o => send(o, { t: 'join', id, name: ws.name }));
@@ -273,14 +311,15 @@ const wss = new WebSocketServer({ noServer: true, maxPayload: LIMIT.frame, perMe
 const dashWss = new WebSocketServer({ noServer: true });
 
 function player(ws, req, app, ver) {
-  ws.key = `${app}:${ver}`; ws.room = null; ws.peer = -1; ws.alive = true;
+  ws.key = `${app}:${ver}`; ws.room = null; ws.peer = -1; ws.missed = 0; ws.heard = ws.talkingSince = Date.now();
   const o = origin(req);
   ws.ip = o.ip;
   tm.connect(ws, o);
   ws.tokens = LIMIT.burst; ws.refill = Date.now();
-  ws.on('pong', () => { ws.alive = true; if (ws.pingAt) tm.rtt(ws, Math.round(performance.now() - ws.pingAt)); });
+  ws.on('pong', () => { ws.missed = 0; if (ws.pingAt) tm.rtt(ws, Math.round(performance.now() - ws.pingAt)); });
   ws.on('message', (data, binary) => {
-    ws.alive = true;
+    ws.missed = 0;
+    hear(ws);
     tm.inbound(ws, data.length);
     const now = Date.now();                                  // rate limit: a token bucket
     ws.tokens = Math.min(LIMIT.burst, ws.tokens + (now - ws.refill) * LIMIT.rate / 1000); ws.refill = now;
@@ -306,10 +345,10 @@ server.on('upgrade', async (req, sock, head) => {
   wss.handleUpgrade(req, sock, head, ws => player(ws, req, app, ver));
 });
 
-function pingEveryone() {                               // and drop the sockets that missed the last one
+function pingEveryone() {                               // and drop the sockets that have stopped answering
   for (const ws of wss.clients) {
-    if (!ws.alive) { ws.timedOut = true; ws.terminate(); continue; }
-    ws.alive = false; ws.pingAt = performance.now(); ws.ping();
+    if (ws.missed >= MISSED_PINGS) { ws.timedOut = true; ws.terminate(); continue; }
+    ws.missed++; ws.pingAt = performance.now(); ws.ping();
   }
 }
 function closeStaleRooms() {
@@ -335,6 +374,7 @@ function feedDashboards() {
 }
 
 setInterval(pingEveryone, PING_MS).unref();
+setInterval(relieveSleepingOwners, 1000).unref();
 setInterval(closeStaleRooms, 30e3).unref();
 setInterval(tellOwnersWhoShouldHost, PERF_MS).unref();
 setInterval(() => tm.step(rooms), tm.stepMs).unref();

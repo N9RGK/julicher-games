@@ -63,7 +63,7 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 | Message | Who | What it does |
 |---|---|---|
 | `{"t":"list"}` | anyone | Asks for the open rooms. Reply: `rooms`. |
-| `{"t":"host","name":"BOB'S GAME","max":8,"public":true,"info":{...},"game":{"id":"...","key":"..."}}` | anyone | Opens a room with you as host (peer 0). `name` up to 32 characters; `max` players 2 to 32 (default 8); `public:false` hides it from the list so only the code finds it; `info` is any JSON object up to 512 bytes, shown in the list; `game` (optional) names the game in the relay's ledger, so it can be found again after everyone drops (section 3). Reply: `hosted`, or `error` with `taken` or `game-live`. If you were in a room you leave it first. |
+| `{"t":"host","name":"BOB'S GAME","max":8,"public":true,"info":{...},"game":{"id":"...","key":"..."},"quiet":8000}` | anyone | Opens a room with you as host (peer 0). `name` up to 32 characters; `max` players 2 to 32 (default 8); `public:false` hides it from the list so only the code finds it; `info` is any JSON object up to 512 bytes, shown in the list; `game` (optional) names the game in the relay's ledger, so it can be found again after everyone drops (section 3); `quiet` (optional, ms, at least 3000) lets the room move to another player if the host goes silent (section 3). Reply: `hosted`, or `error` with `taken` or `game-live`. If you were in a room you leave it first. |
 | `{"t":"join","room":"<room id>","name":"ALICE"}` or `{"t":"join","code":"KQ7M2X","name":"ALICE"}` | anyone | Joins by room id (from the list) or by code (case-insensitive). Reply: `welcome`, or `error` (`away`: the game behind that code has lost all its players for now; try again shortly). |
 | `{"t":"find","game":{"id":"...","key":"..."}}` | anyone | Asks the ledger about a game. Reply: `found`. |
 | `{"t":"info","info":{...}}` | host | Replaces the room's info. Everyone in the room gets it; the list shows it. |
@@ -84,7 +84,7 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 | `{"t":"join","id","name"}` | Someone joined your room. |
 | `{"t":"leave","id"}` | Someone left (or was kicked, or their connection dropped). |
 | `{"t":"info","info"}` | The host changed the room's info. |
-| `{"t":"owner","id","was","why"}` | The room has a new host, `id`, who may now send the host's messages. `why`: `"left"` (the host left; sent before their `leave`) or `"given"`. |
+| `{"t":"owner","id","was","why"}` | The room has a new host, `id`, who may now send the host's messages. `why`: `"left"` (the host left; sent before their `leave`), `"given"`, or `"quiet"` (the host is still in the room but went silent). |
 | `{"t":"perf","scores":[{"id","score"}]}` | To the host, every few seconds, once players send telemetry: how fit each player's machine and link are to host, lower being better. A game can use it to `give` the room to a better host. |
 | `{"t":"found","state","room","code","players"}` | Reply to `find`. `state`: `"live"` (a room is open: join it by `room` or `code`), `"away"` (all its players dropped a moment ago; the first to `host` it again gets its old `code`), or `"none"`. |
 | `{"t":"closed","why"}` | You are no longer in a room. `why`: `"kicked"`, `"idle"`, `"too old"`. |
@@ -104,8 +104,8 @@ byte 1     from: filled in by the server with the sender's peer id (whatever you
 byte 2...  your payload, up to 2 MB
 ```
 
-- Peer ids are 0 (the player who opened the room) and 1 to 254 for joiners, in the order they joined; ids are
-  not reused. The host can change (`owner`), so don't assume the host is 0.
+- Peer ids are 0 (the player who opened the room) and 1 to 254 for joiners, in the order they joined. After
+  254 the numbers start again, skipping those in use. The host can change (`owner`), so don't assume the host is 0.
 - A frame to 255 goes to every other player in the room; a frame to a peer id goes to that peer only, if
   they are still there (otherwise it is dropped silently).
 - Because the server writes `from`, a player can't pretend to be someone else. It can still send you
@@ -124,6 +124,13 @@ byte 2...  your payload, up to 2 MB
 4. Play: binary frames.
 5. If the host leaves or drops, the player with the lowest id becomes host (`owner`). The room closes when its
    last player leaves, after 10 minutes with no messages if locked (30 if not), or after 12 hours.
+
+**A host who goes quiet.** A connection can look healthy while the game behind it has stopped: a browser tab in
+the background still answers the relay's pings. If your host always sends something (a heartbeat every second or
+two), give `quiet` with `host`. When the host then sends nothing for that long while another player is still
+sending, that player becomes host (`owner`, `why:"quiet"`) and the old one stays in the room as a player. If
+nobody is awake the room stays as it is, and a player who comes back with the game's `id` and `key` may `host` it
+again; those left in the old room get `closed` with `why:"replaced"`.
 
 **Getting a game back after everyone drops.** If all the players lose their connections at once (the relay's
 own internet link dropping, say), the room closes. A game that sent `game` with `host` is kept in the relay's
@@ -150,7 +157,7 @@ only as a salted hash). It also uses the latest report to score who should host 
 | Rate | 200 messages a second per connection, bursts up to 600. Over that, messages are dropped and you get one `too-fast` error. |
 | Rooms per address | 5 open at once |
 | Room lifetime | 12 hours; idle rooms close after 10 minutes (locked) or 30 minutes (open) |
-| Connections | Dead connections are found by WebSocket ping every 10 seconds (one missed ping and the connection is closed, so within 20 seconds). Browsers and good libraries answer automatically. |
+| Connections | Dead connections are found by WebSocket ping every 10 seconds (two missed pings in a row and the connection is closed, so within about 30 seconds). Browsers and good libraries answer automatically. |
 | Ledger | A game named with `game` is remembered for 3 minutes after its last message |
 
 Send at most a few dozen messages a second per player. Batch small updates into one frame per tick.

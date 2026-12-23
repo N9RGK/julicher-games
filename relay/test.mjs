@@ -10,7 +10,7 @@ const BASE = process.env.URL || `ws://127.0.0.1:${PORT}`;
 let srv, TM_DIR;
 if (!process.env.URL) {
   TM_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'meetpoint-tm-'));
-  srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), PROBES: 'off', TELEMETRY_DIR: TM_DIR, LEDGER_AWAY_MS: '1500', PING_MS: '1000', PERF_MS: '1000' }, stdio: 'ignore' });
+  srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), PROBES: 'off', TELEMETRY_DIR: TM_DIR, LEDGER_AWAY_MS: '1500', PING_MS: '1000', PERF_MS: '1000', QUIET_MIN_MS: '1500', GAME_ASLEEP_MS: '1500' }, stdio: 'ignore' });
   process.on('exit', () => srv.kill());
   await new Promise(r => setTimeout(r, 400));
 }
@@ -178,6 +178,39 @@ const GAME = { id: 'g42', key: 'secret-key-1' };
   const byId = Object.fromEntries(perf.scores.map(x => [x.id, x.score]));
   ok(byId[1] < byId[0], 'the owner hears each player\'s fitness to host: the faster machine scores better');
   o.ws.close(); p.ws.close();
+}
+
+// ---- an owner whose game has gone to sleep behind a live socket
+{
+  const talk = (c, to) => { const t = setInterval(() => c.data(to(), 'beat'), 250); return () => clearInterval(t); };
+  const o = client('quiettest', '1', AT(9)); await o.open;
+  o.send({ t: 'host', name: 'Own', quiet: 1500, game: { id: 'q1', key: 'quiet-key-1' } }); const hd = await o.wait(T('hosted'));
+  const silent = client('quiettest', '1', AT(9)); await silent.open;
+  silent.send({ t: 'join', code: hd.code, name: 'Silent' }); await silent.wait(T('welcome'));
+  const p = client('quiettest', '1', AT(9)); await p.open;
+  p.send({ t: 'join', code: hd.code, name: 'Awake' }); await p.wait(T('welcome'));
+  const stopOwner = talk(o, () => 255), stopPlayer = talk(p, () => 0);
+  ok(await p.none(T('owner'), 3000), 'an owner who keeps talking keeps the room');
+  stopOwner();
+  { const w = await p.wait(T('owner'), 5000); ok(w.id === 2 && w.was === 0 && w.why === 'quiet', 'an owner gone quiet loses the room to a player who is awake, not to a lower id asleep'); }
+  ok((await o.wait(T('owner'))).id === 2 && o.ws.readyState === 1, '... and hears of it, still in the room');
+  stopPlayer();
+  ok(await o.none(T('owner'), 3000), 'nobody awake: the room stays where it is');
+  const back = client('quiettest', '1', AT(9)); await back.open;
+  back.send({ t: 'host', name: 'Own', game: { id: 'q1', key: 'quiet-key-1' } });
+  ok((await back.wait(T('hosted'))).code === hd.code, 'a game whose players are all asleep can be reopened with its key, under its code');
+  for (const c of [o, silent, p, back]) c.ws.close();
+}
+{
+  const o = client('idtest', '1', AT(10)); await o.open;
+  o.send({ t: 'host', name: 'Own' }); const hd = await o.wait(T('hosted'));
+  const stay = client('idtest', '1', AT(10)); await stay.open;
+  stay.send({ t: 'join', code: hd.code, name: 'Stays' }); await stay.wait(T('welcome'));
+  const p = client('idtest', '1', AT(10)); await p.open;
+  const ids = [];
+  for (let i = 0; i < 260; i++) { p.send({ t: 'join', code: hd.code, name: 'Again' }); ids.push((await p.wait(x => x.t === 'welcome' || x.t === 'error')).you); if (i % 100 === 99) await sleep(600); }
+  ok(ids.every(id => id >= 2 && id <= 254) && ids[252] === 254 && ids[253] === 2, 'a room outlives 254 joins: ids go round again, past the ones in use');
+  for (const c of [o, stay, p]) c.ws.close();
 }
 
 // ---- the dashboard: the LAN only, unless Cloudflare Access lets a request in (where the dashboard is installed)
