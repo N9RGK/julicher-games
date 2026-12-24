@@ -1,29 +1,41 @@
-const STYLE = `
-  :host { position: sticky; top: 0; z-index: 10; display: block; color: #e8e9ee;
-          font: 16px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; }
+const LOOK = `
+  :host { z-index: 10; display: block; color: #e8e9ee; font: 16px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; }
   [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #f0b43c; outline-offset: 2px; }
+`;
+
+const BAR_LOOK = `
+  :host { position: sticky; top: 0; }
   nav { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 16px; box-sizing: border-box;
         background: #14161c; border-bottom: 1px solid #2c303c; }
   a { display: flex; align-items: center; flex: none; min-height: 44px; color: #8cc8ff; text-decoration: none; }
   a:hover { text-decoration: underline; }
   strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+`;
+
+const CHAT_LOOK = `
+  :host { position: fixed; left: 0; right: 0; bottom: 0; background: #14161c; border-top: 1px solid #2c303c;
+          padding-bottom: env(safe-area-inset-bottom); }
+  form { display: flex; align-items: center; gap: 8px; padding: 4px 8px; }
   button, input { font: inherit; color: inherit; background: #262a36; border: 1px solid #2c303c; border-radius: 8px;
                   min-height: 40px; padding: 0 14px; box-sizing: border-box; }
   button { cursor: pointer; flex: none; }
   button:hover { border-color: #8cc8ff; }
-  :focus-visible { outline: 3px solid #f0b43c; outline-offset: 2px; }
-  nav button { margin-left: auto; }
-  nav button.unread { background: #f0b43c; color: #1a1405; border-color: #f0b43c; font-weight: 600; }
-  section { position: absolute; right: 0; top: 100%; width: min(340px, 100vw); height: min(420px, 60vh); box-sizing: border-box;
-            display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #1d2029; border: 1px solid #2c303c; }
+  input { flex: 1; min-width: 0; }
+  output { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9aa0b0; }
+  output.new { color: #f0b43c; }
+  section { position: absolute; left: 0; right: 0; bottom: 100%; height: min(260px, 40vh); box-sizing: border-box;
+            display: flex; flex-direction: column; gap: 4px; padding: 10px 16px; background: #1d2029; border-top: 1px solid #2c303c; }
   p { margin: 0; color: #9aa0b0; font-size: 14px; }
   ol { flex: 1; margin: 0; padding: 0; list-style: none; overflow-y: auto; overflow-wrap: anywhere; }
-  li { padding: 3px 0; }
+  li { padding: 2px 0; }
   li b { color: #8cc8ff; }
   li.mine b { color: #f0b43c; }
   li button { min-height: 24px; padding: 0 8px; margin-left: 8px; font-size: 12px; color: #9aa0b0; background: none; }
-  form { display: flex; gap: 8px; }
-  input { flex: 1; min-width: 0; }
+  @media (max-width: 700px) {
+    form { flex-wrap: wrap; gap: 4px 8px; }
+    output { flex-basis: 100%; font-size: 14px; }
+  }
 `;
 
 function element(tag, properties, ...children) {
@@ -32,39 +44,38 @@ function element(tag, properties, ...children) {
   return made;
 }
 
+// A shadow root keeps the game's styles off the site's parts and the site's off the game.
+function sitePart(tag, look, ...children) {
+  const part = element(tag);
+  part.attachShadow({ mode: 'open' }).append(element('style', { textContent: LOOK + look }), ...children);
+  return part;
+}
+
 const opensHere = event => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
-/** The bar around every game's menus and lobbies, with a chat for the people in one game. See docs/site-frame.md. */
+/** The bar around every game's menus and lobbies, and the chat below every game. See docs/site-frame.md. */
 export function siteFrame({ game, beforeLeaving = () => {} }) {
   const wayHome = element('a', { href: '/', textContent: '← All games' });
   wayHome.addEventListener('click', event => opensHere(event) && beforeLeaving());
-  const panel = new ChatPanel();
-  // A shadow root keeps the game's styles off the frame and the frame's off the game.
-  const frame = element('site-frame');
-  frame.attachShadow({ mode: 'open' }).append(
-    element('style', { textContent: STYLE }),
-    element('nav', { ariaLabel: 'Games site' }, wayHome, element('strong', { textContent: game }), panel.toggle),
-    panel.box,
-  );
-  // Keys typed in the chat are not the game's.
-  for (const type of ['keydown', 'keyup', 'keypress']) frame.addEventListener(type, event => event.stopPropagation());
+  const bar = sitePart('site-frame', BAR_LOOK,
+    element('nav', { ariaLabel: 'Games site' }, wayHome, element('strong', { textContent: game })));
+  const strip = new ChatStrip();
 
   let chat = null;
   const leaveChat = () => {
     chat?.leave();
     chat = null;
-    panel.close();
+    strip.close();
   };
   return {
-    show: () => { if (!frame.isConnected) document.body.prepend(frame); },
-    hide: () => frame.remove(),
+    show: () => { if (!bar.isConnected) document.body.prepend(bar); },
+    hide: () => bar.remove(),
     joinChat({ code, name }) {
       if (!crypto.subtle || (chat?.code === code && chat.name === name)) return;
-      const isSameGame = chat?.code === code;
-      if (isSameGame) chat.leave();
+      if (chat?.code === code) chat.leave();
       else leaveChat();
-      chat = new ChatRoom({ game, code, name }, panel);
-      panel.open(text => chat.say(text), { keepsLines: isSameGame });
+      chat = new ChatRoom({ game, code, name }, strip);
+      strip.open(text => chat.say(text));
     },
     leaveChat,
   };
@@ -72,51 +83,63 @@ export function siteFrame({ game, beforeLeaving = () => {} }) {
 
 const LONGEST_MESSAGE = 300;
 const MOST_LINES = 200;
-const WIDE_ENOUGH_TO_START_OPEN = '(min-width: 1300px)';
+const NEW_FOR_MS = 6000;
 
-class ChatPanel {
+class ChatStrip {
   constructor() {
-    this.toggle = element('button', { type: 'button', hidden: true, textContent: 'Chat' });
-    this.status = element('p');
-    this.lines = element('ol', { ariaLive: 'polite', ariaLabel: 'Chat messages' });
+    this.toggle = element('button', { type: 'button', textContent: 'Chat', ariaExpanded: 'false' });
+    this.newest = element('output');
     this.input = element('input', { maxLength: LONGEST_MESSAGE, ariaLabel: 'Message', placeholder: 'Message', autocomplete: 'off' });
-    const form = element('form', {}, this.input, element('button', { textContent: 'Send' }));
-    this.box = element('section', { hidden: true, ariaLabel: 'Chat' }, this.status, this.lines, form);
+    this.form = element('form', {}, this.newest, this.toggle, this.input, element('button', { textContent: 'Send' }));
+    this.status = element('p');
+    this.lines = element('ol', { ariaLabel: 'Chat messages' });
+    this.history = element('section', { hidden: true, ariaLabel: 'Chat' }, this.status, this.lines);
+    this.part = sitePart('site-chat', CHAT_LOOK, this.history, this.form);
     this.hiddenPeople = new Set();
-    this.unread = 0;
-    this.toggle.addEventListener('click', () => this.unfold(this.box.hidden));
-    this.box.addEventListener('keydown', event => { if (event.key === 'Escape') this.unfold(false); });
-    form.addEventListener('submit', event => {
+    this.listen();
+  }
+
+  listen() {
+    this.toggle.addEventListener('click', () => this.unfold(this.history.hidden));
+    this.form.addEventListener('submit', event => {
       event.preventDefault();
       this.send();
     });
+    this.input.addEventListener('keydown', event => { if (event.key === 'Escape') this.giveKeysBack(); });
+    for (const type of ['keydown', 'keyup', 'keypress']) this.input.addEventListener(type, keepFromGame);
+    new ResizeObserver(() => this.reserveSpace()).observe(this.part);
   }
 
-  open(say, { keepsLines }) {
+  open(say) {
     this.say = say;
-    this.toggle.hidden = false;
-    if (keepsLines) return;
-    this.box.hidden = !matchMedia(WIDE_ENOUGH_TO_START_OPEN).matches;
-    this.showUnread();
+    document.body.append(this.part);
+    this.reserveSpace();
   }
 
   close() {
-    this.toggle.hidden = true;
-    this.box.hidden = true;
+    this.part.remove();
+    this.reserveSpace();
+    this.unfold(false);
     this.lines.replaceChildren();
     this.hiddenPeople.clear();
-    this.unread = 0;
+  }
+
+  reserveSpace() {
+    const height = `${this.part.offsetHeight}px`;
+    document.documentElement.style.setProperty('--site-chat-height', height);
+    document.body.style.paddingBottom = height;
   }
 
   unfold(isOpen) {
-    this.box.hidden = !isOpen;
+    this.history.hidden = !isOpen;
     this.toggle.ariaExpanded = String(isOpen);
-    if (isOpen) {
-      this.unread = 0;
-      this.showNewest();
-      this.input.focus();
-    } else this.toggle.focus();
-    this.showUnread();
+    this.toggle.blur();
+    this.showLastLine();
+  }
+
+  giveKeysBack() {
+    this.unfold(false);
+    this.input.blur();
   }
 
   send() {
@@ -125,10 +148,15 @@ class ChatPanel {
     this.input.value = '';
   }
 
-  connecting() { this.status.textContent = 'Connecting to the chat…'; }
+  connecting() { this.tellStatus('Connecting to the chat…'); }
 
   peopleAre(names) {
-    this.status.textContent = names.length > 0 ? `With ${names.join(', ')}` : 'Nobody else is here yet.';
+    this.tellStatus(names.length > 0 ? `With ${names.join(', ')}` : 'Nobody else is here yet.');
+  }
+
+  tellStatus(status) {
+    this.status.textContent = status;
+    if (this.lines.children.length === 0) this.newest.textContent = status;
   }
 
   said({ name, text, isMine }) {
@@ -138,29 +166,35 @@ class ChatPanel {
     line.dataset.name = name;
     this.lines.append(line);
     if (this.lines.children.length > MOST_LINES) this.lines.firstChild.remove();
-    this.showNewest();
-    if (isMine || (!this.box.hidden && this.box.isConnected)) return;
-    this.unread += 1;
-    this.showUnread();
+    this.showLastLine();
+    this.showNewest(`${name}: ${text}`, { isNew: !isMine });
+  }
+
+  showNewest(text, { isNew }) {
+    this.newest.textContent = text;
+    this.newest.classList.toggle('new', isNew);
+    clearTimeout(this.newEnds);
+    this.newEnds = setTimeout(() => this.newest.classList.remove('new'), NEW_FOR_MS);
   }
 
   hideButton(name) {
     const button = element('button', { type: 'button', textContent: 'Hide', ariaLabel: `Hide messages from ${name}` });
-    button.addEventListener('click', () => {
-      this.hiddenPeople.add(name);
-      for (const line of [...this.lines.children]) if (line.dataset.name === name) line.remove();
-      this.lines.append(element('li', {}, `You won't see messages from ${name} in this game.`));
-    });
+    button.addEventListener('click', () => this.hidePerson(name));
     return button;
   }
 
-  showNewest() { this.lines.scrollTop = this.lines.scrollHeight; }
-
-  showUnread() {
-    this.toggle.textContent = this.unread > 0 ? `Chat (${this.unread})` : 'Chat';
-    this.toggle.className = this.unread > 0 ? 'unread' : '';
+  hidePerson(name) {
+    this.hiddenPeople.add(name);
+    for (const line of [...this.lines.children]) if (line.dataset.name === name) line.remove();
+    const notice = `You won't see messages from ${name} in this game.`;
+    this.lines.append(element('li', {}, notice));
+    this.showNewest(notice, { isNew: false });
   }
+
+  showLastLine() { this.lines.scrollTop = this.lines.scrollHeight; }
 }
+
+const keepFromGame = event => event.stopPropagation();
 
 const tidy = text => String(text).replace(/\p{C}+/gu, ' ').trim().slice(0, LONGEST_MESSAGE);
 
@@ -179,9 +213,9 @@ async function sharedRoomOf(game, code) {
 }
 
 class ChatRoom {
-  constructor({ game, code, name }, panel) {
-    Object.assign(this, { code, name, panel, people: new Map(), recent: new Map(), hasLeft: false, retryMs: RETRY_MS });
-    panel.connecting();
+  constructor({ game, code, name }, strip) {
+    Object.assign(this, { code, name, strip, people: new Map(), recent: new Map(), hasLeft: false, retryMs: RETRY_MS });
+    strip.connecting();
     sharedRoomOf(game, code).then(room => {
       this.sharedRoom = room;
       this.connect();
@@ -210,7 +244,7 @@ class ChatRoom {
     };
     if (!Object.hasOwn(reactions, message.t)) return;
     reactions[message.t](message);
-    if (this.isReady && !this.hasLeft) this.panel.peopleAre([...this.people.values()]);
+    if (this.isReady && !this.hasLeft) this.strip.peopleAre([...this.people.values()]);
   }
 
   enter(peers) {
@@ -222,7 +256,7 @@ class ChatRoom {
   retry() {
     this.isReady = false;
     if (this.hasLeft) return;
-    this.panel.connecting();
+    this.strip.connecting();
     setTimeout(() => this.connect(), this.retryMs);
     this.retryMs = Math.min(SLOWEST_RETRY_MS, this.retryMs * 2);
   }
@@ -230,14 +264,14 @@ class ChatRoom {
   say(text) {
     if (!this.isReady) return false;
     this.socket.send(new Uint8Array([EVERYONE, 0, ...new TextEncoder().encode(text)]));
-    this.panel.said({ name: this.name, text, isMine: true });
+    this.strip.said({ name: this.name, text, isMine: true });
     return true;
   }
 
   receive(frame) {
     const from = frame[1];
     const text = tidy(new TextDecoder().decode(frame.subarray(2)));
-    if (text && this.people.has(from) && !this.isFlooding(from)) this.panel.said({ name: this.people.get(from), text, isMine: false });
+    if (text && this.people.has(from) && !this.isFlooding(from)) this.strip.said({ name: this.people.get(from), text, isMine: false });
   }
 
   isFlooding(from) {

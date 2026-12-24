@@ -96,8 +96,8 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 | `{"t":"error","code"}` | Something you asked for failed (codes below). Your connection stays open. |
 
 Error codes: `bad-request` (malformed or too big), `no-room` (no such room for this app and version),
-`away` (see `join`), `full`, `locked`, `not-host` (a host-only message from a non-host), `too-many-rooms` (5 open
-rooms from one address), `too-fast` (rate limit; the message was dropped), `taken` (that game id belongs to
+`away` (see `join`), `full`, `locked`, `not-host` (a host-only message from a non-host), `too-many-rooms` (the
+relay is full), `too-fast` (rate limit; the message was dropped), `taken` (that game id belongs to
 another key), `game-live` (that game already has an open room; the error carries its `room` id and its `join`
 code, so join it instead).
 
@@ -160,7 +160,7 @@ only as a salted hash). It also uses the latest report to score who should host 
 | Binary frame | 2 MB |
 | Control message | 8 KB; room `info` 512 bytes of JSON |
 | Rate | 200 messages a second per connection, bursts up to 600. Over that, messages are dropped and you get one `too-fast` error. |
-| Rooms per address | 5 open at once |
+| Rooms open at once | 2000 for the whole relay; no limit per address |
 | Room lifetime | 12 hours; idle rooms close after 10 minutes (locked) or 30 minutes (open) |
 | Connections | Dead connections are found by WebSocket ping every 10 seconds (two missed pings in a row and the connection is closed, so within about 30 seconds). Browsers and good libraries answer automatically. |
 | Ledger | A game named with `game` is remembered for 3 minutes after its last message |

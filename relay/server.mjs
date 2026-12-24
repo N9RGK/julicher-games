@@ -48,7 +48,7 @@ const LIMIT = {
   frame: 2 << 20,         // largest message, bytes (a game's full state can be big)
   control: 8192,          // largest control message
   rate: 200, burst: 600,  // messages per second per player
-  roomsPerIp: 5,          // rooms open at once from one address
+  rooms: Number(process.env.MAX_ROOMS) || 2000,   // open at once, all games and addresses together
   idleMs: 10 * 60e3,      // a room with no messages closes
   lifeMs: 12 * 3600e3,    // any room closes
   list: 200,              // rooms returned by a list
@@ -173,9 +173,7 @@ function leaveRoom(ws, why = 'left') {
 
 function host(ws, m) {
   if (ws.room) leaveRoom(ws);
-  let mine = 0;
-  for (const x of rooms.values()) if (x.ip === ws.ip) mine++;
-  if (mine >= LIMIT.roomsPerIp) return send(ws, { t: 'error', code: 'too-many-rooms' });
+  if (rooms.size >= LIMIT.rooms) return send(ws, { t: 'error', code: 'too-many-rooms' });
   const info = m.info && typeof m.info === 'object' ? m.info : {};
   if (JSON.stringify(info).length > LIMIT.info) return send(ws, { t: 'error', code: 'bad-request' });
   const game = m.game === undefined ? null : m.game;
@@ -188,7 +186,7 @@ function host(ws, m) {
   if (claim.refused === 'game-live') return send(ws, { t: 'error', code: 'game-live', room: claim.entry.room.id, join: claim.entry.code });
   if (claim.refused) return send(ws, { t: 'error', code: claim.refused });
   const room = {
-    id: crypto.randomBytes(9).toString('base64url'), code: claim.entry?.code || newCode(), key: ws.key, ip: ws.ip,
+    id: crypto.randomBytes(9).toString('base64url'), code: claim.entry?.code || newCode(), key: ws.key,
     name: clean(m.name, 32) || 'GAME', max: Math.max(2, Math.min(LIMIT.players, Number(m.max) || 8)),
     public: m.public !== false, locked: false, info, peers: new Map([[0, ws]]), next: 1, owner: 0,
     born: Date.now(), last: Date.now(), lastPerf: 0,
@@ -323,7 +321,6 @@ const dashWss = new WebSocketServer({ noServer: true });
 function player(ws, req, app, ver) {
   ws.key = `${app}:${ver}`; ws.room = null; ws.peer = -1; ws.missed = 0; ws.heard = ws.talkingSince = Date.now();
   const o = origin(req);
-  ws.ip = o.ip;
   tm.connect(ws, o);
   ws.tokens = LIMIT.burst; ws.refill = Date.now();
   ws.on('pong', () => { ws.missed = 0; if (ws.pingAt) tm.rtt(ws, Math.round(performance.now() - ws.pingAt)); });

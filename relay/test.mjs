@@ -10,7 +10,7 @@ const BASE = process.env.URL || `ws://127.0.0.1:${PORT}`;
 let srv, TM_DIR;
 if (!process.env.URL) {
   TM_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'meetpoint-tm-'));
-  srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), PROBES: 'off', TELEMETRY_DIR: TM_DIR, LEDGER_AWAY_MS: '1500', PING_MS: '1000', PERF_MS: '1000', QUIET_MIN_MS: '1500', GAME_ASLEEP_MS: '1500' }, stdio: 'ignore' });
+  srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), PROBES: 'off', TELEMETRY_DIR: TM_DIR, LEDGER_AWAY_MS: '1500', PING_MS: '1000', PERF_MS: '1000', QUIET_MIN_MS: '1500', MAX_ROOMS: '40', GAME_ASLEEP_MS: '1500' }, stdio: 'ignore' });
   process.on('exit', () => srv.kill());
   await new Promise(r => setTimeout(r, 400));
 }
@@ -106,9 +106,13 @@ for (let i = 0; i < 6; i++) d.send({ t: 'host', name: 'x' + i });
 let errs = 0;
 for (let i = 0; i < 6; i++) { const r = await d.wait(x => x.t === 'hosted' || x.t === 'error'); if (r.t === 'error') errs++; }
 ok(errs === 0, 'hosting again replaces your own room');
-const many = [];
-for (let i = 0; i < 6; i++) { const e = client(); await e.open; e.send({ t: 'host', name: 'y' + i }); many.push(await e.wait(x => x.t === 'hosted' || x.t === 'error')); }
-ok(many.filter(x => x.t === 'error' && x.code === 'too-many-rooms').length >= 1, 'rooms per address are limited');
+const household = Array.from({ length: 41 }, () => client());
+const openings = [];
+for (const [i, e] of household.entries()) { await e.open; e.send({ t: 'host', name: 'y' + i }); openings.push(await e.wait(x => x.t === 'hosted' || x.t === 'error')); }
+ok(openings.slice(0, 30).every(x => x.t === 'hosted'), 'one address may open any number of rooms');
+ok(openings.at(-1).code === 'too-many-rooms', 'the relay as a whole has a limit');
+for (const e of household) e.ws.close();
+await new Promise(r => setTimeout(r, 200));
 
 const f = client(); await f.open;
 for (let i = 0; i < 900; i++) f.send({ t: 'ping' });
