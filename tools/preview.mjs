@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Serves a browser build the way games.julicher.net does, to test it before submitting:
 //   node tools/preview.mjs <build folder> [id]        then open http://localhost:8080/play/<id>/
+// The game is in the site's frame, with its bar and chat, as players see it.
 // Same headers as the site (Content-Security-Policy, no-cache, content types), and /v1/ (the relay,
 // WebSockets included) passed on to RELAY (default 127.0.0.1:3400: run it with "cd relay && npm start").
 // The site's own pages are here too: the networking library at /net/, the lobby at /lobby/ and the frame at /frame/. NET_RELEASE=next
@@ -10,6 +11,7 @@ import http from 'node:http';
 import net from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
+import { framedPages } from '../frame/put-in-frame.mjs';
 
 const [dirArg, id = 'my-game'] = process.argv.slice(2);
 if (!dirArg || !fs.existsSync(path.join(dirArg, 'index.html'))) {
@@ -38,6 +40,9 @@ function catalog() {
   return [...games, { id, name: id, app: id, play: `..${PREFIX}`, joinLink: true }];
 }
 const GENERATED = { '/lobby/games.json': () => JSON.stringify(catalog()) };
+const framed = file => () => framedPages({ name: id, page: fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') })[file];
+GENERATED[PREFIX] = GENERATED[`${PREFIX}index.html`] = framed('index.html');
+GENERATED[`${PREFIX}the-game.html`] = framed('the-game.html');
 if (process.env.NET_RELEASE) GENERATED['/net/v1/latest.js'] = () => `export const release = '${process.env.NET_RELEASE}';`;
 
 function send(res, code, msg) { res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(msg + '\n'); }
@@ -58,7 +63,8 @@ const server = http.createServer((req, res) => {
     return res.end(`<!DOCTYPE html><meta charset="utf-8"><title>Preview</title><p><a href="${PREFIX}">Play ${id}</a></p>`);
   }
   if (GENERATED[rel]) {
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(rel)], 'Cache-Control': 'no-cache' });
+    const type = path.extname(rel) || '.html';
+    res.writeHead(200, { 'Content-Type': TYPES[type], 'Cache-Control': 'no-cache', ...(type === '.html' && { 'Content-Security-Policy': CSP }) });
     return res.end(GENERATED[rel]());
   }
   if (rel === PREFIX.slice(0, -1)) { res.writeHead(301, { Location: PREFIX }); return res.end(); }

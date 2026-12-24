@@ -48,14 +48,10 @@ function sitePart(tag, look, ...children) {
   return part;
 }
 
-const opensHere = event => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
-
-/** The bar around every game's menus and lobbies, and the chat below every game. See docs/site-frame.md. */
-export function siteFrame({ game, beforeLeaving = () => {} }) {
-  const wayHome = element('a', { href: '/', textContent: '← All games' });
-  wayHome.addEventListener('click', event => opensHere(event) && beforeLeaving());
+/** The bar above every game and the chat below it. See docs/site-frame.md. */
+export function siteFrame({ game }) {
   const bar = sitePart('site-frame', BAR_LOOK,
-    element('nav', { ariaLabel: 'Games site' }, wayHome, element('strong', { textContent: game })));
+    element('nav', { ariaLabel: 'Games site' }, element('a', { href: '/', textContent: '← All games' }), element('strong', { textContent: game })));
   const strip = new ChatStrip();
 
   let chat = null;
@@ -65,16 +61,7 @@ export function siteFrame({ game, beforeLeaving = () => {} }) {
     strip.close();
   };
   return {
-    show() {
-      if (bar.isConnected) return;
-      document.body.prepend(bar);
-      tellGameItsSpaceChanged();
-    },
-    hide() {
-      if (!bar.isConnected) return;
-      bar.remove();
-      tellGameItsSpaceChanged();
-    },
+    show() { document.body.prepend(bar); },
     joinChat({ code, name }) {
       if (!crypto.subtle || (chat?.code === code && chat.name === name)) return;
       if (chat?.code === code) chat.leave();
@@ -82,17 +69,9 @@ export function siteFrame({ game, beforeLeaving = () => {} }) {
       chat = new ChatRoom({ game, code, name }, strip);
       strip.open(text => chat.say(text));
     },
-    carryChat({ send, longest = LONGEST_MESSAGE }) {
-      leaveChat();
-      strip.open(text => { send(text); return true; }, longest);
-      strip.tellStatus('Everyone in the game sees what you say here.');
-      return { said: message => strip.said(message), focus: () => strip.input.focus() };
-    },
     leaveChat,
   };
 }
-
-const tellGameItsSpaceChanged = () => window.dispatchEvent(new Event('resize'));
 
 const LONGEST_MESSAGE = 300;
 const MOST_LINES = 200;
@@ -120,16 +99,11 @@ class ChatStrip {
       this.send();
     });
     this.input.addEventListener('keydown', event => { if (event.key === 'Escape') this.giveKeysBack(); });
-    // The game does hear keyup: a key may have been held down before the chat took the keyboard.
-    for (const type of ['keydown', 'keypress']) this.input.addEventListener(type, keepFromGame);
-    // A game that cancels its pointer events would otherwise never get the keyboard back.
-    window.addEventListener('pointerdown', event => { if (event.target !== this.part) this.input.blur(); }, true);
     new ResizeObserver(() => this.reserveSpace()).observe(this.part);
   }
 
-  open(say, longest = LONGEST_MESSAGE) {
+  open(say) {
     this.say = say;
-    this.input.maxLength = longest;
     document.body.append(this.part);
     this.reserveSpace();
   }
@@ -143,10 +117,7 @@ class ChatStrip {
   }
 
   reserveSpace() {
-    const height = `${this.part.offsetHeight}px`;
-    document.documentElement.style.setProperty('--site-chat-height', height);
-    document.body.style.paddingBottom = height;
-    tellGameItsSpaceChanged();
+    document.body.style.paddingBottom = `${this.part.offsetHeight}px`;
   }
 
   unfold(isOpen) {
@@ -214,8 +185,6 @@ class ChatStrip {
 
   showLastLine() { this.lines.scrollTop = this.lines.scrollHeight; }
 }
-
-const keepFromGame = event => event.stopPropagation();
 
 const tidy = text => String(text).replace(/\p{C}+/gu, ' ').trim().slice(0, LONGEST_MESSAGE);
 

@@ -10,9 +10,9 @@
   "source": "https://github.com/n9wxu/education_games",
   "license": "MIT; the music belongs to its composers",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.2.0/spelling-invaders-web.zip",
-    "size": 12895933,
-    "sha256": "4de1399e56906fa1b7027a7ab42102732b8613ca838a88d4c68e2b4133abbc9d"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.2.1/spelling-invaders-web.zip",
+    "size": 12895303,
+    "sha256": "ffeea44c82e081254616292b6db68f70ed6e2b88d901dde84185f35113dd4754"
   },
   "network": {
     "app": "spelling-invaders",
