@@ -22,8 +22,9 @@ const CHAT_LOOK = `
   button { cursor: pointer; flex: none; }
   button:hover { border-color: #8cc8ff; }
   input { flex: 1; min-width: 0; -webkit-user-select: text; user-select: text; }
-  output { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9aa0b0; }
-  output.new { color: #f0b43c; }
+  output { display: flex; flex-direction: column; justify-content: flex-end; height: 48px; padding: 4px 12px 0; font-size: 15px; line-height: 22px; }
+  output div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9aa0b0; }
+  output div.new { color: #f0b43c; }
   section { position: absolute; left: 0; right: 0; bottom: 100%; height: min(260px, 40vh); box-sizing: border-box;
             display: flex; flex-direction: column; gap: 4px; padding: 10px 16px; background: #1d2029; border-top: 1px solid #2c303c; }
   p { margin: 0; color: #9aa0b0; font-size: 14px; }
@@ -32,10 +33,6 @@ const CHAT_LOOK = `
   li b { color: #8cc8ff; }
   li.mine b { color: #f0b43c; }
   li button { min-height: 24px; padding: 0 8px; margin-left: 8px; font-size: 12px; color: #9aa0b0; background: none; }
-  @media (max-width: 700px) {
-    form { flex-wrap: wrap; gap: 4px 8px; }
-    output { flex-basis: 100%; font-size: 14px; }
-  }
 `;
 
 function element(tag, properties, ...children) {
@@ -99,18 +96,19 @@ const tellGameItsSpaceChanged = () => window.dispatchEvent(new Event('resize'));
 
 const LONGEST_MESSAGE = 300;
 const MOST_LINES = 200;
+const ROWS_IN_VIEW = 2;
 const NEW_FOR_MS = 6000;
 
 class ChatStrip {
   constructor() {
     this.toggle = element('button', { type: 'button', textContent: 'Chat', ariaExpanded: 'false' });
-    this.newest = element('output');
+    this.latest = element('output');
     this.input = element('input', { maxLength: LONGEST_MESSAGE, ariaLabel: 'Message', placeholder: 'Message', autocomplete: 'off' });
-    this.form = element('form', {}, this.newest, this.toggle, this.input, element('button', { textContent: 'Send' }));
+    this.form = element('form', {}, this.toggle, this.input, element('button', { textContent: 'Send' }));
     this.status = element('p');
     this.lines = element('ol', { ariaLabel: 'Chat messages' });
     this.history = element('section', { hidden: true, ariaLabel: 'Chat' }, this.status, this.lines);
-    this.part = sitePart('site-chat', CHAT_LOOK, this.history, this.form);
+    this.part = sitePart('site-chat', CHAT_LOOK, this.history, this.latest, this.form);
     this.hiddenPeople = new Set();
     this.listen();
   }
@@ -177,7 +175,7 @@ class ChatStrip {
 
   tellStatus(status) {
     this.status.textContent = status;
-    if (this.lines.children.length === 0) this.newest.textContent = status;
+    if (this.lines.children.length === 0) this.latest.replaceChildren(element('div', { textContent: status }));
   }
 
   said({ name, text, isMine }) {
@@ -185,17 +183,19 @@ class ChatStrip {
     const line = element('li', { className: isMine ? 'mine' : '' }, element('b', { textContent: name }), ` ${text}`);
     if (!isMine) line.append(this.hideButton(name));
     line.dataset.name = name;
+    if (this.lines.children.length === 0) this.latest.replaceChildren();
     this.lines.append(line);
     if (this.lines.children.length > MOST_LINES) this.lines.firstChild.remove();
     this.showLastLine();
-    this.showNewest(`${name}: ${text}`, { isNew: !isMine });
+    this.showLatest(`${name}: ${text}`, { name, isNew: !isMine });
   }
 
-  showNewest(text, { isNew }) {
-    this.newest.textContent = text;
-    this.newest.classList.toggle('new', isNew);
-    clearTimeout(this.newEnds);
-    this.newEnds = setTimeout(() => this.newest.classList.remove('new'), NEW_FOR_MS);
+  showLatest(text, { name = '', isNew = false }) {
+    const row = element('div', { textContent: text, className: isNew ? 'new' : '' });
+    row.dataset.name = name;
+    this.latest.append(row);
+    if (this.latest.children.length > ROWS_IN_VIEW) this.latest.firstChild.remove();
+    setTimeout(() => row.classList.remove('new'), NEW_FOR_MS);
   }
 
   hideButton(name) {
@@ -206,10 +206,10 @@ class ChatStrip {
 
   hidePerson(name) {
     this.hiddenPeople.add(name);
-    for (const line of [...this.lines.children]) if (line.dataset.name === name) line.remove();
+    for (const line of [...this.lines.children, ...this.latest.children]) if (line.dataset.name === name) line.remove();
     const notice = `You won't see messages from ${name} in this game.`;
     this.lines.append(element('li', {}, notice));
-    this.showNewest(notice, { isNew: false });
+    this.showLatest(notice, {});
   }
 
   showLastLine() { this.lines.scrollTop = this.lines.scrollHeight; }

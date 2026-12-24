@@ -38,8 +38,8 @@ frame.leaveChat();                                          // when the player l
 - `code` is your game's join code. Everyone who gives the same code is in the same chat, so it reaches exactly the
   people who could join the game: friends with the code in a private game, anyone at all in an open one.
 - Call `joinChat` as often as you like; the same code and name change nothing.
-- The chat is a strip across the bottom of the page, in lobbies and during play. It shows the newest message and a
-  box to type in; **Chat** unfolds the earlier messages upwards, over the page.
+- The chat is a strip across the bottom of the page, in lobbies and during play. It shows the two newest
+  messages, with a box to type in on the row below; **Chat** unfolds the earlier messages upwards, over the page.
 - The strip pads `<body>` by its own height, so a page that scrolls needs nothing more. A game that fills the window
   must leave room for it: `height: calc(100dvh - var(--site-chat-height, 0px))`. The height is 0 without a chat, and
   can change while playing, so fit a canvas to its element, not to the window. The window gets a `resize` event
