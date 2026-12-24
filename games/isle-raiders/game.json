@@ -1,0 +1,16 @@
+{
+  "id": "isle-raiders",
+  "name": "Isle Raiders",
+  "blurb": "Something is rowing in out of the fog. Place your squads, build walls and towers, pick a house to call your own, and train a dragon. Hold out through eight waves of raiders, rats and witches, alone or online with up to six players.",
+  "image": "isle-raiders.jpg",
+  "authors": ["Dan Julicher"],
+  "contact": "github:N9RGK",
+  "source": "https://github.com/N9RGK/isle-raiders",
+  "license": "MIT",
+  "play": {
+    "url": "https://github.com/N9RGK/isle-raiders/releases/download/v0.5.1/isle-raiders-web.zip",
+    "size": 10403551,
+    "sha256": "f3be3da236d2e4728cddb74726c9796b2189d5671b55e9021a51548ba53213b8"
+  },
+  "network": { "app": "isle-raiders", "versions": ["5"] }
+}
