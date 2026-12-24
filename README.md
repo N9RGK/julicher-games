@@ -19,6 +19,7 @@ checks them against the checksums you gave, and publishes them.
 | [docs/packaging.md](docs/packaging.md) | What each download must contain (Mac, Windows, Pico, RX72N) |
 | [docs/browser-play.md](docs/browser-play.md) | Requirements for the browser build: the page's rules, phones and tablets, caching |
 | [docs/networking-library.md](docs/networking-library.md) | **Online play, start here:** the site's networking library, and how to appear in the lobby of all games |
+| [docs/site-frame.md](docs/site-frame.md) | The bar every game shares in its menus and lobbies, and its chat |
 | [docs/porting.md](docs/porting.md) | **Already on the site?** Joining from the lobby, and moving an existing game to the library |
 | [docs/network-games.md](docs/network-games.md) | The relay underneath it, for desktop games and games that want full control |
 | [games/](games/) | One folder per game; `games/_template/` to copy |

@@ -3,7 +3,7 @@
 //   node tools/preview.mjs <build folder> [id]        then open http://localhost:8080/play/<id>/
 // Same headers as the site (Content-Security-Policy, no-cache, content types), and /v1/ (the relay,
 // WebSockets included) passed on to RELAY (default 127.0.0.1:3400: run it with "cd relay && npm start").
-// The site's own pages are here too: the networking library at /net/ and the lobby at /lobby/. NET_RELEASE=next
+// The site's own pages are here too: the networking library at /net/, the lobby at /lobby/ and the frame at /frame/. NET_RELEASE=next
 // tries the unreleased library.
 // PORT (default 8080) and HOST (default 127.0.0.1; 0.0.0.0 to try it from a phone) change where it listens.
 import http from 'node:http';
@@ -27,7 +27,7 @@ const TYPES = {
 };
 const PREFIX = `/play/${id}/`;
 const REPO = path.resolve(import.meta.dirname, '..');
-const SITE_FOLDERS = ['/net/', '/lobby/'];
+const SITE_FOLDERS = ['/net/', '/lobby/', '/frame/'];
 
 function catalog() {
   const games = fs.readdirSync(path.join(REPO, 'games'), { withFileTypes: true })
