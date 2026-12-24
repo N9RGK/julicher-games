@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared counter</title>
+<style>body { font: 18px system-ui; margin: 30px; } button { font: inherit; padding: 8px 16px; } #count { font-size: 60px; }</style>
+</head>
+<body>
+<div id="menu">
+  <label>Name <input id="name" value="Player" maxlength="16"></label>
+  <button id="host">Host</button>
+  <label>Code <input id="code" maxlength="6" size="8"></label>
+  <button id="join">Join</button>
+</div>
+<div id="game" hidden>
+  <p>Code <b id="shown-code"></b>. <span id="players"></span></p>
+  <p id="count">0</p>
+  <button id="add">Add one</button> <button id="leave">Leave</button>
+</div>
+<p id="message" role="status"></p>
+<script type="module" src="counter.js"></script>
+</body>
+</html>

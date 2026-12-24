@@ -135,6 +135,7 @@ async function check(dir) {
     else if (n.app !== id) W(`network.app "${n.app}" differs from the game's id; fine if intended`);
     if (!Array.isArray(n?.versions) || !n.versions.length || n.versions.some(v => typeof v !== 'string' || !/^[0-9A-Za-z.-]{1,16}$/.test(v)))
       E('network.versions must list the protocol versions, each 1 to 16 characters of A-Z a-z 0-9 . -');
+    if (n?.joinLink !== undefined && typeof n.joinLink !== 'boolean') E('network.joinLink must be true or false');
   }
 
   if (FETCH && !errs.length) {

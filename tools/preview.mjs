@@ -3,6 +3,8 @@
 //   node tools/preview.mjs <build folder> [id]        then open http://localhost:8080/play/<id>/
 // Same headers as the site (Content-Security-Policy, no-cache, content types), and /v1/ (the relay,
 // WebSockets included) passed on to RELAY (default 127.0.0.1:3400: run it with "cd relay && npm start").
+// The site's own pages are here too: the networking library at /net/ and the lobby at /lobby/. NET_RELEASE=next
+// tries the unreleased library.
 // PORT (default 8080) and HOST (default 127.0.0.1; 0.0.0.0 to try it from a phone) change where it listens.
 import http from 'node:http';
 import net from 'node:net';
@@ -24,6 +26,19 @@ const TYPES = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.wasm': 'application/wasm',
 };
 const PREFIX = `/play/${id}/`;
+const REPO = path.resolve(import.meta.dirname, '..');
+const SITE_FOLDERS = ['/net/', '/lobby/'];
+
+function catalog() {
+  const games = fs.readdirSync(path.join(REPO, 'games'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name !== '_template')
+    .map(({ name }) => JSON.parse(fs.readFileSync(path.join(REPO, 'games', name, 'game.json'), 'utf8')))
+    .filter(game => game.network && game.id !== id)
+    .map(({ id, name, network, play }) => ({ id, name, ...network, play: play && `../play/${id}/` }));
+  return [...games, { id, name: id, app: id, play: `..${PREFIX}`, joinLink: true }];
+}
+const GENERATED = { '/lobby/games.json': () => JSON.stringify(catalog()) };
+if (process.env.NET_RELEASE) GENERATED['/net/v1/latest.js'] = () => `export const release = '${process.env.NET_RELEASE}';`;
 
 function send(res, code, msg) { res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(msg + '\n'); }
 
@@ -42,12 +57,18 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(`<!DOCTYPE html><meta charset="utf-8"><title>Preview</title><p><a href="${PREFIX}">Play ${id}</a></p>`);
   }
+  if (GENERATED[rel]) {
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(rel)], 'Cache-Control': 'no-cache' });
+    return res.end(GENERATED[rel]());
+  }
   if (rel === PREFIX.slice(0, -1)) { res.writeHead(301, { Location: PREFIX }); return res.end(); }
-  if (!rel.startsWith(PREFIX)) return send(res, 404, `not found (the game is at ${PREFIX})`);
-  rel = rel.slice(PREFIX.length);
+  const isSitePage = SITE_FOLDERS.some(folder => rel.startsWith(folder));
+  if (!isSitePage && !rel.startsWith(PREFIX)) return send(res, 404, `not found (the game is at ${PREFIX})`);
+  const root = isSitePage ? REPO : ROOT;
+  rel = rel.slice(isSitePage ? 1 : PREFIX.length);
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
-  const file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT + path.sep) || rel.split('/').some(p => p.startsWith('.'))) return send(res, 404, 'not found');
+  const file = path.join(root, rel);
+  if (!file.startsWith(root + path.sep) || rel.split('/').some(p => p.startsWith('.'))) return send(res, 404, 'not found');
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { console.log(`404 ${req.url}`); return send(res, 404, 'not found'); }
     const ext = path.extname(file).toLowerCase();

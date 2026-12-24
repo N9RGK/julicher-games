@@ -2,7 +2,8 @@
 // Any game can use it: rooms are kept apart by app id and protocol version, and game data is passed on unread.
 //
 //   GET  /v1/health                       "ok"
-//   GET  /v1/apps/<app>/<ver>/rooms       the public rooms, as JSON
+//   GET  /v1/apps/<app>/<ver>/rooms       one game's public rooms, as JSON
+//   GET  /v1/rooms                        every game's public rooms, locked ones too, for the site's lobby
 //   GET  /                                a small page listing the live rooms
 //   GET  /dash                            the telemetry dashboard (LAN, or Cloudflare Access; see access.mjs)
 //   WS   /dash/ws                         the dashboard's live feed
@@ -108,6 +109,11 @@ function roomView(r) {
   return { room: r.id, code: r.public ? r.code : undefined, name: r.name, players: r.peers.size, max: r.max,
            info: r.info, age: Math.round((Date.now() - r.born) / 1000) };
 }
+function lobbyView(r) {
+  const [app, ver] = r.key.split(':');
+  return { app, ver, ...roomView(r), locked: r.locked };
+}
+const publicRooms = () => [...rooms.values()].filter(r => r.public).slice(0, LIMIT.list).map(lobbyView);
 function others(r, except, fn) { for (const [id, ws] of r.peers) if (id !== except) fn(ws, id); }
 
 function closeRoom(r, why) {
@@ -287,15 +293,19 @@ function dashFile(res, name) {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(file).pipe(res);
 }
+function sendRooms(res, list) {
+  res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(list));
+}
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   const m = u.pathname.match(/^\/v1\/apps\/([^/]+)\/([^/]+)\/rooms$/);
   if (u.pathname === '/v1/health') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok\n'); }
   if (m && okApp(m[1]) && okVer(m[2])) {
     const set = lobbies.get(`${m[1]}:${m[2]}`) || new Set();
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify([...set].filter(r => r.public && !r.locked).slice(0, LIMIT.list).map(roomView)));
+    return sendRooms(res, [...set].filter(r => r.public && !r.locked).slice(0, LIMIT.list).map(roomView));
   }
+  if (u.pathname === '/v1/rooms') return sendRooms(res, publicRooms());
   const d = u.pathname.match(/^\/dash(?:\/([\w.-]*))?$/);
   if (d) {
     if (!(await access.allowed(req))) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end('the dashboard is for the LAN\n'); }

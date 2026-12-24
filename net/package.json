@@ -1,0 +1,9 @@
+{
+  "name": "meetpoint-library",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-force-exit test/*.test.mjs",
+    "release": "node release.mjs"
+  }
+}

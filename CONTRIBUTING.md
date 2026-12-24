@@ -7,8 +7,9 @@
 2. **Build the browser version** (optional, recommended). Follow [docs/browser-play.md](docs/browser-play.md),
    test it with `node tools/preview.mjs <folder> <id>`, including on a phone or tablet, then zip the
    folder so that `index.html` is at the top of the zip.
-3. **Online play** (optional). Use the Meetpoint relay as described in
-   [docs/network-games.md](docs/network-games.md). Test against your own copy of the relay (`relay/`), not
+3. **Online play** (optional). In a browser game, use the site's networking library:
+   [docs/networking-library.md](docs/networking-library.md). Load it from the site; don't put a copy in your zip.
+   Desktop games use the relay directly: [docs/network-games.md](docs/network-games.md). Test against your own copy of the relay (`relay/`), not
    the live site.
 4. **Publish the files** somewhere with a permanent HTTPS address: a GitHub Release is ideal. Each file's
    address must keep serving the same bytes for good (never re-upload a different file under the same
@@ -43,8 +44,8 @@ Edit `games/<id>/game.json`: change `release.version` (it must be new: a version
 update `notes`, `files` and their checksums, and `play` if the browser build changed. Open a pull request.
 The site shows the newest version first and keeps a few earlier ones.
 
-If your network protocol changed, change the `ver` your game sends to the relay and add it to
-`network.versions` (see [docs/network-games.md](docs/network-games.md)).
+Updates to the networking library need nothing from you. If your own rules or messages changed, change the `ver` your game sends to the relay and add it to
+`network.versions` (see [docs/networking-library.md](docs/networking-library.md)).
 
 ## Removing a game
 

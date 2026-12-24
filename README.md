@@ -18,11 +18,16 @@ checks them against the checksums you gave, and publishes them.
 | [docs/game-json.md](docs/game-json.md) | Every field of `game.json` |
 | [docs/packaging.md](docs/packaging.md) | What each download must contain (Mac, Windows, Pico, RX72N) |
 | [docs/browser-play.md](docs/browser-play.md) | Requirements for the browser build: the page's rules, phones and tablets, caching |
-| [docs/network-games.md](docs/network-games.md) | **Online play:** the Meetpoint relay's interface, for games where people play together |
+| [docs/networking-library.md](docs/networking-library.md) | **Online play, start here:** the site's networking library, and how to appear in the lobby of all games |
+| [docs/porting.md](docs/porting.md) | **Already on the site?** Joining from the lobby, and moving an existing game to the library |
+| [docs/network-games.md](docs/network-games.md) | The relay underneath it, for desktop games and games that want full control |
 | [games/](games/) | One folder per game; `games/_template/` to copy |
 | [tools/validate.mjs](tools/validate.mjs) | Checks `game.json` files (run before you open a pull request; CI runs it too) |
-| [tools/preview.mjs](tools/preview.mjs) | Serves your browser build the way the site does, with the relay, on your own computer |
+| [tools/preview.mjs](tools/preview.mjs) | Serves your browser build the way the site does, with the relay, the networking library and the lobby, on your own computer |
 | [relay/](relay/) | The relay server itself, to run locally for testing network games |
+| [net/](net/) | The networking library, as the site serves it at `/net/` |
+| [lobby/](lobby/) | The lobby of all games being played |
+| [examples/library-demo/](examples/library-demo/) | A small game that uses the networking library |
 | [examples/meetpoint-demo/](examples/meetpoint-demo/) | A tiny JavaScript relay client and a chat page that uses it |
 
 All tools need only [Node.js](https://nodejs.org) 22 or later.

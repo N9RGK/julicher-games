@@ -1,5 +1,10 @@
 # Network games: the Meetpoint relay
 
+> **Making a browser game?** Use the [networking library](networking-library.md) instead. It does what this page
+> leaves to you (reconnecting, a new host, lost messages) and is kept up to date by the site. This page is for
+> desktop games and for games that want full control of the relay. To move an existing game over, or only to give
+> it a Join button in the lobby, see [porting.md](porting.md).
+
 games.julicher.net runs **Meetpoint**, a small relay that lets players of the same game find each other and
 exchange messages. It is not a game server: it never looks inside your game's data. Your game decides what
 the messages mean, who is in charge, and how the game is kept in step.
@@ -67,7 +72,7 @@ Over the WebSocket, **text frames are JSON control messages** and **binary frame
 | `{"t":"join","room":"<room id>","name":"ALICE"}` or `{"t":"join","code":"KQ7M2X","name":"ALICE"}` | anyone | Joins by room id (from the list) or by code (case-insensitive). Reply: `welcome`, or `error` (`away`: the game behind that code has lost all its players for now; try again shortly). |
 | `{"t":"find","game":{"id":"...","key":"..."}}` | anyone | Asks the ledger about a game. Reply: `found`. |
 | `{"t":"info","info":{...}}` | host | Replaces the room's info. Everyone in the room gets it; the list shows it. |
-| `{"t":"lock","locked":true}` | host | Locks the room (game under way): it leaves the list and nobody else can join. `"locked":false` opens it again. |
+| `{"t":"lock","locked":true}` | host | Locks the room (game under way): it leaves the game's own list (the site's lobby shows it as closed) and nobody else can join. `"locked":false` opens it again. |
 | `{"t":"kick","id":3}` | host | Removes a player; they get `closed` with `why:"kicked"`. |
 | `{"t":"give","id":2}` | host | Makes that player the room's host. Everyone gets `owner` with `why:"given"`; you stay in the room as a player. |
 | `{"t":"leave"}` | anyone | Leaves the room. If the host leaves, the player with the lowest id still there becomes host (`owner`, `why:"left"`). The room closes when its last player leaves. |
@@ -185,6 +190,8 @@ The relay only moves bytes. Some patterns that work:
 
 `GET /v1/apps/<app>/<ver>/rooms` returns the same array as `rooms`, as JSON (`Cache-Control: no-store`,
 `Access-Control-Allow-Origin: *`). Handy for showing a lobby before opening a WebSocket.
+`GET /v1/rooms` returns every game's public rooms, each with its `app`, `ver` and `locked` as well; rooms under way
+and locked are included. The site's [lobby](networking-library.md#6-the-lobby) shows them.
 `GET /v1/health` returns `ok`.
 
 ## 7. Testing
