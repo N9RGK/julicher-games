@@ -8,11 +8,11 @@
   ],
   "contact": "github:n9wxu",
   "source": "https://github.com/n9wxu/education_games",
-  "license": "MIT",
+  "license": "MIT; the music belongs to its composers",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.1/spelling-sniper-web.zip",
-    "size": 109844,
-    "sha256": "7c28e936a4bb3466924bba9f398492b41b1b20fd1abc41ac19b392f3a5730cab"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/spelling-games-1.1.0/spelling-sniper-web.zip",
+    "size": 12895316,
+    "sha256": "e905e1b4832ec2728e463a4aff8cb67a1acc511f50c9ae950b99140e8f574279"
   },
   "network": {
     "app": "spelling-sniper",
