@@ -27,7 +27,20 @@ The site serves its own page at `/play/<id>/`, with your `index.html` in an ifra
 - It shows the two newest messages, with a box to type in on the row below; **Chat** unfolds the earlier messages upwards.
 - Nothing is stored. Someone who arrives later sees what is said from then on.
 - A player can hide another player's messages for the rest of the game.
-- Players of your downloadable version are not in it.
+- Players of your downloadable version are not in it, unless your game has a chat of its own and the frame carries it.
+
+### A game with its own chat
+
+If players on other platforms chat inside your game, let the frame's box be the browser's end of that chat:
+
+```js
+const chat = window.parent.carryGameChat?.({ send: text => myGame.say(text), longest: 60 });
+chat?.said({ name, text, isMine });   // every message, the player's own included
+chat?.focus();                        // start typing, from a key of your game
+chat?.end();                          // when the player leaves the game
+```
+
+Without a frame `chat` is undefined: show your own chat then, and leave it out otherwise.
 
 ## For the maintainer
 
@@ -38,5 +51,5 @@ The site serves its own page at `/play/<id>/`, with your `index.html` in an ifra
 | `frame/v2/frame.js` | the bar and the chat |
 | `frame/v2/inside.js` | in the game's page before the game: tells the page around it about rooms and the address |
 
-Caches may hold an old copy of these files for up to 4 hours, so a new one must work with the old others.
-`around.html` is part of each published game: publish the games again after changing it.
+Each published game names the version of the frame it was published with, so caches never mix two. Publish the games again
+after changing the frame: until then a game's players may have an old copy for up to 4 hours.

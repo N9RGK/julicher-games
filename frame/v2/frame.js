@@ -69,6 +69,12 @@ export function siteFrame({ game }) {
       chat = new ChatRoom({ game, code, name }, strip);
       strip.open(text => chat.say(text));
     },
+    carryChat({ send, longest = LONGEST_MESSAGE }) {
+      leaveChat();
+      strip.open(text => { send(text); return true; }, longest);
+      strip.tellStatus('Everyone in the game sees what you say here.');
+      return { said: message => strip.said(message), focus: () => strip.input.focus(), end: leaveChat };
+    },
     leaveChat,
   };
 }
@@ -102,8 +108,9 @@ class ChatStrip {
     new ResizeObserver(() => this.reserveSpace()).observe(this.part);
   }
 
-  open(say) {
+  open(say, longest = LONGEST_MESSAGE) {
     this.say = say;
+    this.input.maxLength = longest;
     document.body.append(this.part);
     this.reserveSpace();
   }
