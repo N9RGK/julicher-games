@@ -1,68 +1,42 @@
 # The site frame
 
-Every game on games.julicher.net leaves the same way: a bar at the top of its menus and lobbies, with **← All games**
-on the left. The site serves the bar, so it stays the same everywhere and can change without a new release of
-your game. Do not put a copy in your zip.
+Every game on games.julicher.net lives in the site's frame: a bar above it with **← All games**, and below it a chat for
+the people in the same online game. **Your game does nothing for this**, and should have no site menu or site chat of its own.
 
-```js
-const { siteFrame } = await import('/frame/v2/frame.js');
+The site serves its own page at `/play/<id>/`, with your `index.html` in an iframe between the bar and the chat.
+`tools/preview.mjs` does the same, so what you see there is what players get.
 
-const frame = siteFrame({ game: 'My Game', beforeLeaving: () => session?.leave() });
-frame.show();    // in every menu and lobby
-frame.hide();    // while playing: the bar goes, the chat stays below
-```
+## What your game sees
 
-| When | The page shows |
-|---|---|
-| Title, menu, lobby | the frame, with your screen below it |
-| Playing | only the game, with its own way to leave, and the chat below it |
-| After leaving a game | your lobby or menu, and the frame again |
+- Its window is the space between the bar and the chat. The size changes when the chat opens or closes, so fit your
+  canvas to the window whenever it changes.
+- Join links work: your page gets the same `#CODE` and `?query`. If your game changes them, the address bar follows.
+- `localStorage`, `sessionStorage` and relative addresses work as for any page. Your page is served as `the-game.html`, so
+  your build must not have a file of that name.
+- `document.documentElement.requestFullscreen()` keeps the bar and the chat on the screen. Any other element fills it alone.
+- Keys typed into a message never reach your game. A press on the game gives it the keyboard again.
+- A link out of `/play/<id>/` opens in the whole tab.
 
-- Leaving a game goes to your lobby, never straight to the main page.
-- `beforeLeaving` runs when the player follows **← All games**. Leave the room there, so others are not kept
-  waiting for someone who has gone.
-- The frame is the first thing in `<body>` and pushes your page down by its own height. It sticks to the top
-  when the page scrolls. A game that draws on a full-page canvas should size the canvas to the space left.
-- If the import fails, show your own link to `../../` instead.
+## The chat
 
-## Chat
-
-The frame also holds a chat for the people in one game. Say which game the player is in, and the frame does the
-rest, whatever networking your game uses:
-
-```js
-frame.joinChat({ code: session.code, name: playerName });   // as soon as the player hosts or joins
-frame.leaveChat();                                          // when the player leaves the game
-```
-
-- `code` is your game's join code. Everyone who gives the same code is in the same chat, so it reaches exactly the
-  people who could join the game: friends with the code in a private game, anyone at all in an open one.
-- Call `joinChat` as often as you like; the same code and name change nothing.
-- The chat is a strip across the bottom of the page, in lobbies and during play. It shows the two newest
-  messages, with a box to type in on the row below; **Chat** unfolds the earlier messages upwards, over the page.
-- The strip pads `<body>` by its own height, so a page that scrolls needs nothing more. A game that fills the window
-  must leave room for it: `height: calc(100dvh - var(--site-chat-height, 0px))`. The height is 0 without a chat, and
-  can change while playing, so fit a canvas to its element, not to the window. The window gets a `resize` event
-  whenever the bar or the strip changes the space your game has.
-- Keys typed into a message never reach your game.
+- It follows the relay ([network-games.md](network-games.md)): a player who hosts or joins a room is in the chat of
+  that room until they leave it. A game that is not online has no chat.
+- Everyone with the room's join code is in the same chat: friends in a private game, anyone at all in an open one.
+- The name shown is the `name` your game sends with `join`. For a host it is the start of the room's name: the host of
+  `ANN'S GAME` chats as `ANN`.
+- It shows the two newest messages, with a box to type in on the row below; **Chat** unfolds the earlier messages upwards.
 - Nothing is stored. Someone who arrives later sees what is said from then on.
 - A player can hide another player's messages for the rest of the game.
-
-### If your game has its own chat
-
-The strip can carry it, so that players on other platforms are in the same conversation:
-
-```js
-const chat = frame.carryChat({ send: text => myGame.say(text), longest: 60 });
-chat.said({ name, text, isMine });   // for every message, the player's own included
-chat.focus();                        // to start typing, from a key of your game
-frame.leaveChat();
-```
-
-Leave the game's own chat line out while the strip carries it.
+- Players of your downloadable version are not in it.
 
 ## For the maintainer
 
-`frame.js` keeps its address when it changes, and caches may hold the old one for up to 4 hours. Keep it one
-self-contained file, so that an old copy still works. Within `v2`, `siteFrame`, `show`, `hide`, `joinChat`,
-`carryChat`, `leaveChat` and `--site-chat-height` keep working as described here; a change that breaks one of them is a `v3`.
+| File | Runs |
+|---|---|
+| `frame/put-in-frame.mjs` | when a game is published or previewed: makes the two pages from the game's `index.html` |
+| `frame/v2/around.html`, `around.js` | the page around the game |
+| `frame/v2/frame.js` | the bar and the chat |
+| `frame/v2/inside.js` | in the game's page before the game: tells the page around it about rooms and the address |
+
+Caches may hold an old copy of these files for up to 4 hours, so a new one must work with the old others.
+`around.html` is part of each published game: publish the games again after changing it.
