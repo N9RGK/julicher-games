@@ -1,0 +1,23 @@
+{
+  "id": "spelling-invaders",
+  "name": "Spelling Invaders",
+  "blurb": "Words fall from space. Rescue the ones that are spelled right and let the misspellings go by. Eight levels of words, bombs to earn, and up to eight players online.",
+  "image": "spelling-invaders.jpg",
+  "authors": [
+    "Joseph Julicher"
+  ],
+  "contact": "github:n9wxu",
+  "source": "https://github.com/n9wxu/education_games",
+  "license": "MIT",
+  "play": {
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.0/spelling-invaders-web.zip",
+    "size": 109591,
+    "sha256": "f41d431d6f34a34e184d136d235a1e4f16b48a337f12562623f705217f851f22"
+  },
+  "network": {
+    "app": "spelling-invaders",
+    "versions": [
+      "1"
+    ]
+  }
+}
