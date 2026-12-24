@@ -172,9 +172,10 @@ class Session {
     let player = this.#roster.find(known => known.id === id);
     if (!player) {
       this.#forgetLongestAbsent();
-      player = { id, name: cleanName(name), peer: null };
+      player = { id, peer: null };
       this.#roster.push(player);
     }
+    player.name = cleanName(name);
     player.peer = peer;
     this.#game.playerArrived?.(publicView(player));
     this.#rosterChanged();

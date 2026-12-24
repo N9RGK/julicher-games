@@ -1,7 +1,7 @@
 {
   "id": "crossroads",
   "name": "Crossroads",
-  "blurb": "Tower defense where the other players build the waves. Wall off your roads and upgrade your towers, then train soldiers, tanks and dragons and send them to your rivals. Two to six players online, or play against the computer.",
+  "blurb": "Tower defense where the other players build the waves. Drill for goo, pipe it to your factories and let them build soldiers, tanks and dragon riders, or play the classic war with money alone. Two to six players online, or play against the computer.",
   "image": "crossroads.jpg",
   "authors": [
     "Joseph Julicher"
@@ -9,14 +9,14 @@
   "contact": "github:n9wxu",
   "license": "All rights reserved",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/crossroads-0.3.0/crossroads-web.zip",
-    "size": 39167,
-    "sha256": "102806dd44f72f8f246af4162b6c7668d5a9c28545c105b56e6daf374251a276"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/crossroads-0.4.0/crossroads-web.zip",
+    "size": 70932,
+    "sha256": "e9797a52db2297e7dcf716a63daa678f78ce96871ac215a1bb6f718638acec33"
   },
   "network": {
     "app": "crossroads",
     "versions": [
-      "4"
+      "5"
     ],
     "joinLink": true
   }
