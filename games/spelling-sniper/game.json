@@ -1,0 +1,23 @@
+{
+  "id": "spelling-sniper",
+  "name": "Spelling Sniper",
+  "blurb": "Spot the misspelled words, shoot them down, then type them the right way. Eight levels of words, alone or with up to eight players online.",
+  "image": "spelling-sniper.jpg",
+  "authors": [
+    "Joseph Julicher"
+  ],
+  "contact": "github:n9wxu",
+  "source": "https://github.com/n9wxu/education_games",
+  "license": "MIT",
+  "play": {
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.0/spelling-sniper-web.zip",
+    "size": 109582,
+    "sha256": "ce1e64694e1fb12ca8fcaeebeae085964e664ddcc8b7bcc30751ce296f897b2d"
+  },
+  "network": {
+    "app": "spelling-sniper",
+    "versions": [
+      "1"
+    ]
+  }
+}
