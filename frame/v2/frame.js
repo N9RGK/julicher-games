@@ -1,3 +1,5 @@
+import { sha256Hex } from './sha256.js';
+
 const LOOK = `
   :host { z-index: 10; display: block; color: #e8e9ee; font: 16px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; }
   [hidden] { display: none !important; }
@@ -63,7 +65,7 @@ export function siteFrame({ game }) {
   return {
     show() { document.body.prepend(bar); },
     joinChat({ code, name }) {
-      if (!crypto.subtle || (chat?.code === code && chat.name === name)) return;
+      if (chat?.code === code && chat.name === name) return;
       if (chat?.code === code) chat.leave();
       else leaveChat();
       chat = new ChatRoom({ game, code, name }, strip);
@@ -203,9 +205,8 @@ const relayAddress = () => `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//
 
 // Everyone who knows a game's join code finds the same relay room, through the relay's ledger of games
 // (docs/network-games.md): the first one opens it and the rest are told where it is.
-async function sharedRoomOf(game, code) {
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${game}:${code}`)));
-  const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+function sharedRoomOf(game, code) {
+  const hex = sha256Hex(`${game}:${code}`);
   return { id: hex.slice(0, 32), key: hex.slice(32) };
 }
 
@@ -213,10 +214,8 @@ class ChatRoom {
   constructor({ game, code, name }, strip) {
     Object.assign(this, { code, name, strip, people: new Map(), recent: new Map(), hasLeft: false, retryMs: RETRY_MS });
     strip.connecting();
-    sharedRoomOf(game, code).then(room => {
-      this.sharedRoom = room;
-      this.connect();
-    });
+    this.sharedRoom = sharedRoomOf(game, code);
+    this.connect();
   }
 
   connect() {

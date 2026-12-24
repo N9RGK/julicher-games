@@ -48,7 +48,7 @@ Without a frame `chat` is undefined: show your own chat then, and leave it out o
 |---|---|
 | `frame/put-in-frame.mjs` | when a game is published or previewed: makes the two pages from the game's `index.html` |
 | `frame/v2/around.html`, `around.js` | the page around the game |
-| `frame/v2/frame.js` | the bar and the chat |
+| `frame/v2/frame.js`, `sha256.js` | the bar and the chat |
 | `frame/v2/inside.js` | in the game's page before the game: tells the page around it about rooms and the address |
 
 Each published game names the version of the frame it was published with, so caches never mix two. Publish the games again
