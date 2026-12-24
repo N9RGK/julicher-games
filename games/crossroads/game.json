@@ -9,9 +9,9 @@
   "contact": "github:n9wxu",
   "license": "All rights reserved",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/crossroads-0.5.0/crossroads-web.zip",
-    "size": 71503,
-    "sha256": "0dc457d76aeaec8bcafee111a3b31780ec528cdf1937a46076a96b6a6159b6bc"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/crossroads-0.5.1/crossroads-web.zip",
+    "size": 71486,
+    "sha256": "dcd78b9e704dfb519d2b94506678fc4203b0f43715c41e7f2fde94cc585cdb7c"
   },
   "network": {
     "app": "crossroads",
