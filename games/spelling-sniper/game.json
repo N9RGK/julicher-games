@@ -10,9 +10,9 @@
   "source": "https://github.com/n9wxu/education_games",
   "license": "MIT",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.0/spelling-sniper-web.zip",
-    "size": 109582,
-    "sha256": "ce1e64694e1fb12ca8fcaeebeae085964e664ddcc8b7bcc30751ce296f897b2d"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.1/spelling-sniper-web.zip",
+    "size": 109844,
+    "sha256": "7c28e936a4bb3466924bba9f398492b41b1b20fd1abc41ac19b392f3a5730cab"
   },
   "network": {
     "app": "spelling-sniper",

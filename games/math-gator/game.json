@@ -10,9 +10,9 @@
   "source": "https://github.com/n9wxu/education_games",
   "license": "MIT",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.0/math-gator-web.zip",
-    "size": 834554,
-    "sha256": "d9ea052cb1bcf5914e4d78a804eee6937f0d8c53e66cc5c9a7014b43fcb11faa"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/learning-games-1.0.1/math-gator-web.zip",
+    "size": 834753,
+    "sha256": "742afb0ed6bd868c8cd5458c918c8d6de041ffde7d5935842b13c1731ff23d3f"
   },
   "network": {
     "app": "math-gator",
