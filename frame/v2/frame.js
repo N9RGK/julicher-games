@@ -21,7 +21,7 @@ const CHAT_LOOK = `
                   min-height: 40px; padding: 0 14px; box-sizing: border-box; }
   button { cursor: pointer; flex: none; }
   button:hover { border-color: #8cc8ff; }
-  input { flex: 1; min-width: 0; }
+  input { flex: 1; min-width: 0; -webkit-user-select: text; user-select: text; }
   output { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9aa0b0; }
   output.new { color: #f0b43c; }
   section { position: absolute; left: 0; right: 0; bottom: 100%; height: min(260px, 40vh); box-sizing: border-box;
@@ -68,8 +68,16 @@ export function siteFrame({ game, beforeLeaving = () => {} }) {
     strip.close();
   };
   return {
-    show: () => { if (!bar.isConnected) document.body.prepend(bar); },
-    hide: () => bar.remove(),
+    show() {
+      if (bar.isConnected) return;
+      document.body.prepend(bar);
+      tellGameItsSpaceChanged();
+    },
+    hide() {
+      if (!bar.isConnected) return;
+      bar.remove();
+      tellGameItsSpaceChanged();
+    },
     joinChat({ code, name }) {
       if (!crypto.subtle || (chat?.code === code && chat.name === name)) return;
       if (chat?.code === code) chat.leave();
@@ -77,9 +85,17 @@ export function siteFrame({ game, beforeLeaving = () => {} }) {
       chat = new ChatRoom({ game, code, name }, strip);
       strip.open(text => chat.say(text));
     },
+    carryChat({ send, longest = LONGEST_MESSAGE }) {
+      leaveChat();
+      strip.open(text => { send(text); return true; }, longest);
+      strip.tellStatus('Everyone in the game sees what you say here.');
+      return { said: message => strip.said(message), focus: () => strip.input.focus() };
+    },
     leaveChat,
   };
 }
+
+const tellGameItsSpaceChanged = () => window.dispatchEvent(new Event('resize'));
 
 const LONGEST_MESSAGE = 300;
 const MOST_LINES = 200;
@@ -106,12 +122,16 @@ class ChatStrip {
       this.send();
     });
     this.input.addEventListener('keydown', event => { if (event.key === 'Escape') this.giveKeysBack(); });
-    for (const type of ['keydown', 'keyup', 'keypress']) this.input.addEventListener(type, keepFromGame);
+    // The game does hear keyup: a key may have been held down before the chat took the keyboard.
+    for (const type of ['keydown', 'keypress']) this.input.addEventListener(type, keepFromGame);
+    // A game that cancels its pointer events would otherwise never get the keyboard back.
+    window.addEventListener('pointerdown', event => { if (event.target !== this.part) this.input.blur(); }, true);
     new ResizeObserver(() => this.reserveSpace()).observe(this.part);
   }
 
-  open(say) {
+  open(say, longest = LONGEST_MESSAGE) {
     this.say = say;
+    this.input.maxLength = longest;
     document.body.append(this.part);
     this.reserveSpace();
   }
@@ -128,6 +148,7 @@ class ChatStrip {
     const height = `${this.part.offsetHeight}px`;
     document.documentElement.style.setProperty('--site-chat-height', height);
     document.body.style.paddingBottom = height;
+    tellGameItsSpaceChanged();
   }
 
   unfold(isOpen) {
