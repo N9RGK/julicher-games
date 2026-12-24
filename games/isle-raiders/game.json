@@ -1,16 +1,16 @@
 {
   "id": "isle-raiders",
   "name": "Isle Raiders",
-  "blurb": "Something is rowing in out of the fog. Lead your squads, build walls and towers, and hold the beaches. Play a quick game, or a campaign: build up your own island, sound the horn, and sail with up to five friends to islands in need.",
+  "blurb": "Something is rowing in out of the fog. Lead your squads, build walls and towers, and hold the beaches. Play a quick game, or a campaign: build up your own island, sail with up to five friends, win a dragon, and sink the ship that throws boulders.",
   "image": "isle-raiders.jpg",
   "authors": ["Dan Julicher"],
   "contact": "github:N9RGK",
   "source": "https://github.com/N9RGK/isle-raiders",
   "license": "MIT",
   "play": {
-    "url": "https://github.com/N9RGK/isle-raiders/releases/download/v0.11.1/isle-raiders-web.zip",
-    "size": 10579248,
-    "sha256": "4691989911350e0c00ee6f1b04c702754a47c0aff5fd9d5441bc9bb8fa153be3"
+    "url": "https://github.com/N9RGK/isle-raiders/releases/download/v0.14.0/isle-raiders-web.zip",
+    "size": 10679829,
+    "sha256": "2ee7acad610322b32694748ad8927c2e1d4e2decdd4feab93a1a6adfb2795b0d"
   },
-  "network": { "app": "isle-raiders", "versions": ["15"], "joinLink": true }
+  "network": { "app": "isle-raiders", "versions": ["18"], "joinLink": true }
 }
