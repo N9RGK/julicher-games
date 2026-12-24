@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const read = file => fs.readFileSync(new URL(`./v2/${file}`, import.meta.url), 'utf8');
-const versionOfFrame = () => ['frame.js', 'around.js', 'inside.js']
+const versionOfFrame = () => ['frame.js', 'sha256.js', 'around.js', 'inside.js']
   .reduce((hash, file) => hash.update(read(file)), createHash('sha256')).digest('hex').slice(0, 10);
 
 const escapeHtml = text => text.replace(/[&<>"]/g, sign => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[sign]));
