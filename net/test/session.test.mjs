@@ -164,3 +164,14 @@ test('a host whose game stops loses the room to a player who is awake', { timeou
   leaveAll(ann, bob, cat);
 });
 });
+
+test('a player who returns under another name is known by the new one', { timeout: 40000 }, async () => {
+  const [ann, bob, cat] = await threePlayers();
+  bob.session.leave();
+  const renamed = new Words('popcorn');
+  const player = { id: 'id-Bob', name: 'popcorn' };
+  renamed.session = await library.joinGame({ ...options(renamed), player, code: ann.session.code });
+  await until(() => ann.log.includes('+popcorn'), 'the host hears the new name');
+  assert.deepEqual(ann.session.players.map(({ name }) => name).sort(), ['Ann', 'Cat', 'popcorn']);
+  leaveAll(ann, renamed, cat);
+});
