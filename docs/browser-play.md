@@ -13,8 +13,9 @@ https://games.julicher.net/play/<id>/
 
 - `index.html` must be at the top level. It is what players open.
 - Use **relative** paths for everything (`game.js`, `assets/level1.png`), never `/` or full URLs, so the
-  build works under `/play/<id>/` and in the local preview.
-- Everything the game needs must be in the zip. Nothing may be loaded from other sites: no CDNs, web
+  build works under `/play/<id>/` and in the local preview. The one exception is the site's networking library,
+  `/net/v1/meetpoint.js`.
+- Everything else the game needs must be in the zip. Nothing may be loaded from other sites: no CDNs, web
   fonts, analytics or ads.
 - Keep it reasonable: under 50 MB unpacked, ideally a few MB. People play on phones.
 
@@ -84,7 +85,10 @@ Many players will be on a phone or tablet with no keyboard or mouse:
 
 ## Online play
 
-The page is on the same address as the relay, so connect to
+Use the site's [networking library](networking-library.md), and accept join links (`/play/<id>/#CODE`) so that
+players can come straight from the lobby.
+
+Without the library: the page is on the same address as the relay, so connect to
 
 ```js
 const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/v1/ws?app=<app>&ver=<ver>`);

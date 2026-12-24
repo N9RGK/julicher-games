@@ -52,7 +52,7 @@ games/moon-miner/
 | `license` | yes | The game's license (an SPDX id such as `MIT`, `GPL-3.0-only`, `CC-BY-4.0`) or `All rights reserved`. |
 | `release` | one of `release` or `play` | The downloadable version (below). |
 | `play` | one of `release` or `play` | The browser build (below). |
-| `network` | if it plays online | `app`: the app id your game gives the relay (normally the same as `id`); `versions`: the protocol versions this release speaks. |
+| `network` | if it plays online | `app`: the app id your game gives the relay (normally the same as `id`); `versions`: the protocol versions this release speaks; `joinLink`: `true` if `/play/<id>/#CODE` joins that game, which gives it a button in the [lobby](networking-library.md#6-the-lobby). |
 
 ### release
 

@@ -116,6 +116,18 @@ ok((await f.wait(T('error'), 3000)).code === 'too-fast', 'flooding is refused');
 
 const res = await fetch(BASE.replace(/^ws/, 'http') + '/v1/apps/testgame/1/rooms');
 ok(res.ok && Array.isArray(await res.json()), 'HTTP room list works');
+{
+  const everyRoom = () => fetch(BASE.replace(/^ws/, 'http') + '/v1/rooms').then(r => r.json());
+  const open = client('lobbytest', '7', { 'cf-connecting-ip': '198.51.100.90' }); await open.open;
+  const secret = client('lobbytest', '8', { 'cf-connecting-ip': '198.51.100.91' }); await secret.open;
+  open.send({ t: 'host', name: 'SHOWN', public: true }); await open.wait(T('hosted'));
+  secret.send({ t: 'host', name: 'HIDDEN', public: false }); await secret.wait(T('hosted'));
+  open.send({ t: 'lock' }); open.send({ t: 'ping' }); await open.wait(T('pong'));
+  const mine = (await everyRoom()).filter(r => r.app === 'lobbytest');
+  ok(mine.length === 1 && mine[0].name === 'SHOWN' && mine[0].ver === '7' && mine[0].locked === true,
+     'the list of all games has public rooms of every game, locked ones too, and no private ones');
+  open.send({ t: 'leave' }); secret.send({ t: 'leave' });
+}
 
 // ---- the ledger: a game outlives a drop that takes every player off at once
 const AT = n => ({ 'cf-connecting-ip': '198.51.100.' + n });   // (a player elsewhere: the rooms opened above count against this machine)
