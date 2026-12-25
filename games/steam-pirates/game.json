@@ -1,0 +1,23 @@
+{
+  "id": "steam-pirates",
+  "name": "Steam Pirates",
+  "blurb": "Captain an airship across a parchment map of the world in 1895. Trade tea, silk and automata between the great powers, find work in the airship bar, hire a crew, bolt on steam cannons and fight pirates. Play alone, or with up to eight captains online.",
+  "image": "steam-pirates.jpg",
+  "authors": [
+    "Joseph Julicher"
+  ],
+  "contact": "github:n9wxu",
+  "license": "All rights reserved",
+  "play": {
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/steam-pirates-0.1.0/steam-pirates-web.zip",
+    "size": 308885,
+    "sha256": "41b0d93dd526167950f7a05beb8ff56044bf07005d302241921a318926ff68d2"
+  },
+  "network": {
+    "app": "steam-pirates",
+    "versions": [
+      "1"
+    ],
+    "joinLink": true
+  }
+}
