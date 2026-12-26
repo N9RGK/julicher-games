@@ -1,7 +1,7 @@
 {
   "id": "steam-pirates",
   "name": "Steam Pirates",
-  "blurb": "Captain an airship across a parchment map of the world in 1895. Trade tea, silk and automata between the great powers, serve your flag, and work your way up from a penny balloon to an ironclad. Hire a crew and escorts, bolt on steam cannons and fight pirates. Play alone, or with up to eight captains online.",
+  "blurb": "Captain an airship across a parchment map of the world in 1895. Trade tea, silk and automata between the great powers, serve your flag, and work your way up from a penny balloon to an ironclad. Hire a crew and escorts, bolt on steam cannons and fight pirates. Play alone, with friends, or in the open sky, one world shared by everyone.",
   "image": "steam-pirates.jpg",
   "authors": [
     "Joseph Julicher"
@@ -9,14 +9,14 @@
   "contact": "github:n9wxu",
   "license": "All rights reserved",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/steam-pirates-0.3.0/steam-pirates-web.zip",
-    "size": 372270,
-    "sha256": "8ae920383f7cdb43ba00b0c7cce9278d4f5242844497c30e8f1d28fe6fd7f4e6"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/steam-pirates-0.4.0/steam-pirates-web.zip",
+    "size": 396459,
+    "sha256": "57d8fb00ebb03771dc942ea01c193be035969a9a215bc87ff7c05f149b7cd289"
   },
   "network": {
     "app": "steam-pirates",
     "versions": [
-      "3"
+      "4"
     ],
     "joinLink": true
   }
