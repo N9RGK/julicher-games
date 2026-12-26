@@ -8,9 +8,9 @@
   "source": "https://github.com/N9RGK/isle-raiders",
   "license": "MIT",
   "play": {
-    "url": "https://github.com/N9RGK/isle-raiders/releases/download/v0.19.0/isle-raiders-web.zip",
-    "size": 10857841,
-    "sha256": "7e699db62172b11a96ad5e5a67f0b969f163d98d9706da2768ee4f062070f7b4"
+    "url": "https://github.com/N9RGK/isle-raiders/releases/download/v0.21.1/isle-raiders-web.zip",
+    "size": 10936059,
+    "sha256": "406c09a8edf80bef55b63b647a426be84a026fa293331e9600076eefebcd0f52"
   },
-  "network": { "app": "isle-raiders", "versions": ["24"], "joinLink": true }
+  "network": { "app": "isle-raiders", "versions": ["27"], "joinLink": true }
 }
