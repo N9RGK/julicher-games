@@ -9,9 +9,9 @@
   "contact": "github:n9wxu",
   "license": "All rights reserved",
   "play": {
-    "url": "https://github.com/n9wxu/julicher-games/releases/download/steam-pirates-0.9.4/steam-pirates-web.zip",
-    "size": 648650,
-    "sha256": "bbab3f96a3f8cb8d245a92e0ba4041b7826c118e94b46608dd4d1e91cf2f0bf0"
+    "url": "https://github.com/n9wxu/julicher-games/releases/download/steam-pirates-0.9.5/steam-pirates-web.zip",
+    "size": 648717,
+    "sha256": "cbe3eacb0c5eac421db6b744aa6f57b1b0cc28f137ddabaedcd78b6a060fd9b9"
   },
   "network": {
     "app": "steam-pirates",
