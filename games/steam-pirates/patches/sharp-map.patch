@@ -1,0 +1,16 @@
+--- a/ui/frame.js
++++ b/ui/frame.js
+@@ -5,9 +5,11 @@
+ // Where something is, measured from the camera the short way round the world.
+ export const nearCamera = (camera, place) => ({ x: camera.x + eastward(camera, place), y: place.y });
+ 
+-// Sizes a canvas to its element, never sharper than 2 pixels to the point. Gives its size in points.
++// Sizes a canvas to its element, never sharper than 2 pixels to the point. Coarseness only takes away what a sharp screen has
++// beyond 1 pixel to the point: with fewer than that the browser enlarges the picture, and it is blurred. Gives its size in points.
+ export function fitCanvas(canvas, coarseness = 1) {
+-  const sharpness = Math.min(2, window.devicePixelRatio || 1) / coarseness;
++  const screen = window.devicePixelRatio || 1;
++  const sharpness = Math.max(Math.min(1, screen), Math.min(2, screen) / coarseness);
+   const { clientWidth: width, clientHeight: height } = canvas;
+   if (canvas.width !== Math.round(width * sharpness) || canvas.height !== Math.round(height * sharpness)) {
+     canvas.width = Math.round(width * sharpness);
