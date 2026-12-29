@@ -105,7 +105,7 @@ The people are invented. These are not:
 
 **Tested:** the game's checker finds no faults, and no clashes with the twelve plugins of 0.9.6 or with our others. A script accepted and finished all 163 chapters in order in the game's engine. It decided the fights and flew no long voyages, so **difficulty, time limits and pay have not been tested by a player.** The rewards of a line come to between £51,500 and £148,000.
 
-**Three things to look at closely:** the Congo line is serious, and should stay so. White Waters, Nan Madol, the hidden valley, Mount Kailash and the Congo creature belong to living traditions, and are written to respect them. We also have a draft about lost cities, not submitted yet. It has shorter ideas for Libertalia, El Dorado, the City of the Caesars, Nan Madol and Shambhala, and these quest lines would replace them.
+**Three things to look at closely:** the Congo line is serious, and should stay so. White Waters, Nan Madol, the hidden valley, Mount Kailash and the Congo creature belong to living traditions, and are written to respect them. Our lost cities suggestion has five more legends, and none is repeated here.
 
 ## Six more ideas, not written yet
 
