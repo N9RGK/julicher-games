@@ -65,3 +65,15 @@ Until those exist, `survey`, `courier`, `foe` and `warship` can carry a first ve
 - The rival you hurt has one ironclad fewer for a while, and its merchants pay for it.
 - A captain who is caught is disowned. Your own government fines you in public and pays you in private.
 - The last chapter offers a rival's better price. Changing sides keeps the ship and loses the flag.
+
+## Balance check before release
+
+Joseph tests the game's balance with simulations. **Please put this through the same tests before it goes in.** We do not know how they work, so these are only the numbers that we would look at:
+
+- **Pay for each hour**, beside trading and ordinary missions for a captain at the same stage.
+- **Strength of the enemies**, beside the ships that captains usually have when it opens.
+- **How often a captain wins**, alone, with three escorts, and with friends.
+- **Whether it can be repeated** for easy money.
+- **Upkeep**: does a big fleet earn more than its wages, coal, shot and repairs?
+
+Look hardest at how long it takes to earn an ironclad, and at whether the new gate holds captains back for too long.
