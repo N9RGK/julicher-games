@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "thunder",
+  "title": "Tesla's Stolen Thunder",
+  "stories": [
+    {
+      "id": "copy",
+      "giver": "Nikola Tesla",
+      "needs": {
+        "worth": 250000,
+        "crew": 4,
+        "rating": 4,
+        "after": {
+          "story": "tesla.story",
+          "chapters": 5
+        }
+      },
+      "chapters": [
+        {
+          "port": "New York",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -32,
+              39
+            ],
+            "reward": 12000,
+            "seconds": 2400
+          },
+          "pitch": "Tesla has not touched the crumbs, and the pigeon is worried about him. “I told you that yours was the only ray left in the world. A whaler has come in with one side of her melted like a candle. Go to the place, captain, and tell me that it was a volcano.”",
+          "letter": "It was not a volcano. You found glass floating on the sea, in a line as straight as a ruler. That is my line, at my angle, and it hums the note that my ray hums. I have told nobody what note that is. Whoever built this has read my notebook, and has a good ear. I have gone to London to ask the banks who bought six kinds of copper."
+        },
+        {
+          "port": "London",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -17,
+              48
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "A Gentleman of No Ministry",
+            "preyShip": "Plausible Denial",
+            "reward": 40000,
+            "seconds": 2600
+          },
+          "pitch": "“Null had a pupil. He calls himself Doctor One, because he thinks that it is an improvement. Six ministries know it already. The first of them has a cruiser waiting for his supply ship. If they find him before we do, there will be six rays by Christmas. Please be earlier than they are.”",
+          "letter": "The gentleman had no papers, no flag and very good boots. In his cabin was a letter from Doctor One, offering the ray at auction. The date is this month. The place is written in invisible ink, and I am ashamed to say how long it took me. It is Hamburg."
+        },
+        {
+          "port": "Hamburg",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              3,
+              57
+            ],
+            "model": "battleship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 3,
+            "prey": "The Highest Bidder",
+            "preyShip": "Going, Going",
+            "reward": 70000,
+            "seconds": 2600
+          },
+          "pitch": "Tesla is sitting with his back to the wall, and he has counted the spoons. “The auction was last night. The winner is flying home over the North Sea with my drawings and an ironclad to look after them. I do not ask you to understand the drawings, captain. I ask you to let nobody else try.”",
+          "letter": "I burned the drawings in the hotel stove. The manager has complained, because the stove has been humming ever since. There is one machine left, and he is aboard it. He has asked me to come and see what he has done with my work. I shall send you instead."
+        },
+        {
+          "port": "New York",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -48,
+              34
+            ],
+            "model": "albatross",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 4,
+            "prey": "Doctor One",
+            "preyShip": "First Principles",
+            "reward": 220000,
+            "seconds": 3600,
+            "storm": true
+          },
+          "pitch": "“He flies inside a storm, because he believes that it obeys him. It is a very good ship. I could have been proud of it. Leave nothing, captain, not a coil and not a screw. The ministries will come afterwards with nets.”",
+          "letter": "The navies arrived an hour after you had gone. They dragged the sea for nine days and found a teaspoon. I have hung it in the laboratory. Yours is again the only ray in the world, and I have decided to sleep. The pigeon will take messages. Use it well, captain. I would be sorry to have to come and ask for it back."
+        }
+      ]
+    }
+  ]
+}
