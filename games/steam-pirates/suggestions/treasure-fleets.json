@@ -1,0 +1,748 @@
+{
+  "format": 1,
+  "id": "treasure",
+  "title": "The Treasure Fleets",
+  "stories": [
+    {
+      "id": "syndicate",
+      "giver": "Dona Marina Taveira",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -65,
+              -4.5
+            ],
+            "reward": 6000,
+            "seconds": 2200
+          },
+          "pitch": "Dona Marina keeps the harbour books of Pará, and she has brought one to the bar. “Eleven airships went up the river this month to buy rubber. They came down heavy, and they paid me duty on ballast. Nobody buys ballast. Fly slowly over the upper river, captain, and tell me what they are digging.”",
+          "letter": "You saw a causeway under the water, and lamps, and cranes. My grandmother told me about that city, and I told her that she was making it up. I have written an apology and put it on her grave. The cranes belong to a syndicate with offices in four capitals and a sense of humour in none."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -55,
+              1.5
+            ],
+            "model": "clipper",
+            "guard": "cutter",
+            "tier": 2,
+            "guards": 2,
+            "prey": "Purser Aldous Finch",
+            "preyShip": "Declared Value",
+            "reward": 14000,
+            "seconds": 2400
+          },
+          "pitch": "“This is their manifest. Forty crates of ‘garden ornaments’, and two gunships to look after them. I have never owned an ornament that needed a gunship. Stop the Declared Value before she reaches the sea, and we shall see what grows in such a garden.”",
+          "letter": "The ornaments are gold, and very old, and each one is a person's face. Finch had numbered them on the backs in indelible ink. The river people have sent a schoolmaster to collect them. He knew eleven of the faces by name."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "courier",
+            "destination": "Lisbon",
+            "reward": 9000,
+            "seconds": 3000
+          },
+          "pitch": "“The syndicate says that it bought the city from a Portuguese governor in 1761. There is an archivist in Lisbon who can say whether that governor ever lived. Take her this deed, captain, and please do not let it get wet. The ink is about three weeks old.”",
+          "letter": "The archivist laughed for so long that a porter came to see if she was ill. The governor is a character in a comic opera. The syndicate has stopped pretending to have a deed and has started to buy cruisers."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -48,
+              5
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Commodore Lucien Sault",
+            "preyShip": "Reasonable Force",
+            "reward": 45000,
+            "seconds": 2800
+          },
+          "pitch": "“There is gold on the Calçoene too, and two countries are shooting at each other over it. The syndicate sells guns to both. Commodore Sault keeps the river mouth closed until his freighters are out. He has never been asked to open it politely, and I would not start now.”",
+          "letter": "Sault tells me that he was only following his contract, and has shown me the clause. It is a good contract. I have borrowed it to show our own lawyers. The river is open, and the great freighter has not sailed yet. She is waiting for the last thing in the city to be cut loose."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -44,
+              8
+            ],
+            "model": "leviathan",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 4,
+            "prey": "The Chairman",
+            "preyShip": "Going Concern",
+            "reward": 160000,
+            "seconds": 3600
+          },
+          "pitch": "The schoolmaster has come with her this time, and he does the talking. “They have taken the sun from the great hall. It is as wide as this room. Four cruisers fly with it. We have asked for help from two governments, and both asked what our share would be. You are the first to ask where it was.”",
+          "letter": "It took sixty people and a borrowed elephant to put the sun back, and I still do not know who lent the elephant. The children are taught beneath it now. The Chairman has offered to buy it, at a fair price, from his cell. The syndicate has other freighters, captain. My door is open, and so is the ledger."
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "giver": "Dona Marina Taveira",
+      "repeats": true,
+      "needs": {
+        "rating": 3,
+        "after": {
+          "story": "treasure.syndicate",
+          "chapters": 5
+        }
+      },
+      "chapters": [
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -52,
+              3
+            ],
+            "model": "clipper",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "The First Auditor",
+            "preyShip": "Rounding Error",
+            "reward": 22000,
+            "seconds": 2400
+          },
+          "pitch": "“Page one of the ledger. A fast one, three gunboats, and she is paying duty on ballast again. They do not learn, captain, but they do pay.”"
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -46,
+              7
+            ],
+            "model": "mailship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 2,
+            "prey": "The Second Auditor",
+            "preyShip": "Carried Forward",
+            "reward": 30000,
+            "seconds": 2600
+          },
+          "pitch": "“This one has painted herself as a mail liner. I asked for a stamp, and they offered me the whole post office.”"
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -40,
+              10
+            ],
+            "model": "leviathan",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 4,
+            "prey": "The Managing Director",
+            "preyShip": "Balance of Account",
+            "reward": 48000,
+            "seconds": 3200
+          },
+          "pitch": "“The big one, and four cruisers. Bring your friends and all your shot. When she is down I shall turn to a clean page, and we can begin again.”"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "amazon",
+      "title": "The treasure fleet sails",
+      "region": {
+        "name": "the Amazon and the Guianas",
+        "center": [
+          -50,
+          0
+        ],
+        "radius": 2600
+      },
+      "growsForDays": 90,
+      "repeats": true,
+      "growth": {
+        "pirates": 1.6,
+        "bounties": 2,
+        "boldness": 3
+      },
+      "news": [
+        {
+          "at": 0.3,
+          "headline": "Gold on the Calçoene!",
+          "story": "Miners are pouring into the country between Brazil and French Guiana, which both governments claim and neither has surveyed. An airship has been seen loading at night. Her captain told our correspondent that it was ballast."
+        },
+        {
+          "at": 0.7,
+          "headline": "Seven freighters wait upriver!",
+          "story": "A rubber trader has counted seven great freighters moored above the forest, and a floating battery among them with gilded railings. The insurers have asked what is aboard. They were told to mind their own premiums."
+        }
+      ],
+      "peak": {
+        "notice": "The treasure fleet is coming down the Amazon. Ask in the airship bar at Pará.",
+        "reward": 120000,
+        "news": {
+          "headline": "The treasure fleet sails!",
+          "story": "The syndicate's freighters have put to sea behind the Golden Raft, a floating battery that carries the plunder of a city nobody will admit to having found. The museums have opened a fund of £120,000 for the captains who stop her, each to be paid for the part they played."
+        },
+        "boss": {
+          "name": "Golden Raft",
+          "captain": "The Chairman's Sister",
+          "look": "fortress",
+          "squadron": [
+            "britain",
+            "america"
+          ],
+          "might": {
+            "gas": 1.6,
+            "shot": 2.1
+          },
+          "places": [
+            [
+              -46,
+              4
+            ],
+            [
+              -40,
+              1
+            ],
+            [
+              -51,
+              7
+            ]
+          ]
+        },
+        "missions": [
+          {
+            "kind": "boss",
+            "seconds": 3600,
+            "giver": "Dona Marina Taveira",
+            "pitch": "“The Golden Raft is marked on your chart. Two warships are watching her, and they will attack when you do. The Chairman's sister runs a tighter ship than he did, so bring escorts.”"
+          },
+          {
+            "kind": "bounty",
+            "spot": "boss",
+            "tier": 4,
+            "prey": "The Underwriter",
+            "preyShip": "Act of God",
+            "reward": 9000,
+            "seconds": 2600,
+            "giver": "Dona Marina Taveira",
+            "pitch": "“The Underwriter flies below the Raft and insures her against people like you. Show him the exclusions.”"
+          },
+          {
+            "kind": "supply",
+            "good": "quinine",
+            "count": 10,
+            "reward": 3200,
+            "seconds": 2400,
+            "giver": "The Schoolmaster",
+            "pitch": "“The people who are going home have a fever from the diggings. Ten crates of quinine would be worth more to us than the sun.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The treasure fleet is scattered.",
+        "news": {
+          "headline": "Museums received empty crates!",
+          "story": "Three European museums have opened their long-awaited crates and found river stones, neatly numbered in indelible ink. The schoolmaster of the upper river says that he knows nothing about it, and has asked for his ink back."
+        }
+      }
+    },
+    {
+      "id": "race",
+      "title": "The Coolgardie gold race",
+      "growsForDays": 100,
+      "repeats": true,
+      "news": [
+        {
+          "at": 0.35,
+          "headline": "Gold fleet will outrun all comers!",
+          "story": "The Coolgardie & Imperial Bullion Company will fly this season's gold to London in three of the fastest airships ever built. Asked whether he was concerned about pirates, the company's president laughed until he had to sit down. “Pirates! Ha, ha! My dear sir, no pirate alive could possibly fly fast enough to catch our fleet.” He then gave our reporter the date and the route."
+        },
+        {
+          "at": 0.75,
+          "headline": "President repeats: “Let them try!”",
+          "story": "The president of the Coolgardie & Imperial has had his remarks about pirates printed on a card, and is handing it to shareholders. The underwriters have asked him to stop. The three racers are being polished at Perth, and their cannons have been taken out to save weight."
+        }
+      ],
+      "peak": {
+        "lastsDays": 12,
+        "notice": "The Coolgardie gold fleet has left Perth for London, and it is not waiting for anyone.",
+        "news": {
+          "headline": "They're off!",
+          "story": "The first of the gold racers left Perth at dawn, to a brass band that was still tuning when she passed out of sight. The president waved from the pier with both arms. He has ordered lunch in London."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "A Gentleman from a Rival Bank",
+            "spot": [
+              100,
+              -16
+            ],
+            "model": "mailship",
+            "guard": "courier",
+            "tier": 3,
+            "guards": 2,
+            "prey": "Captain Fleet Hartnoll",
+            "preyShip": "Catch Me Who Can",
+            "reward": 24000,
+            "seconds": 2400,
+            "pitch": "“He said it in a newspaper, captain, in front of everybody. My bank would pay a great deal to see his face. The first racer crosses the ocean north-west of Perth. Bring something quick.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "red-sea",
+      "title": "The second gold racer is over the Arabian Sea",
+      "after": "treasure.race",
+      "region": {
+        "name": "the Arabian Sea",
+        "center": [
+          55,
+          14
+        ],
+        "radius": 2600
+      },
+      "growsForDays": 0,
+      "repeats": true,
+      "peak": {
+        "lastsDays": 12,
+        "notice": "The second gold racer is over the Arabian Sea.",
+        "news": {
+          "headline": "Second racer makes up time!",
+          "story": "The company has explained that the first ship was only a rehearsal. The second is said to be faster, and her captain has been told not to talk to anybody."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "A Gentleman from a Rival Bank",
+            "spot": [
+              58,
+              13
+            ],
+            "model": "mailship",
+            "guard": "courier",
+            "tier": 3,
+            "guards": 2,
+            "prey": "Captain Swift Pellow",
+            "preyShip": "No Comment",
+            "reward": 28000,
+            "seconds": 2400,
+            "pitch": "“The second one is coasting past Socotra, where the real pirates live. I think that the president chose the route himself.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "title": "The last gold racer is off Portugal",
+      "after": "treasure.red-sea",
+      "region": {
+        "name": "the Western Approaches",
+        "center": [
+          -6,
+          45
+        ],
+        "radius": 2000
+      },
+      "growsForDays": 0,
+      "repeats": true,
+      "peak": {
+        "lastsDays": 12,
+        "notice": "The last gold racer is off Portugal.",
+        "news": {
+          "headline": "Last racer in sight of home!",
+          "story": "Crowds have gathered on the London docks to see the gold come in. The president has booked a second band."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "A Gentleman from a Rival Bank",
+            "spot": [
+              -13,
+              44
+            ],
+            "model": "mailship",
+            "guard": "courier",
+            "tier": 3,
+            "guards": 2,
+            "prey": "Captain Dash Verity",
+            "preyShip": "Lunch in London",
+            "reward": 36000,
+            "seconds": 2400,
+            "pitch": "“The last racer has the largest share of the gold, and she can smell the Thames. This is your last chance to spoil a very expensive lunch.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The Coolgardie gold race is over.",
+        "news": {
+          "headline": "President declines to laugh!",
+          "story": "The president of the Coolgardie & Imperial was asked how much of the gold had reached London. He replied that the fleet had been extremely fast. Asked again, he said that speed was never the same thing as arrival. Next season's fleet will be faster."
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "title": "The Sun's Share",
+      "region": {
+        "name": "the Andes",
+        "center": [
+          -74,
+          -13
+        ],
+        "radius": 1600
+      },
+      "growsForDays": 110,
+      "repeats": true,
+      "growth": {
+        "bounties": 1.5,
+        "boldness": 2
+      },
+      "news": [
+        {
+          "at": 0.5,
+          "headline": "Lost Inca mine reopened!",
+          "story": "A company from Callao has reopened a gold mine above the forest that its last owners walled up in 1572. The engineers report that the work is excellent. They have found the owners' tools hung up neatly, as if somebody meant to come back."
+        }
+      ],
+      "peak": {
+        "lastsDays": 30,
+        "notice": "Gold is coming down from the Andes to Callao.",
+        "news": {
+          "headline": "Mountain gold comes down!",
+          "story": "Three hundred crates have reached the high airfields above Cuzco. The company calls them ore. The porters say that ore does not usually have a face."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "Professor Rosa Quispe",
+            "spot": [
+              -76.5,
+              -16.5
+            ],
+            "model": "leviathan",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 4,
+            "prey": "Superintendent Orville Crake",
+            "preyShip": "Sole Discretion",
+            "reward": 34000,
+            "seconds": 2400,
+            "pitch": "“They are melting it into bars before they ship it, because bars do not have eyes. Stop the Sole Discretion before she reaches the furnaces.”"
+          },
+          {
+            "kind": "survey",
+            "giver": "Professor Rosa Quispe",
+            "spot": [
+              -73.2,
+              -12.9
+            ],
+            "reward": 4000,
+            "seconds": 2000,
+            "pitch": "“There is a second city further down, and I would like to be the first to write about it and the last to publish the map. Fly over slowly and tell nobody but me.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The mountain passes are quiet again.",
+        "news": {
+          "headline": "Mine is walled up again!",
+          "story": "The company's engineers returned from Sunday lunch to find the mine closed with a dry-stone wall so well fitted that they could not get a knife between the blocks. The tools were hung up outside."
+        }
+      }
+    },
+    {
+      "id": "yukon",
+      "title": "The Yukon strongbox",
+      "region": {
+        "name": "the Gulf of Alaska",
+        "center": [
+          -140,
+          54
+        ],
+        "radius": 2400
+      },
+      "growsForDays": 85,
+      "repeats": true,
+      "growth": {
+        "bounties": 1.5,
+        "boldness": 2
+      },
+      "news": [
+        {
+          "at": 0.5,
+          "headline": "Opera house for log cabin city!",
+          "story": "Circle City on the Yukon has gold dust for coin, twenty-eight saloons, and now an opera house. The miners have asked for a bank as well. Until they get one, the season's gold is under the stage."
+        }
+      ],
+      "peak": {
+        "lastsDays": 30,
+        "notice": "The Yukon gold is flying south before the river freezes.",
+        "news": {
+          "headline": "Gold flies out ahead of the ice!",
+          "story": "The season's dust has left Circle City in a single clipper, because nobody could agree on whom to trust with half of it. A storm is waiting for her off Kodiak."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "Belle Okada of the Northern Star",
+            "spot": [
+              -150,
+              56
+            ],
+            "model": "clipper",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Honest Jack Tolliver",
+            "preyShip": "Fair Shares",
+            "reward": 30000,
+            "seconds": 2400,
+            "pitch": "“Jack was meant to take our gold to San Francisco. He has painted out the name and turned west. He was the only man we all trusted, and that ought to have worried us. There is a storm, and he is in the middle of it.”",
+            "storm": true
+          },
+          {
+            "kind": "parcel",
+            "giver": "Belle Okada of the Northern Star",
+            "destination": "San Francisco",
+            "crates": 12,
+            "reward": 3500,
+            "seconds": 2400,
+            "pitch": "“Twelve crates marked ‘theatrical costumes’. If anybody asks, we are touring.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The Yukon has frozen for the winter.",
+        "news": {
+          "headline": "Circle City builds a bank!",
+          "story": "The miners of Circle City have built a bank out of logs. It was robbed on the first day by a bear, which took a ham and left the gold."
+        }
+      }
+    },
+    {
+      "id": "lena",
+      "title": "The Tsar's ninth crate",
+      "region": {
+        "name": "the Lena goldfields",
+        "center": [
+          112,
+          57
+        ],
+        "radius": 1500
+      },
+      "growsForDays": 120,
+      "repeats": true,
+      "growth": {
+        "bounties": 1.5,
+        "boldness": 3
+      },
+      "news": [
+        {
+          "at": 0.5,
+          "headline": "Every ninth crate is missing!",
+          "story": "The Lena goldfields have sent ninety crates to the Treasury, and eighty have arrived. The Governor at Irkutsk has checked the arithmetic himself and finds it correct. He has bought an ironclad out of his savings."
+        }
+      ],
+      "peak": {
+        "lastsDays": 30,
+        "notice": "The Lena gold caravan has left the mines under heavy guard.",
+        "news": {
+          "headline": "Ironclad guards the Lena gold!",
+          "story": "The Governor's own ironclad is flying with the gold caravan, to protect it from thieves. The miners have been told that their wages are aboard. They have been told so every year."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "Old Masha of the Seventh Shaft",
+            "spot": [
+              116,
+              60
+            ],
+            "model": "battleship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 4,
+            "prey": "Governor Platon Zubrov",
+            "preyShip": "Personal Savings",
+            "reward": 70000,
+            "seconds": 2400,
+            "pitch": "“Four thousand men dig that gold, and he sends us receipts. He has an ironclad and four cruisers now. We have a collection, captain, and this list of what we are owed. You may keep what is over.”",
+            "storm": true
+          },
+          {
+            "kind": "survey",
+            "giver": "Old Masha of the Seventh Shaft",
+            "spot": [
+              114.2,
+              57.9
+            ],
+            "reward": 4000,
+            "seconds": 2000,
+            "pitch": "“He hides the ninth crates somewhere near the Vitim. Look for a boathouse with a great many locks and no boat.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The Lena caravan has passed.",
+        "news": {
+          "headline": "Miners paid in full!",
+          "story": "The miners of the Lena have received nine years of wages in unmarked crates, with a list. Every item has been ticked in pencil. The Governor says that he knows nothing about it, and looks as if that is true."
+        }
+      }
+    },
+    {
+      "id": "liner",
+      "title": "The Halcyon Empress sails",
+      "growsForDays": 75,
+      "repeats": true,
+      "news": [
+        {
+          "at": 0.3,
+          "headline": "Largest airship ever built will sail!",
+          "story": "The Halcyon Empress will leave London for New York with a ballroom, a palm court and a swimming bath that is filled only in calm weather. Her owners expect the richest passenger list in history. Two duchesses, a railway king and the heiress to a biscuit fortune have booked already, and have asked where they may keep their jewels."
+        },
+        {
+          "at": 0.7,
+          "headline": "Empress's passenger list in full!",
+          "story": "We print the names of all who will sail in the Halcyon Empress, with the number of their cabins and an estimate of what each will be wearing at dinner. Her owners have complained. They say that we have undervalued the railway king."
+        }
+      ],
+      "peak": {
+        "lastsDays": 20,
+        "notice": "The Halcyon Empress has sailed for New York with the richest passenger list in history.",
+        "news": {
+          "headline": "The Halcyon Empress sails!",
+          "story": "Ten thousand people saw the great liner lift from London. The jewels are travelling in her tender, the Small Change, because the purser could not close the safe. Her owners describe the voyage as entirely without risk."
+        },
+        "missions": [
+          {
+            "kind": "convoy",
+            "giver": "The Halcyon Line",
+            "destination": "New York",
+            "model": "leviathan",
+            "tier": 4,
+            "prey": "Captain Augusta Merriweather",
+            "preyShip": "Halcyon Empress",
+            "reward": 22000,
+            "seconds": 3000,
+            "pitch": "“We do not say ‘escort’ in front of the passengers. We say that you are part of the entertainment. If anyone should attack, kindly do it on the port side, where the good cabins are.”"
+          },
+          {
+            "kind": "foe",
+            "giver": "A Lady in a Borrowed Hat",
+            "spot": [
+              -38,
+              45
+            ],
+            "model": "mailship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 3,
+            "prey": "The Purser",
+            "preyShip": "Small Change",
+            "reward": 45000,
+            "seconds": 2400,
+            "pitch": "“The jewels are in the tender, and the tender has three cruisers. I was to be a guest, until they checked the list. I still have the gown, captain. All I need is something to wear with it.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The Halcyon Empress has finished her voyage.",
+        "news": {
+          "headline": "Voyage called “eventful”!",
+          "story": "The passengers of the Halcyon Empress have thanked her captain for a most exciting crossing. Several have asked whether there will be cannon next time. Her owners have put up the fares."
+        }
+      }
+    },
+    {
+      "id": "yacht",
+      "title": "A millionaire's holiday",
+      "growsForDays": 60,
+      "repeats": true,
+      "news": [
+        {
+          "at": 0.5,
+          "headline": "Pickle king to tour the Mediterranean!",
+          "story": "Mr Barnaby Thistlewood, who made eleven millions in pickles, has told this newspaper that he will spend the spring aboard his airship yacht, the Brine and Dandy. He will be off Malta on Tuesday, over the Greek islands by Friday, and has mentioned twice that he does not trust banks. His valet asked us not to print this."
+        }
+      ],
+      "peak": {
+        "lastsDays": 25,
+        "notice": "The Brine and Dandy is cruising the Mediterranean, and everybody knows it.",
+        "news": {
+          "headline": "Brine and Dandy seen off Malta!",
+          "story": "Mr Thistlewood waved to our correspondent from his yacht and held up a gold dinner service, one plate at a time. He has hired two gunboats, but he finds the noise tiresome and makes them fly a long way behind."
+        },
+        "missions": [
+          {
+            "kind": "foe",
+            "giver": "The Valet's Brother",
+            "spot": [
+              18,
+              36
+            ],
+            "model": "courier",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 2,
+            "prey": "Mr Barnaby Thistlewood",
+            "preyShip": "Brine and Dandy",
+            "reward": 15000,
+            "seconds": 2000,
+            "pitch": "“My brother has polished that dinner service every day for nine years and has never once been asked to sit down. He will leave a lamp in the pantry window, captain. Please be civil to the cook.”"
+          },
+          {
+            "kind": "bounty",
+            "giver": "The Valet",
+            "spot": [
+              22,
+              37
+            ],
+            "tier": 3,
+            "prey": "Gentleman Ferris",
+            "preyShip": "After You",
+            "reward": 7000,
+            "seconds": 2000,
+            "pitch": "“I did ask the newspaper not to print it. Ferris has read it, and he is waiting south of Greece with a napkin round his neck. Mr Thistlewood must never hear that he was in any danger, or he will tell people about that as well.”"
+          }
+        ]
+      },
+      "ended": {
+        "notice": "The Brine and Dandy has gone home.",
+        "news": {
+          "headline": "Pickle king plans second tour!",
+          "story": "Mr Thistlewood is home from the Mediterranean and declares that he has never met so many interesting people. He will go again next year. The dates, the route and the number of the safe are on page four."
+        }
+      }
+    }
+  ]
+}
