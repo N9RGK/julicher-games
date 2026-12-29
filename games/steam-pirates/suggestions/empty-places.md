@@ -47,3 +47,15 @@ In Verne's *The Mysterious Island*, Nemo's last harbour is Lincoln Island, in th
 - **Horn of Africa.** In 1895 Ethiopia was bringing in modern arms through Djibouti while Italy prepared for war. ([South African Military History Society](https://samilitaryhistory.org/lectures/adowa.html)) Run convoys through the blockade. An Italian captain should be offered the other side of it.
 
 A `towns` list for the Earth in plugins, as realms already have, would let Manaus, Circle City or Thursday Island open when their stories do.
+
+## Balance check before release
+
+Joseph tests the game's balance with simulations. **Please put this through the same tests before it goes in.** We do not know how they work, so these are only the numbers that we would look at:
+
+- **Pay for each hour**, beside trading and ordinary missions for a captain at the same stage.
+- **Strength of the enemies**, beside the ships that captains usually have when it opens.
+- **How often a captain wins**, alone, with three escorts, and with friends.
+- **Whether it can be repeated** for easy money.
+- **Upkeep**: does a big fleet earn more than its wages, coal, shot and repairs?
+
+These are ideas without numbers yet. Each needs this check once it has rewards and enemies.
