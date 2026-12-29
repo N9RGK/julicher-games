@@ -52,3 +52,15 @@ It should be a dilemma and a nuisance, not a wall: she comes seldom, never into 
 **If hunters are already on the way.** In 0.9.6 a navy attacks a captain it hunts when it sees them, and its fleet keeps the same size. Players report fleets that seek a captain out and grow, sent by pirates or by an angry power. She should be one more hunter in that system and not a system of her own. What she adds is the choice: she can be sent home by giving something up.
 
 The rule could suit any inventor. Edison would send a bill.
+
+## Balance check before release
+
+Joseph tests the game's balance with simulations. **Please put this through the same tests before it goes in.** We do not know how they work, so these are only the numbers that we would look at:
+
+- **Pay for each hour**, beside trading and ordinary missions for a captain at the same stage.
+- **Strength of the enemies**, beside the ships that captains usually have when it opens.
+- **How often a captain wins**, alone, with three escorts, and with friends.
+- **Whether it can be repeated** for easy money.
+- **Upkeep**: does a big fleet earn more than its wages, coal, shot and repairs?
+
+Look hardest at the last chapter: a strength of 200 with four cruisers, against a captain who may have only just reached £250,000. It pays £220,000.
