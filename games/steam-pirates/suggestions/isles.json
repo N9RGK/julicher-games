@@ -1,0 +1,434 @@
+{
+  "format": 1,
+  "id": "isles",
+  "title": "Tales of the Far Islands",
+  "devices": {
+    "smallStone": {
+      "name": "A small stone from the reef",
+      "gives": "Heavy cargo and torn gas bags slow you less, and there is a little more room",
+      "effects": {
+        "lift": 0.2,
+        "hold": 8
+      }
+    }
+  },
+  "stories": [
+    {
+      "id": "hole",
+      "giver": "Herr Gottlieb Ansel, Governor of a Hole",
+      "needs": {
+        "worth": 25000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "supply",
+            "good": "lampOil",
+            "count": 8,
+            "reward": 4500,
+            "seconds": 5400
+          },
+          "pitch": "Herr Ansel is brown, thin and very cheerful, and there is sand in his beer. “I am the Governor of Cocos Island. I have a wife, a garden and a hole. In the hole is the treasure of Lima: a whole cathedral of gold. I have been digging for six years, and I have found four coins. I am nearly there! I need only a little oil, to dig at night.”",
+          "letter": "The night digging is going splendidly. I have found a fifth coin, a boot, and a stone with an arrow on it that points at another stone. My wife says that the garden is also going splendidly. She has forty cabbages. She mentions it quite often."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -87.1,
+              5.5
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "“Three men have come to me this year, each with the only true map.” He lays them side by side, and they are all the same map. “The palm tree is in the wrong place, but palm trees walk about, after a hundred years. Would you look from above, captain? One sees a thing so much better when one is not standing in it.”",
+          "letter": "From above, you say, my hole is in the shape of a question mark. I had not noticed! That is not in any of the maps. My wife laughed until she had to hold on to a cabbage. We looked where the dot would be, and it is where we keep the hens."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -90,
+              4
+            ],
+            "tier": 2,
+            "prey": "Red Lupe",
+            "preyShip": "Share and Share Alike",
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“My neighbours are pirates. They were always very correct. They keep to the north bay, and we lend each other salt. But somebody has told them about the question mark.” He is quite hurt. “Red Lupe has landed with forty shovels. Forty! She has dug up my hens. The hens are not in the wrong, captain.”",
+          "letter": "Lupe has gone back to the north bay. She returned the hens and brought a cake. She says that she knows that the treasure is there, because her grandfather helped to bury it. I asked her where. She said that he had been asked that as well, by a judge, and had not remembered then either. I have found the sixth coin."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -85,
+              7
+            ],
+            "tier": 4,
+            "prey": "Captain Horace Mudge",
+            "preyShip": "Dig for Victory",
+            "reward": 17000,
+            "seconds": 1800
+          },
+          "pitch": "“An English company has bought the island from a man in a hotel. I have explained that it is not his.” He unfolds a letter with a great many seals on it. “They are bringing dynamite. They say that they will remove the island and look underneath. There are some very small birds here, captain, that do not live anywhere else. I counted them. I have had the time.”",
+          "letter": "Captain Mudge has gone, with his dynamite. The birds came back in the evening. There are two hundred and eleven of them, and there were two hundred and nine. My wife and I sat outside to count, and we did not dig at all until ten o'clock. It was the first evening for six years. I had forgotten that there is a view."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -88,
+              7
+            ],
+            "model": "cruiser",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 4,
+            "prey": "The Three Mr Joneses",
+            "preyShip": "Mutual Suspicion",
+            "reward": 30000,
+            "seconds": 1800
+          },
+          "pitch": "“It is the three men with the maps. They have made friends, which is terrible, and they have bought a cruiser. They are coming to take the hole.” For once he does not look cheerful. “I know what people say, captain. I do know. But it is my hole. I should not like somebody else to finish it.”",
+          "letter": "They are gone, and they have fallen out again, over whose fault it was. I must tell you something. When your last shot hit the hill, the ground opened, just where the dot would be. There was a door. My wife held the lamp. I looked for some time, and then I came out, and we filled it in together. It took a week. You see, captain, there are the birds, and the garden. And I would have had to stop. Enclosed is the seventh coin. I shall go on digging, of course. A little to the left."
+        }
+      ]
+    },
+    {
+      "id": "stones",
+      "giver": "Limwei, Keeper of the Reef",
+      "needs": {
+        "worth": 100000,
+        "crew": 3,
+        "rating": 3
+      },
+      "chapters": [
+        {
+          "port": "Manila",
+          "job": {
+            "kind": "courier",
+            "destination": "Honolulu",
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "Limwei has come a thousand miles in a canoe, and does not seem to think that it was far. “There is a stone city on the reef by my island. Two brothers built it. They were sorcerers, and the stones flew. Now four navies have written to ask me how. I have a cousin in Honolulu who knows about navies. Please take her their letters. She will want to see the stamps.”",
+          "letter": "My cousin says that a country that writes politely has not yet found out where you live, and that the next letter will come with a ship. She has answered all four. She told each of them that one of the others had already been told. That will keep them busy until the winds change."
+        },
+        {
+          "port": "Honolulu",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              158.4,
+              6.9
+            ],
+            "reward": 13000,
+            "seconds": 1800
+          },
+          "pitch": "“You may look, but you must not land. The city has people in it, and they are not alive, and they do not like to be walked on.” She says this as you might mention a loose stair. “Go in the evening. Fly slowly. If a stone moves, do not write it down.”",
+          "letter": "You wrote it down. I can tell, because your hand shook. A stone as long as a boat, a little above the water, turning, as if it could not sleep. It does that when somebody is thinking about it too much. An engineer in Manila is thinking about it all the time."
+        },
+        {
+          "port": "Manila",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              153.5,
+              9.5
+            ],
+            "tier": 4,
+            "prey": "Black Coral Tane",
+            "preyShip": "Low Tide",
+            "reward": 21000,
+            "seconds": 1800
+          },
+          "pitch": "“The engineer has paid a pirate to bring him one. Just a small one, he said, for his desk.” Limwei looks at the sea for a while. “Tane has it on his deck. He does not know why he cannot turn his ship to the west. The stone wants to go home, captain, and it is being very patient with him.”",
+          "letter": "Tane was glad to see you. The stone had gone up to his masthead in the night, and none of the crew would sleep under it. We asked it to come down. It took its place in the wall by itself, and it made a sound like a door being closed by somebody who is tired."
+        },
+        {
+          "port": "Honolulu",
+          "job": {
+            "kind": "supply",
+            "good": "gutta",
+            "count": 12,
+            "reward": 18000,
+            "seconds": 5400
+          },
+          "pitch": "“The engineer is coming himself, with chains and a machine that hums. The stones do not like the hum. My grandmother says that they would be easier if they could not hear it.” She thinks about how to put it. “You use the gum of a tree to wrap your telegraph wires, so that the messages do not get out. Twelve crates, please. We are going to wrap a city.”",
+          "letter": "We wrapped the seven oldest stones, and sang to the rest. It is quiet now. The children have been told that it is a festival, and by now I suppose that it is one. Somebody has made cakes. My grandmother has left one on the wall, and in the morning it was gone. She says that it was a gull. She does not believe that at all."
+        },
+        {
+          "port": "Honolulu",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              161,
+              9
+            ],
+            "model": "battleship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 3,
+            "prey": "Dr Magnus Thorne",
+            "preyShip": "Applied Leverage",
+            "reward": 85000,
+            "storm": true,
+            "seconds": 1800
+          },
+          "device": "smallStone",
+          "pitch": "“He has built his machine into an ironclad. If he can make it sing the right note, every stone will rise at once, and he will have a navy that weighs nothing.” The storm is already in the windows. “He is a clever man. He has worked out how the brothers lifted the stones. He has not asked himself why they stopped.”",
+          "letter": "He found the note. I heard it. Every stone in the city lifted, by the breadth of a hand, and waited. Then you broke his machine, and they sat down again, one after another, all along the reef, like people who had stood up to see who was at the door. He asked me what they would have done. I told him that I did not know, and that I had been about to run. They have given you something. It was on your deck this morning: a small one. It will make you light, captain, when you are heavy. Do not think about it too much."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "giver": "Veri, Who Remembers",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 0
+      },
+      "chapters": [
+        {
+          "port": "Valparaíso",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -109.3,
+              -27.1
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "Veri is very old, and she has a piece of wood in her lap, with rows of small birds and people cut into it. “This is a book. Nobody alive can read it, they say. When I was a girl there were hundreds, and there was a man who sang them. Then the ships came for us. Would you look at my island for me? I should like to know if the great stone faces are still there.”",
+          "letter": "You counted them, all of them, even the ones that are lying down. I had forgotten the one with the chipped ear. My brother did that. He was seven. I am the only person left who remembers the man singing, captain, and I was not listening. I was watching a crab."
+        },
+        {
+          "port": "Valparaíso",
+          "job": {
+            "kind": "courier",
+            "destination": "Paris",
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "“I remember how one of them begins. Only the beginning: the birds, and then a word like water.” She hums it, and it is four notes. “A bishop sent a tablet to Paris, and it is in a drawer. Take them my four notes. Ask them to look for the place where the birds go into the water.”",
+          "letter": "The young man in Paris found it. It is on the second row. He had thought that it was a list of kings. He says that he sang my four notes aloud in the museum, that he was asked to leave, and that he sang them again on the steps. He knows of another one. It is in St Petersburg, upside down."
+        },
+        {
+          "port": "Paris",
+          "job": {
+            "kind": "courier",
+            "destination": "St Petersburg",
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "The young man from the museum has buttoned his coat wrongly. “It is not upside down! That is the thing! You read one line, and then you turn the wood round, and you read the next. It goes like a man who is digging a field. They have had theirs on the wall like a picture for thirty years. Please, would you tell them to turn it over? I cannot put it in a telegram. I have tried.”",
+          "letter": "They turned it round, and an old professor sat down on the floor. The same birds, the same water, and then eleven signs that are on no other piece. There are perhaps two dozen tablets left in the world. They are in nine cities, and they have not been in one room since they were carved."
+        },
+        {
+          "port": "St Petersburg",
+          "job": {
+            "kind": "parcel",
+            "destination": "Valparaíso",
+            "crates": 6,
+            "reward": 14000,
+            "seconds": 1900
+          },
+          "pitch": "“These are not the tablets. No museum will lend them, and I have asked very nicely.” The professor has plaster in his beard. “They are casts, of all of them, every one, from nine cities. I told each museum that the others had agreed. Take them to her, captain. I do not think that she has much time, and I know that we do not deserve it.”",
+          "letter": "They are all on my bed. I go over them with my fingers in the dark, one line, and then turn, and then the next. It is coming back like something that you see from the corner of your eye. Last night I had eleven words. I have asked a girl in the kitchen to sit with me. She likes to listen, and she does not care for crabs."
+        },
+        {
+          "port": "Valparaíso",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -101,
+              -28.5
+            ],
+            "tier": 4,
+            "prey": "The Completist",
+            "preyShip": "Only Known Example",
+            "reward": 32000,
+            "seconds": 1800
+          },
+          "pitch": "“There is one more. The girl and I can feel where it should go.” Her voice has almost gone, but the humming has not. “A man bought it. He has the only one of everything. He has a whole song with the middle cut out, and he likes it better like that, because nobody can hear it but him. Captain, he cannot hear it either. Would you go?”",
+          "letter": "This is the girl writing. You came in the afternoon, and she put the last one in its place. She sang it from the beginning to the end. It took an hour. It is about how they found the island: the birds, and the water, and somebody who was not looking where he was told and saw it first. She laughed at that part. She died on Sunday. I have it all, captain. I was listening. On Tuesday I sang it to the ones with the stone faces, and I began again with my little brother. He is seven."
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "giver": "Mrs Agnes Keel, Queen of the Coconuts",
+      "needs": {
+        "worth": 30000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Perth",
+          "job": {
+            "kind": "parcel",
+            "destination": "Colombo",
+            "crates": 14,
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "Mrs Keel has a paper parasol and a very straight back. “My husband's grandfather found some islands with nobody on them, and planted coconuts. So we are kings. It is a small kingdom, captain. One can shout across it. Here is this year's harvest for Colombo. I am afraid that some of the coconuts have faces on them. The children were bored.”",
+          "letter": "They sold every one, and the ones with faces went first. A lady in Colombo has asked for a set of twelve that look like her relations. The children have been told, and are charging a commission. There is a letter from a Mr Gripe, who would like to know by what right I sell coconuts."
+        },
+        {
+          "port": "Perth",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              96.9,
+              -12.2
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "“Mr Gripe says that our islands may not be where we have always said they are, and that in that case they belong to somebody else.” She is perfectly calm, and she has bent the parasol. “In my grandfather-in-law's time the Navy came to annex a different set of islands altogether, and got us by mistake. It was awkward, but we gave them lunch. Would you make sure where we are?”",
+          "letter": "We are where we thought. It is a great relief. You say that from above we look like a necklace that somebody has put down for a moment and means to come back for. My daughter has painted that on the side of the boathouse. Mr Gripe says that it is not evidence."
+        },
+        {
+          "port": "Perth",
+          "job": {
+            "kind": "courier",
+            "destination": "London",
+            "reward": 12000,
+            "seconds": 1900
+          },
+          "pitch": "“The old Queen gave us the islands, for ever, in writing. She was very nice about it. We have kept the letter in a biscuit tin, and now the damp has got into “for ever”, and Mr Gripe says that he can read only “for”.” She gives you the tin. “There must be a copy in London. Please do not let them keep the tin. It is my good one.”",
+          "letter": "They found the copy, under a cushion. Her Majesty remembers us. She asked whether we were the ones with the crabs, and she has written “for ever” again, very large, and underlined it. She kept two of the biscuits. Mr Gripe has not been discouraged. He has been to see a cable company."
+        },
+        {
+          "port": "Perth",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              99.5,
+              -10
+            ],
+            "model": "gunboat",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Mr Percival Gripe",
+            "preyShip": "Eminent Domain",
+            "reward": 20000,
+            "seconds": 1800
+          },
+          "pitch": "“He has bought a gunboat. He says that the grant has an exception in it, for public purposes, and that he is a public purpose.” She has a gun of her own today, and it is older than she is. “There are four hundred people on my islands, and they have never been anybody's exception. I will not have them measured by a man who has never climbed a tree.”",
+          "letter": "Mr Gripe floated ashore on a crate, and we gave him lunch. It is what we do. He ate it all, and then he asked my youngest how one climbs a tree. She showed him. He was up there until the evening. I believe that he was crying a little. He has asked if there might be a position in the counting house."
+        },
+        {
+          "port": "Perth",
+          "job": {
+            "kind": "convoy",
+            "destination": "Batavia",
+            "tier": 3,
+            "prey": "Captain Hasan bin Saleh",
+            "preyShip": "Something Borrowed",
+            "reward": 26000,
+            "seconds": 2700
+          },
+          "pitch": "“My daughter is to be married in Batavia, to a boy who counts fish for the government. I approve of him. He was seasick for the whole of his first visit, and he never once complained.” She has mended the parasol. “Everybody is coming. It is the first time in seventy years that the islands will be empty, and I am told that there are pirates. I should like us all to be there for the cake.”",
+          "letter": "It was a very good wedding. Four hundred people danced, and Mr Gripe gave a speech about trees. When we came home, there was the necklace, just where we had put it down. Somebody had been while we were away. There was a coconut on my step, with a face on it, and I should know that nose anywhere. It is you, captain. The children say that they cannot imagine who did it. I have put it on the mantelpiece, next to the Queen."
+        }
+      ]
+    },
+    {
+      "id": "erased",
+      "giver": "Mr Tobias Lamb, Assistant Hydrographer",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Wellington",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -158,
+              -24.5
+            ],
+            "reward": 8500,
+            "seconds": 1800
+          },
+          "pitch": "Mr Lamb has red ink on his cuffs, and he has not been sleeping. “Twenty years ago my old chief took a hundred and twenty-three islands off the charts of this ocean, because they did not exist. He did it in an afternoon. I sharpened his pens. Captain, I have been going through his notes, and I do not think that he looked at all of them very hard. Would you begin with this one?”",
+          "letter": "Smoke? Smoke from a chimney? Oh dear. Oh dear me. I have the chart in front of me, and there is a neat red cross just there, and I remember thinking at the time what a nice straight cross it was. I have been rubbing at it with bread. It does not come out."
+        },
+        {
+          "port": "Wellington",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              163.5,
+              -19.8
+            ],
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "“This is the other kind.” He points to an island the size of Manhattan. “Captain Cook drew it, everybody has copied it, and nobody has ever landed. I should like to be sure, before I cross anything out ever again. If it is there, I shall apologise to it. If it is not there, I shall have to apologise to a great many maps.”",
+          "letter": "Nothing. You flew straight through the middle of it, and nobody so much as sneezed. So here is an island with no people, on every map in the world, and there is one with chimneys that is on none. I showed them both to my wife. She said, “Well, Tobias, which would you rather live on?”"
+        },
+        {
+          "port": "Wellington",
+          "job": {
+            "kind": "courier",
+            "destination": "London",
+            "reward": 14000,
+            "seconds": 2100
+          },
+          "pitch": "“I have written to the Admiralty.” It is a very thick envelope. “I have said that we made a mistake, and I have said ‘we’, because I sharpened the pens. They do not like letters of this kind. I had a pension. But one does not put a red cross through somebody's chimney, captain, and then retire to Bournemouth.”",
+          "letter": "They have answered. The Admiralty does not make mistakes, and so the island cannot be there, and so there is nobody on it to complain. They have asked me to post back my pens. However, a pirate has read my letter too, because pirates read everything. He would very much like to live on an island that is not there."
+        },
+        {
+          "port": "Wellington",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -160.5,
+              -27
+            ],
+            "tier": 4,
+            "prey": "Captain Null and Void",
+            "preyShip": "Existence Doubtful",
+            "reward": 24000,
+            "seconds": 1800
+          },
+          "pitch": "“He has the whole list, all hundred and twenty-three. He has been to look, and he has found another one that is real, and has taken it for his own.” Mr Lamb has bought a very small telescope. “There were people there. He has told them that they do not exist, and that nobody will come. I said that somebody would. I hope that was all right.”",
+          "letter": "You came. An old man on the beach asked who had sent you, and you told him that it was the person who had crossed him out. He thought about it for a long time. Then he sent me a fish. It is the finest fish that I have ever been given, and I have hung it over my desk. It is beginning to be a problem."
+        },
+        {
+          "port": "Wellington",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -136.7,
+              -36.9
+            ],
+            "reward": 36000,
+            "seconds": 1800
+          },
+          "pitch": "“That makes two. The notes say that there were three. My chief wrote “three too many”, very small, and underlined it. He knew, captain. He knew, and he could not say.” He has made a new chart by hand, and there is not a drop of red on it. “This is the last. It is a long way from anything. Go slowly. I should like to get it right.”",
+          "letter": "Three. You found the third, and there were children on the beach, and they waved. The Admiralty has put the first two back, in very small print. I took them the new chart myself. They asked about the third. I had promised to get it right, so I had written to the people there first, to ask them what they would like. They held a meeting. They have seen what happens to places that are on maps. So I looked my lords in the eye, captain, and I told them that it did not exist. I have never told a lie before. I drew the cross very neatly. It is in blue."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "format": 1,
+  "id": "himalaya",
+  "title": "Tales of the High Country",
+  "devices": {
+    "windFlags": {
+      "name": "A string of small flags",
+      "gives": "The wind is kind to you: more speed and quicker away",
+      "effects": {
+        "speed": 3,
+        "acceleration": 2
+      }
+    },
+    "snowball": {
+      "name": "A snowball that does not melt",
+      "gives": "The boiler runs cool, so you gather speed faster",
+      "effects": {
+        "acceleration": 3
+      }
+    }
+  },
+  "stories": [
+    {
+      "id": "valley",
+      "giver": "Ani Dolma, Who Lost a Valley",
+      "needs": {
+        "worth": 50000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              85.4,
+              27.7
+            ],
+            "reward": 6000,
+            "seconds": 1800
+          },
+          "pitch": "Ani Dolma is seventy, and she has a letter in her sleeve that has never been posted. “I come from a valley that is hidden behind the snow. When I was nine, I was sent out to post this. It took me an afternoon. Then I turned round, captain, and the valley was not there. I know a song about the way. It begins at the tower with painted eyes, in Nepal.”",
+          "letter": "You found the tower, and you say that the eyes look the same way wherever one stands. That is the first line of the song! I had always sung it wrong. It does not say to follow the eyes. It says to go where they are looking when nobody is there."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              95.1,
+              29.8
+            ],
+            "reward": 8500,
+            "seconds": 1800
+          },
+          "pitch": "“The second line is about water that falls for so long that it forgets it was a river.” She hums it. “It is in the great gorge, where the Tsangpo goes into the mountains as one river and comes out as another. The geographers say that there is no waterfall. They have asked everybody except the people who live beside it.”",
+          "letter": "There is a waterfall, and there is a door of rock behind it, and the door is shut. I am not sad about it. My grandmother always said that there were several doors, and that they put this one in for people in a hurry. The third line is in Irkutsk. Yes, I know. We were great travellers, for people who never went anywhere."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "courier",
+            "destination": "Irkutsk",
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "“A lama of the Buryats has the rest of the song. His teacher's teacher came north with it, for safety, and buried the tune in one place and the words in another.” She gives you a white scarf for him. “Put it over both his hands. If he laughs, he is the right one.”",
+          "letter": "He laughed until his hat fell off. He has the words, but he had lost the tune, and I have the tune. We put them together by post, a line at a time, and it has taken four stamps. He says that somebody else has been asking. It was a gentleman with a brochure."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              81.3,
+              31.1
+            ],
+            "reward": 12000,
+            "seconds": 1800
+          },
+          "pitch": "The lama has a cold, and he sings through it. “There is a mountain with four faces, and four rivers run out from under it. Nobody climbs it. It would be like climbing somebody's mother. Fly all the way round, captain, and keep it on your right. Then come back, and tell her which face was smiling.”",
+          "letter": "The north one. So it is the north door, then, beyond the salt lakes, where I was always told that there was nothing at all. We were told that very often. I ought to have wondered why they took such trouble over it."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              91,
+              33.5
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Sir Conrad Vane",
+            "preyShip": "Exclusive Retreat",
+            "reward": 30000,
+            "seconds": 1800
+          },
+          "pitch": "She holds the brochure by one corner. “Two hundred rooms, with a view of eternity. A lift. He is going to call it Paradise, and there is a price for looking out of the window.” It is the first time that you have seen her cross. “He has the song. He had it from a gramophone. He has a cruiser with a ballroom, and he is flying it north.”",
+          "letter": "Sir Conrad sat in the snow beside what was left of his ballroom, and he asked me if anybody was really happy there. I said that they were ordinary. They mended things, and they were kind when they remembered to be. He looked at the snow for a long time. He has gone home to see his son."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "supply",
+            "good": "lampOil",
+            "count": 12,
+            "reward": 11000,
+            "seconds": 5400
+          },
+          "pitch": "“I am nearly afraid to go,” she says. “It has been sixty-one years. They will have kept a lamp in the window, because we do, for anybody who is out. That is a great deal of oil, captain, and I should not like to arrive with empty hands. Twelve crates. I shall say that there was a queue at the post office.”",
+          "letter": "It is packed, and so am I. I find that I have one bag. I have been looking at all the things that I was going to bring to show them, and it seems that I have given them away as I went along. The lama says that this is the last line of the song. He had been saving it."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              84.5,
+              35.8
+            ],
+            "reward": 38000,
+            "seconds": 1800
+          },
+          "device": "windFlags",
+          "pitch": "She has put on her best boots. “I shall sit at the front. Fly slowly, and please do not look for it. If you see a lamp, you need not say anything.”",
+          "letter": "Captain, you will have found this in your chart case. You saw the lamp. You did not say anything. I walked down, and my mother's sister's daughter was at the door, and she said that I had been a long time. Then she asked me for the letter. I had never dared to read whom it was for. It says: “To the one who brings her home.” So here it is, after sixty-one years. It is only a string of small flags. They say that if you hang them where the wind can read them, it will be kind to you. Please do not come and look for us. But we shall keep a lamp."
+        }
+      ]
+    },
+    {
+      "id": "beads",
+      "giver": "Harish Rawat, Retired Walker",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              78,
+              31.2
+            ],
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "Harish Rawat walks across the room to you and says, “Eleven.” He cannot help it. “I was a surveyor of a secret kind, captain. I walked across Tibet dressed as a pilgrim, and I counted every step on my beads. Two and a half million. I told the truth about all of them except for four thousand. Please go and see if the bridge at the beginning is still there.”",
+          "letter": "It is there, and the third plank is still loose. I am glad. You have not asked me about the four thousand. That is polite of you. People do not usually believe that a man can feel badly for twenty-six years about a small piece of arithmetic."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              91.1,
+              29.6
+            ],
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "“I lived in Lhasa for a winter. I taught a grocer to keep his accounts.” He moves a bead. “He knew what I was. He could have had me killed, and he gave me soup. On my way home I crossed a pass that no foreigner had seen, and there was a village under it. Look down at the city for me. Tell me if the grocer's roof is still blue.”",
+          "letter": "Blue! And there was a boy on it, waving, with an account book. Now I must tell you. I put the pass in the wrong place, captain, on purpose, four thousand paces to the east. I thought: they gave me soup. Let there be one door that we do not know about."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "courier",
+            "destination": "Bombay",
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "“The Survey is printing my map again, and this time some gentlemen are going to use it. They will take two hundred porters over my pass in the snow. There is no pass there. There is a cliff.” His hand is quite still on the beads. “My old officer has retired to Bombay. I would rather that he heard it from me.”",
+          "letter": "He read it, and he said that he had known since 1869. He had counted the days in my diary, and there was one too many. He never told anyone. He said that he had been waiting to see if I would. We are both very old, captain, and we wasted a great deal of tea on not talking about it."
+        },
+        {
+          "port": "Bombay",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              77.6,
+              34.6
+            ],
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "The old officer has a beard like a snowdrift. “They've started already, the young fools, from Ladakh. New men, new boots, and a dead certainty that the map's right because it's printed. Two hundred porters, and not one of 'em was asked. Fly up and find which valley they're in. I'd go myself, but my knees resigned.”",
+          "letter": "They are in the wrong valley, and they have three days of food. I have looked at the place where I put my pass, and I have counted it over and over. It always comes to a cliff. I should like to go there, please, and stand on the edge of it, and wave my arms."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "supply",
+            "good": "wool",
+            "count": 12,
+            "reward": 10000,
+            "seconds": 5400
+          },
+          "pitch": "Harish has his old stick. “We shall bring them out by the real pass. There is no other way, and so the village will be on the map after all. I have sent to ask them. They answered that nobody leaves two hundred people in the snow for the sake of a map.” He clears his throat. “They have blankets for sixty. Would you find the others?”",
+          "letter": "All two hundred are down, and nobody has lost so much as a toe. The village gave them soup. The young officer cried, and he has burned his copy of the map in the stove. But there was another man with them, who did not cry. He was taking measurements for a road, and he was asking about gold."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              92.5,
+              31.5
+            ],
+            "model": "cruiser",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Major Lucius Crabbe",
+            "preyShip": "Forward Policy",
+            "reward": 34000,
+            "seconds": 1800
+          },
+          "pitch": "“Major Crabbe is going back there with guns. He has told the newspapers that the village asked to be protected. It did not say from whom.” He puts on his pilgrim's coat, and it is patched like a map. “I am seventy, and I have never fired at anybody. I have come to count for you, captain. I am told that it matters in gunnery.”",
+          "letter": "Four hundred and six paces, and I was right each time. The Major is walking home. I have told him that it is about two million. The new map has been printed, and I have corrected it myself: there is the cliff, and there are the four thousand paces, and at the pass I have written “Unsurveyed. Ask first.” The grocer's grandson has sent me the account for one bowl of soup, 1869, with a line through it. I have walked home from the post office, and I did not count. I got as far as nine."
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "giver": "Auntie Luo, Who Carried",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              102.4,
+              30
+            ],
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "Auntie Luo comes up to your elbow, and her walking stick has an iron foot. “From Ya'an up to Kangding, a hundred and fifty miles, with more tea on my back than I weigh. I did it for thirty years. You put the stick behind you and lean the load on it, and you do not sit down, because you would not get up. There are holes in the rock, captain, where the sticks go. Look at the road for me.”",
+          "letter": "You saw the holes, all the way up. My mother's stick made those, and her mother's. A company in Hong Kong has offered to replace us with airships. I am not against it! I should love to be replaced. I only want to ask them what we are to eat."
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "courier",
+            "destination": "Shanghai",
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "The clerk at the company looks over his shoulder. “They're going to carry the tea, right enough. It's what they'll carry. One part tea, two parts sawdust, and brick dust for the colour. Up there they put it in with butter and drink forty cups a day. The babies too. I've a sample here. Take it to the old lady. I've got babies.”",
+          "letter": "I tasted it. Then I washed my mouth, and then I went and told all of them. Four thousand porters, captain, and we have never in our lives been in one place, because we were always spread out along the mountain. We have had a meeting. It was very quiet. Nobody knew how to stand up straight."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              99.5,
+              29.3
+            ],
+            "tier": 3,
+            "prey": "Captain Silas Ruddle",
+            "preyShip": "Finest Quality",
+            "reward": 18000,
+            "seconds": 1800
+          },
+          "pitch": "“His first load is in the air. Six hundred bricks of floor.” She taps the iron foot on the boards. “If it gets to Lhasa with our stamp on it, nobody will ever trust that stamp again. We have had it for nine hundred years. My mother went over the edge with a load on, and when they found her she was holding on to the stamp.”",
+          "letter": "The sawdust has gone into the river, and the fish are complaining. Captain Ruddle has offered to sell you the ship. She is small, and she is dented, and she smells of floor. I have put it to the meeting. Four thousand porters at one copper coin each. We have bought an airship, captain, and none of us can fly it."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "supply",
+            "good": "silk",
+            "count": 10,
+            "reward": 14000,
+            "seconds": 5400
+          },
+          "pitch": "“She needs a new gas bag. The old one is all patches, and I will not have my girls go up in it.” There are nine young women behind her, with very strong shoulders. “They have been learning from a book. They have walked over every one of those mountains, so they know them from underneath. Ten crates of silk, please. We have named her Straight Back.”",
+          "letter": "It took forty women to sew her, and there is not one crooked stitch, because we were watching each other. She went up on Tuesday. My niece was at the wheel. I stood on the ground and I looked up, and do you know, captain, my neck does not do that? I had to lie down on the grass."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "convoy",
+            "destination": "Calcutta",
+            "tier": 4,
+            "prey": "Captain Luo Mei",
+            "preyShip": "Straight Back",
+            "reward": 24000,
+            "seconds": 2700
+          },
+          "pitch": "“Real tea, the whole way over the roof of the world, by Lhasa and down to India. It is the first time.” She has a parcel for your cook as well. “The company knows. They cannot sell floor if somebody is selling tea. My niece says that she is not frightened. She said it four times.”",
+          "letter": "They came down in Calcutta with every brick. In Lhasa they had lowered some on a rope, and an old monk smelled it and called out all the others. My niece has cut off her plait and hung it from the wheel. The company's shares fell by half, and so it has stopped being polite."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              95.5,
+              31.3
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "Mr Horace Pellew-Smythe",
+            "preyShip": "Fair Competition",
+            "reward": 42000,
+            "storm": true,
+            "seconds": 1800
+          },
+          "pitch": "Niece Luo Mei has oil to the elbows. “He's closed the pass. A cruiser and three gunboats, in the snow, and he says it's to protect the trade.” She grins. “There are four thousand people on the mountain with iron sticks, captain. They can't fight him, but they can tap. We'll hear where he is through the rock.”",
+          "letter": "I heard it from here, I think. All those sticks. Mr Pellew-Smythe has sold us his other ships, and he was surprised to find out that we could read the contract. We have nine now. Nobody carries tea up that road any more. I went to see it. It was very quiet, and there were flowers in the holes. I put my stick in one of them, and it fitted. Then I left it there, captain, and I walked down with nothing on my back at all. I kept looking round. I thought that I had forgotten something."
+        }
+      ]
+    },
+    {
+      "id": "yeti",
+      "giver": "Pasang, Who Counts Yaks",
+      "needs": {
+        "worth": 30000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              86.8,
+              27.9
+            ],
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "Pasang is about twelve, and she has come down from the high pastures by herself to complain. “Somebody is borrowing our butter. They take a bowl at night, and they bring it back in the morning, washed. My uncle says that it is the yeti. I said that a yeti would not wash up. Will you look for footprints? They are quite big.”",
+          "letter": "As long as your arm! So my uncle was right, and I shall never hear the end of it. I left out some butter, with a note. In the morning there was the bowl, and in it there was a blue poppy. They only grow where nobody goes. I think that it is a thank you. I think that it is shy."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "courier",
+            "destination": "London",
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“A professor came. He gave my uncle a gold coin for a hair.” She is scowling. “He says that he will put the yeti in a glass box in London, with a label. I have written to his museum. I said that there is no yeti, and that it is my uncle in a coat. Please take it to them. I have drawn my uncle in the coat.”",
+          "letter": "The museum has written back, on very thick paper. They thank me for my uncle, and they say that the Professor does not work there any more, and would I count the spoons. So he is not a real one. That is worse. My yaks are all looking at the mountain, captain. They have not touched their hay."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              83.2,
+              29.4
+            ],
+            "tier": 3,
+            "prey": "Professor Barnaby Thrupp",
+            "preyShip": "Natural Selection",
+            "reward": 15000,
+            "seconds": 1800
+          },
+          "pitch": "“He caught one! It was only a small one. It had come down for the butter.” She has not been crying, she tells you. “It is in his hold, in a cage for tigers. All last night there was somebody up on the snow, calling. My uncle went outside and called back. He does not know what he said. He said that he was sorry.”",
+          "letter": "We opened the cage in the snow, and we stood back. It was about as big as me. It looked at us, and it looked at your airship, and it picked up the padlock and took that with it. Then something came down the mountain for it, captain. I did not look higher than the knee. My uncle took off his hat."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              91.5,
+              47.8
+            ],
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "An old Mongol hunter is keeping a stool for you, with a letter from Pasang on it. “The girl asks if there are more of them. There were, in the Altai, when I was young. We called them by another name. They would come and stand at the edge of the firelight, and we would leave them some room. Go and see, captain. I have left the room every night for thirty years.”",
+          "letter": "There were footprints round your anchor in the morning, four sizes of them. He wept, that old hunter. He says that he had thought it was because of something he did. I have told him that they are only shy. I asked my yaks, and they agree. And the small one is growing. It has started to leave me the padlock, and then to take it back. I think that it is a game."
+        },
+        {
+          "port": "Calcutta",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              88.6,
+              30.4
+            ],
+            "model": "gunboat",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Lady Euphemia Stoat",
+            "preyShip": "Private Collection",
+            "reward": 24000,
+            "seconds": 1800
+          },
+          "device": "snowball",
+          "pitch": "“The Professor told a rich lady. She has one of everything, stuffed. She has a gunboat and forty men with nets, and she is waiting until the snow drives them down.” She puts a bowl on the bar, very carefully. “They left all our bowls outside last night. All of them, right back to my great-grandmother's. I think that they are saying goodbye. Please, captain. I do not want the bowls.”",
+          "letter": "Lady Stoat has gone, and the nets are very good for yaks. I waited for nine nights. On the tenth I put out the butter, in case, and I fell asleep. When I woke up there was a blanket on me that was not one of ours. It was very big, and it smelled of snow. The bowl was there, and it had been washed. This was in it, and it is for you. It is only a snowball. It has been next to the stove for a month, and it has not melted, and my uncle says to keep it by your boiler. I counted the yaks this morning, and there was one too many. I have not said anything. It was standing at the back, being a yak."
+        }
+      ]
+    }
+  ]
+}

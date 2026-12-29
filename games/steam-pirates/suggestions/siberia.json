@@ -1,0 +1,345 @@
+{
+  "format": 1,
+  "id": "siberia",
+  "title": "Tales of Siberia",
+  "stories": [
+    {
+      "id": "khan",
+      "giver": "Sarnai, Who Keeps the Mountain",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              99.5,
+              48
+            ],
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "Sarnai has ridden eleven days to sit in this bar, and she has brought her saddle in with her. “My family has guarded a grave for seven hundred years. The Great Khan asked that nobody should ever find it. This year there are three expeditions. Fly slowly over the wrong valley, captain, and look as interested as you can.”",
+          "letter": "You were very convincing. All three of them saw you circling, and have moved their camps to the wrong valley. There is nothing there except marmots. The professor has already found a marmot of exceptional importance."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "courier",
+            "destination": "St Petersburg",
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "“The Colonel does not trust what he sees. He trusts what is stamped.” She unrolls a map of great age and beauty. “My aunt made it on Tuesday. If it were to be found in the Academy in St Petersburg, on the wrong shelf, he would believe it for the rest of his life.”",
+          "letter": "The Academy has found the map, and is ashamed not to have found it before. Two scholars have staked their names on its age. My aunt is flattered. She says that the tea stains were the difficult part, and that she would like the map back when they have finished."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "supply",
+            "good": "tea",
+            "count": 12,
+            "reward": 8000,
+            "seconds": 5400
+          },
+          "pitch": "“Forty riders keep the pass, and winter is coming down it. They have not left their places since the first expedition came.” She counts on her fingers. “They do not need money or guns. They would do a great deal for twelve crates of tea. So would I, captain, but I am asking for them.”",
+          "letter": "The tea is up the mountain, and the riders have named a horse after you. It is a fat horse, but it is very brave. They sent back a word that I was asked to give you exactly: they saw the third expedition this morning, and it has an elephant with it."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              104,
+              47.2
+            ],
+            "tier": 3,
+            "prey": "Colonel Arseny Volk",
+            "preyShip": "Imperial Interest",
+            "reward": 16000,
+            "seconds": 1800
+          },
+          "pitch": "“The Colonel has worked it out. My aunt spelled a river in the modern way.” She is angry, and she is a little proud of him. “He has left his camp, and he is flying up the right valley by night with no lamps. I do not want him hurt. I want him to go home and be embarrassed.”",
+          "letter": "He has gone home, and he is not embarrassed. He told me that it was the finest forgery he had ever seen, and he asked if my aunt was married. She is not. He has given his word of honour that there is nothing in that valley, and he has written it in a report, with a stamp."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              109.5,
+              49
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Phineas J. Buckler",
+            "preyShip": "Greatest Grave on Earth",
+            "reward": 38000,
+            "seconds": 1800
+          },
+          "pitch": "“Mr Buckler does not want to study the Khan. He wants to take him on a tour.” She hands you a poster. It has the elephant on it. “He has a cruiser full of picks, and he has a camel. Somebody told him the old story, about the mother who always knew where her calf was buried. The camel has stopped walking, captain. She is standing quite still, and she is crying.”",
+          "letter": "Mr Buckler has left us his elephant, and has gone to look for Cleopatra. We rode a thousand horses over the ground, as they did the first time, and by spring there will only be grass. The camel stayed for three days. Then she got up and came with us. She lives by my tent now. You know where the grave is, I think, captain. You were above it for a long time. You have not said so, and I have not asked. That is how it is done."
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "giver": "Nadezhda Krylova, Geologist",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "St Petersburg",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              139,
+              73.2
+            ],
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "Nadezhda Krylova has a lump of coal in one pocket and a tooth the size of a loaf in the other. “A hunter saw mountains to the north of the last island, in 1811. A baron saw them again nine years ago. The Academy says that they were clouds. I have never seen a cloud with four peaks, two of them in the same place. Go and look, captain.”",
+          "letter": "You saw them! Four peaks, blue, flat on top, and a flock of birds that flew towards them and did not come back. The Academy says that your crew had been drinking. I asked them what the birds had been drinking. I am not invited on Thursday."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "parcel",
+            "destination": "St Petersburg",
+            "crates": 14,
+            "reward": 12000,
+            "seconds": 1800
+          },
+          "pitch": "She has a sledge outside the bar with something under a sheet. “The river cut a bank, and there he was: a mammoth, with his hair on and buttercups in his mouth. Buttercups, captain, in the ice! It was warm there once. This is only his head and his lunch. Please hurry. He has begun to notice the stove.”",
+          "letter": "He arrived frozen, and is the most popular person in the capital. The Tsarina patted him. I have counted nineteen kinds of flower in his teeth, and three of them have never been seen before. They were fresh when he ate them. They were not from anywhere near here."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              131,
+              72
+            ],
+            "tier": 3,
+            "prey": "Ivory Yegor",
+            "preyShip": "Old Bones",
+            "reward": 17000,
+            "seconds": 1800
+          },
+          "pitch": "“There is a man called Yegor who digs up the tusks and burns the rest to keep warm. He has burned a whole herd this winter.” She turns the tooth over in her hand. “They walked about for a hundred thousand years, and they all go into piano keys. Stop him, and bring me his map. He has been further north than anybody.”",
+          "letter": "Yegor is in prison, and says that he has never been so warm. He cannot read or write, but he drew me his map with a burned stick. There are the islands, and there is the edge of the ice. Beyond it he drew grass. I asked him why. He said, because that was where the wind smelled of it."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "supply",
+            "good": "wool",
+            "count": 14,
+            "reward": 11000,
+            "seconds": 5400
+          },
+          "pitch": "“The Academy has given me a letter that says good luck. I have a sledge, nine dogs, a cook who believes me and a surveyor who does not.” There is a list, and it is all in capitals. “What I do not have is anything warm. Fourteen crates of wool, captain, and I will name a bay after you. It will be a small bay.”",
+          "letter": "Everybody is wrapped up like a parcel, including the dogs. The surveyor saw the peaks on Tuesday. He took out his instruments, wrote for an hour and then sat down in the snow. He believes me now, and he is very upset about it. There is an American airship behind us. I think that it wants to be first."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              146,
+              73
+            ],
+            "model": "cruiser",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 4,
+            "prey": "Commodore Elisha Crane",
+            "preyShip": "Already Ours",
+            "reward": 42000,
+            "storm": true,
+            "seconds": 1800
+          },
+          "pitch": "The message is scratched on a tin plate. “We can see it. So can Commodore Crane. He has a flag, a brass band and a man to sell the plots. He means to land before us, and he does not mind if the ice breaks up behind him while we are standing on it. There is a storm coming. I do not think that I shall ask you to be careful.”",
+          "letter": "The ice did break, and we came home on the largest piece of it. The Commodore has gone back to look for an easier country. As for the land, captain, I shall tell the Academy that it was cloud. The surveyor has agreed to say so too. It is there. It is green, and there is steam, and something very large lifted its head and looked at us, with flowers in its mouth. They would all be piano keys in a year. I have kept one buttercup. It is still quite fresh."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "giver": "Grandmother Evdokia of the Old Faith",
+      "needs": {
+        "worth": 25000,
+        "crew": 2,
+        "rating": 0
+      },
+      "chapters": [
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "courier",
+            "destination": "Constantinople",
+            "reward": 5000,
+            "seconds": 1800
+          },
+          "pitch": "Grandmother Evdokia has walked here from the Urals, and she has worn out four pairs of boots and two priests. “There is a country called White Waters. Nobody is hungry there, nobody is beaten, and the bells are the old bells. It is on no map. My village gave me all its money to find it. A monk in Constantinople has the first half of the road. Will you ask him? I am eighty-one.”",
+          "letter": "The monk had it written in the back of a cookery book. The road goes to the sea, he says, and then across it, and it is best to ask along the way for people who are kind. I told him that this would take a long time. He said that it was why nobody had come back."
+        },
+        {
+          "port": "Constantinople",
+          "job": {
+            "kind": "courier",
+            "destination": "Colombo",
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "“I have never seen the sea before.” She has been looking at it since breakfast. “It is a great deal of water, but it is not white. The monk says that there is an old hermit on Ceylon who knows the next piece. I would go myself, but I have sat down, captain, and I find that I am still sitting.”",
+          "letter": "The hermit is not of our faith, nor of any that I know. I asked him if he had seen the country. He said that he sees it every morning, but that it moves. I was cross with him for two days. Then I noticed that he had given his breakfast to somebody again."
+        },
+        {
+          "port": "Colombo",
+          "job": {
+            "kind": "convoy",
+            "destination": "Saigon",
+            "tier": 2,
+            "prey": "Captain Matvei Sorokin",
+            "preyShip": "Patience of Job",
+            "reward": 12000,
+            "seconds": 2700
+          },
+          "pitch": "“Look who has come.” There are sixty of them behind her, with bundles, and one has a goat. “They could not wait for my letter. They have sold their houses. I told them that I have not found it yet, and they said that they would help me to look. Captain Sorokin has a ship with holes in it, and there are pirates. The goat is called Boris.”",
+          "letter": "Everybody has arrived, and Boris has eaten the chart. It does not matter very much. A woman on the quay in Saigon saw sixty tired people, and went home and came back with sixty bowls of soup. She would not take money. I asked her what this country was called."
+        },
+        {
+          "port": "Saigon",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              113,
+              12.5
+            ],
+            "tier": 3,
+            "prey": "Brother Arkady",
+            "preyShip": "Straight and Narrow",
+            "reward": 15000,
+            "seconds": 1800
+          },
+          "pitch": "She is as angry as a kettle. “A Brother Arkady has sold them a map, with White Waters marked in gold and a list of the plots. Eleven families have paid for a house by the river. He sold the same river to my grandfather. It was the same man, captain, I know him by his ears, or it was his father. Bring me our money. He may keep the map.”",
+          "letter": "The money has come back, and so has my grandfather's. Arkady cried. He says that he drew the first map because he wanted it to be true, and that he sold it because he was hungry. The families have talked it over. They have asked him to come with us. He is carrying the goat."
+        },
+        {
+          "port": "Yokohama",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              87,
+              50.2
+            ],
+            "reward": 28000,
+            "seconds": 1800
+          },
+          "pitch": "“We have been round the world, and the last piece of the road says to go home by another way.” She has a new pair of boots on, and all sixty have signed them. “There is a valley in the Altai, where the river comes down white with stone dust. Nobody lives there. Would you fly over it, slowly? I should like to know if there is room.”",
+          "letter": "There is room. The river is as white as milk. We came over the pass in the evening, and there was nobody there to beat us, and nobody was hungry, because everybody had shared. Arkady has built a gate, and there is no fence. The bells are the old bells: we carried them with us the whole way, and I had forgotten that. If anybody asks you for the road, captain, tell them to go and ask kind people. It is quite a long way round. I have taken off my boots."
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "giver": "Dr Lidia Veresova",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "supply",
+            "good": "quinine",
+            "count": 8,
+            "reward": 9000,
+            "seconds": 5400
+          },
+          "pitch": "Dr Veresova has small, quick hands and a very good coat. “I am the new doctor for the prison island. Sakhalin, captain. The Governor there orders champagne for the hospital and writes it down as quinine. I should like to surprise him with some quinine. Eight crates. And please tell me the time. My own watch has stopped.”",
+          "letter": "The quinine is in the hospital, and the Governor was surprised. He had to be shown where the hospital was. I have eleven patients who may live, and I have you to thank. I have your watch as well. I cannot think how that happened. It keeps excellent time."
+        },
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              142.3,
+              50.6
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“There are ways off the island, but nobody has ever drawn them. The guards say that there is water on all sides and sorrow in the middle.” She draws the coast from memory, very exactly, for somebody who has been there a month. “The strait freezes in January. Fly over it slowly, and find me where the ice is oldest.”",
+          "letter": "That is just what I wanted. I shall use it for my report on the climate. You ask how I know the inside of the prison so well. A doctor goes everywhere, captain. Here is your watch, with my apologies. I seem to have your cufflinks."
+        },
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "convoy",
+            "destination": "Yokohama",
+            "tier": 3,
+            "prey": "Captain Okane Mori",
+            "preyShip": "Good Conduct",
+            "reward": 20000,
+            "seconds": 2700
+          },
+          "pitch": "“Thirty women finished their sentences years ago. The Governor has lost the papers, and he has not lost the women, because they do his laundry.” She smiles. “I have found the papers. I found them in his safe. Captain Mori will take them to Yokohama tonight, and there will be a gunboat after her as soon as he runs out of shirts.”",
+          "letter": "All thirty are ashore, and nine have opened a laundry. The Governor has sent out a description of a thief who opened a safe with a hairpin. She is said to be famous, and to have been locked up on the island for nine years. She has small, quick hands. I do hope that they catch her. Do you need your wallet for anything?"
+        },
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              138,
+              45.5
+            ],
+            "tier": 3,
+            "prey": "The Pardoner",
+            "preyShip": "Clean Slate",
+            "reward": 18000,
+            "seconds": 1800
+          },
+          "pitch": "“There is a man who sells pardons. They have the Tsar's own seal on them, and they are worthless. He sells them to mothers.” It is the first time that you have seen her without a smile. “I have stolen a great many things in my life, captain. I have never stolen that. Oh, sit down. You knew. You have been keeping your watch in your boot.”",
+          "letter": "I have the Pardoner's seal, and it is real. He had it made by the Tsar's own engraver. So the pardons are as good as any other pardons, if somebody will only fill in the names. I have beautiful handwriting. I have been at it all night. There are two hundred and six. I did not write one for myself. It would have looked greedy."
+        },
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              141,
+              48
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "The Governor of the Island",
+            "preyShip": "Paternal Affection",
+            "reward": 44000,
+            "seconds": 1800
+          },
+          "pitch": "“He knows that they are forged, and he cannot say so without explaining the champagne. So he is coming to burn them, and the boat with them, and the two hundred and six.” She gives you your watch, your cufflinks, your wallet and a spoon that you had not missed. “There. That is everything. I should like you to know that I have never done that before.”",
+          "letter": "They are all across. The Governor has been recalled to explain some arithmetic. They looked for the Golden Hand everywhere, and found her cell locked from the inside, with nobody in it and the bed made. I am a real doctor now, captain. I took the examination in Tokyo, under a name that you have not heard, and I did not cheat. Well, I looked. Mine was better. P.S. Your watch is wound, and it is in your left pocket. Go on. Look."
+        }
+      ]
+    }
+  ]
+}

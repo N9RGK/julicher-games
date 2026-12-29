@@ -1,0 +1,587 @@
+{
+  "format": 1,
+  "id": "africa",
+  "title": "Tales of Africa",
+  "devices": {
+    "windBook": {
+      "name": "Hawa's wind book",
+      "gives": "More speed, for you know which way the air is going",
+      "effects": {
+        "speed": 3,
+        "acceleration": 2
+      }
+    }
+  },
+  "stories": [
+    {
+      "id": "books",
+      "giver": "Hawa of the Buried Books",
+      "needs": {
+        "worth": 25000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -1.5,
+              20.5
+            ],
+            "reward": 4000,
+            "seconds": 1800
+          },
+          "pitch": "Hawa sells salt by the door, and there is ink on her thumb. “My grandmother buried forty chests of books in the desert, and she told each of her daughters where one was. I have thirty-nine aunts, captain, and they do not speak to one another. Begin with the well at Araouane. Fly low, and look for a ring of white stones.”",
+          "letter": "You found the ring, and the chest was under it. It holds a book of stars, a book of medicines and an argument about the price of camels that has not been settled in four hundred years. Aunt Fanta has asked after you. She is the difficult one."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "parcel",
+            "destination": "Dakar",
+            "crates": 14,
+            "reward": 6000,
+            "seconds": 1800
+          },
+          "pitch": "“A gentleman from Paris has taken rooms by the mosque. He admires our books so much that he would like them to live with him.” She taps the crates with her foot. “These say salt. They are heavy, they are dry, and if anybody licks one we are lost.”",
+          "letter": "My cousin in Dakar has the salt safely on her shelves. She has read three volumes of it already, and says that it has made her thirsty. The gentleman from Paris has bought fourteen real blocks of salt at a very good price. I sold them to him."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -6.5,
+              21.5
+            ],
+            "model": "coaster",
+            "guard": "cutter",
+            "tier": 2,
+            "guards": 2,
+            "prey": "Monsieur Aristide Vaugirard",
+            "preyShip": "Public Interest",
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "“He is not a fool. He has found Aunt Mariam, who will tell anybody anything for a compliment. Six chests are aboard his airship, and he is following a cloud towards the coast. He will tell you that he is saving them. Ask him from whom.”",
+          "letter": "He wept when we took them back. I believe that he does love them. I gave him tea, and I let him read for an afternoon with somebody holding the other side of the page. Aunt Mariam says that it was a very handsome compliment."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -12.4,
+              20.5
+            ],
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "“Aunt Safiya married a star-reader, and went to live at Chinguetti, where the sand comes in at the windows. She has nine chests.” Hawa counts on her fingers, and then on yours. “She says that she will only give them to somebody who can find her house. Last year it was on the hill. The hill has moved.”",
+          "letter": "You found her! She had hung a lantern on the minaret, which is now about as high as my waist. She has sent all nine chests, and a tenth that she had not mentioned because nobody had asked nicely. It is all about the moon. She says that you fly like a man reading a new book: too fast, and moving his lips."
+        },
+        {
+          "port": "Dakar",
+          "job": {
+            "kind": "courier",
+            "destination": "Alexandria",
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "My cousin in Dakar has her spectacles on her head and another pair on her nose. “One of the books has half a page missing. It is about eyes, and how to cut away a cloud from them. There is a doctor in Alexandria who has the other half, in a different book. They have been looking for each other for six hundred years. Would you introduce them?”",
+          "letter": "The two halves fit, down to the wormhole. The doctor in Alexandria read it through, washed her hands and did it that same afternoon, and a tentmaker has seen his grandchildren. She has asked what else we have. I have told her that there are thirty-nine aunts, and that she should bring a chair."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "supply",
+            "good": "lumber",
+            "count": 12,
+            "reward": 7000,
+            "seconds": 5400
+          },
+          "pitch": "Hawa has drawn a house on the back of a bill. It has no windows, and every wall is a shelf. “Thirty-eight aunts have agreed. They will put all the books in one place, where they can keep an eye on each other. There is not a plank between here and the river that has not been eaten. Can you find us twelve crates of timber?”",
+          "letter": "The shelves are up. The aunts have not agreed about the order of the books, so there are now thirty-eight orders, and each of them can find everything. One shelf is empty. It belongs to the last chest, and Aunt Zahra took that secret into the Aïr mountains with her."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              6.5,
+              19
+            ],
+            "tier": 4,
+            "prey": "The Auctioneer",
+            "preyShip": "Going Once",
+            "reward": 26000,
+            "seconds": 1800
+          },
+          "device": "windBook",
+          "pitch": "“Zahra's chest holds the wind book. A captain of camels wrote it, and it says which way the air will go over the whole desert, on every day of the year. A man who calls himself the Auctioneer has it. He has twelve buyers, and none of them can read it. You could.”",
+          "letter": "The wind book is home, and all forty chests are under one roof. I have copied out the pages for your part of the sky. You will find that the desert is not empty at all, and that it has roads. The aunts are speaking to one another now, captain. It is very loud. I have gone back to the salt."
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "giver": "Samuel Bankole, Shipping Clerk",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              12.2,
+              -6
+            ],
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "Samuel Bankole puts two columns of figures on the table and does not touch his drink. “I write down what goes into the Congo and what comes out. Rubber and ivory come out. I have looked for a year to see what goes in to pay for them. Fly over the river mouth, captain, and tell me what they are unloading.”",
+          "letter": "Rifles, you say, and cartridges, and chains. No cloth, no salt and no money. I have checked my columns again, and there is no mistake in them. I had very much hoped that there would be. A man who is paid does not have to be guarded."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "courier",
+            "destination": "Antwerp",
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "“I have copied the ledgers by hand, eleven of them. My employer has begun to ask why I need so much ink.” He has sewn the pages into the lining of a coat. “There is a printer in Antwerp who is not afraid of kings. It is a good coat. Please do not lose it.”",
+          "letter": "The printer has read it twice. She says that figures are not enough, because people in Europe can look at a figure for a long time without seeing anybody. She has asked for faces. I have a cousin who takes photographs. I have written to him, and I have not told him that it is safe."
+        },
+        {
+          "port": "Antwerp",
+          "job": {
+            "kind": "parcel",
+            "destination": "Lagos",
+            "crates": 8,
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "The printer pushes eight crates across the floor with her hip. “Glass plates, and the chemicals to go with them. Mr Bankole's cousin has walked four hundred miles up the river with the last of his. Take these to Lagos, and pack them as if they were eggs. Then pack them again.”",
+          "letter": "My cousin has come back with sixty plates. I helped him to wash them, and then I went outside for a time. I shall not describe them to you. The people in them wanted to be seen. Every one of them gave him a name to write underneath."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              20.2,
+              1.8
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“There are names under the pictures, but there are no places. The Company says that it cannot answer for a village if we cannot tell it where the village was.” He has laid the plates in a line, and it is the shape of a river. “My cousin was walking, and he was being followed. Fly up the great bend, captain, and put a mark on my map for each of them.”",
+          "letter": "Nineteen marks. At eleven of them you saw gardens with nobody in them. I have written the place beside every name. My cousin looked at it, and he said that it was the first time he had seen where he had been. The Company has not replied. It has asked who drew the map."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "convoy",
+            "destination": "Zanzibar",
+            "tier": 3,
+            "prey": "Captain Marie Nsimba",
+            "preyShip": "Truthful Sister",
+            "reward": 18000,
+            "seconds": 2700
+          },
+          "pitch": "“A plate can be called a trick. A witness is harder to put away in a drawer.” Forty people are sitting very straight along the wall behind him. “Captain Nsimba is taking them to Zanzibar, where the consuls will have to hear them. The Company knows the day that she sails. I am sorry. I think that somebody read my coat.”",
+          "letter": "All forty have spoken, and the clerk of the court wrote for nine days. A consul asked an old woman whether she might be mistaken. She held out what she had brought with her and asked him the same question. Nobody in the room looked at the floor after that."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              24,
+              -2
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "The Concessionaire",
+            "preyShip": "Philanthropy",
+            "reward": 48000,
+            "seconds": 1800
+          },
+          "pitch": "Samuel Bankole has come across Africa to say this himself. “The Philanthropy is on her way to the upper river. Her orders are to burn the villages that talked, and the books that show who gave the order. I have never asked for a ship to be stopped before. I am a clerk. I am asking now.”",
+          "letter": "The villages are standing. The order was in her safe, and it is signed. It has been read aloud in two parliaments, and both of them have promised to look into it. It will take years, captain. I know what a promise weighs, because I weigh things for a living. But the columns are printed now, and nobody will ever again be able to say that they did not add up. I have found another post. I still write everything down."
+        }
+      ]
+    },
+    {
+      "id": "drums",
+      "giver": "Mama Lokwa, Who Speaks on the Drum",
+      "needs": {
+        "worth": 50000,
+        "crew": 2,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              15.4,
+              -4.2
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "Mama Lokwa knocks twice on the bar, and a man in the next street shouts an answer. “My drum has two voices, high and low, like our words. I can tell a man a hundred miles off that his wife has had twins, and which one has his nose. The white men have a wire. It is slower, and it cannot do noses. Go and look at the great pool, captain. The drums there have stopped.”",
+          "letter": "They have been burned in a heap on the beach. There is a new Commissioner, and he does not like it when people know things before he does. I drummed the news of it up the river last night. It was a long time before anybody answered, and then it was only one: far away, and very low, and I do not know the hand."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              25.2,
+              0.6
+            ],
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "“The answer came from the falls. It said, ‘The one who stops the rivers has woken up.’” She does not laugh, and so you do not. “My grandmother told us about him. He is as big as a house, and he has a long neck, and he only eats fruit. He cannot bear noise. Go up to the falls, captain, and ask the fishermen what they have heard.”",
+          "letter": "They have heard nothing, and that is what is the matter. No frogs. The water has dropped by the height of a man, and it is not the season. Something is stopping the river. A fisherman drew it for you in the sand, with a long neck, and a chimney. I do not remember that my grandmother mentioned a chimney."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              29.9,
+              0.4
+            ],
+            "reward": 10500,
+            "seconds": 1800
+          },
+          "pitch": "An old porter has been waiting for you with his feet in a bucket. “I carried a box for Mr Stanley. We walked for a month beside a cloud, and one morning it got up, and there were mountains under it, with snow. That is where the water begins. If somebody has stopped it at the top, that is the place to look. I would show you, but I have promised my feet.”",
+          "letter": "The snow is there, and the water is leaving as it should. You say that there are flowers up there as tall as a priest, and that your crew whispered the whole time. So it is not the mountains. It is somewhere in the forest between, where there are no maps, and where the drums have all been burned. That is clever of him. Nobody could tell us."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "parcel",
+            "destination": "Lagos",
+            "crates": 12,
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "The porter has filled the yard with logs. “Red wood, from the coast. It takes a month to make one speak, and I have made twelve, because my feet do not mind if I sit. They are only in crates. If anybody asks you, they are for washing clothes. Tell her that the third one has a stammer.”",
+          "letter": "They came in the night, in canoes, one from each village, and each of them went away with a crate for washing clothes. By morning I could hear all the way to the lakes. I shall tell you what they said first. It was not about the river. They all told each other who was still alive. It took until noon."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              17.1,
+              1.4
+            ],
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "“Now they can see for us.” She has a stick in each hand, and her eyes are shut. “There is a dam in the swamp by the round lake. It has a machine with a long neck, and it bites. He is drying out the forest, to get at what is under it. And there is something else there too. They will not say it on the drum. They say, ‘Go in quietly, and take some fruit.’”",
+          "letter": "You left the fruit on the bank, and in the morning it had gone, and there was a hollow in the mud that you could have put your boat in. You did not take a picture. Good. I have told the drums, and they say that you have manners. The dam has nine hundred men to guard it. I wonder what they think they are guarding it from."
+        },
+        {
+          "port": "Lagos",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              19.5,
+              -0.5
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 4,
+            "prey": "Commissioner Desmond Krall",
+            "preyShip": "Good Order",
+            "reward": 38000,
+            "seconds": 1800
+          },
+          "pitch": "“He is coming down the river to burn the drums again, and this time the drummers too.” She ties hers on her back. “He has four gunboats, and he has a wire to tell them where to go. We have cut his wire. He will be deaf, captain. And you will have every village for five hundred miles to tell you what is round the next bend.”",
+          "letter": "He never knew where you were, and I had told eleven towns what you had for breakfast. The dam went in the night. The Commissioner says that the guns did it. His men say that something got up out of the lake and leaned on it. They have all asked to go home. The river has come back, and so have the frogs. I play in the evenings, and there is one who answers from the swamp, very low, a little behind the beat. It is not a drum. We are teaching him twins."
+        }
+      ]
+    },
+    {
+      "id": "sailed",
+      "giver": "Bintou, Keeper of the King Who Left",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -8.6,
+              11.4
+            ],
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "Bintou does not talk about history. She sings it, and her family has done so for thirty generations. “Before Mansa Musa there was another king of Mali. He wanted to know where the sea ended. He built two thousand boats, and he gave his crown to Musa to hold for a moment, and he sailed. My song stops there. I have always hated that. Begin at Niani, where he kept his throne.”",
+          "letter": "Grass, and goats, and a ring of stones. But a goatherd told you that there is one place in it where nobody ever sits, because somebody might want it. Six hundred years, captain! I have put it into the song. It is a very small verse. I cried on the goat."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -17,
+              13.2
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "“He sent out a first fleet, four hundred boats, and one came back. The captain said that they had found a river in the middle of the sea, running so fast that it swallowed the rest.” She sings you the captain's part, and it is frightened. “The King did not say that it was a pity. He said, ‘Show me.’ Go down to the river mouth, where they built the boats, and see if they left anything behind.”",
+          "letter": "Shipwrights' marks, on a baobab, going round and round it: two thousand and one. So there was one more than the song says. I have asked my mother, and she looked at the floor. She says that there is a verse that we do not sing. It is about his sister. She went first."
+        },
+        {
+          "port": "Dakar",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -29.4,
+              0.9
+            ],
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "The harbour pilot does not believe in kings. “But I'll tell you this for nothing. There is a river in the sea. It runs west, and it never stops, and if you put a bottle in here it'll be in Brazil by Christmas. There's one place to land on the way: a few rocks, all birds. If I had two thousand boats and no idea, that's where I'd have fetched up.”",
+          "letter": "A ring of iron, let into the rock, on the west side. You do not tie up on the west side unless you are leaving again. The pilot has asked me to sing it to him from the start. He has shut the harbour. He says that it is on account of fog, and there is not a cloud."
+        },
+        {
+          "port": "Dakar",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -27,
+              8
+            ],
+            "tier": 3,
+            "prey": "The Debunker",
+            "preyShip": "No Such Thing",
+            "reward": 17000,
+            "seconds": 1800
+          },
+          "pitch": "The pilot is out of breath. “There's a fellow, writes books. He's got it all worked out that nobody ever crossed that sea but his lot. Your singer sent him a letter about the iron ring, to be civil, and he's gone out with a barrel of powder to make it not have been there.”",
+          "letter": "He did not say that it was false, captain. He said that it would confuse people. The ring is still there. I have asked him to come to Timbuktu and have his supper with us, and hear the whole song. It lasts for nine days, and there is nowhere to go. He has come. He is on the third day, and he has asked for a pencil."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -49.8,
+              -0.7
+            ],
+            "reward": 10500,
+            "seconds": 1800
+          },
+          "pitch": "A woman who sells fish in the harbour at Pará has a drum between her knees. “You're the one who's asking about boats? On the island in the river's mouth there is a hill that isn't a hill. Somebody made it. My gran used to take us, and we'd play this one there, for the lady who came first.” She plays it. You have heard it before, and it was in Timbuktu.",
+          "letter": "Play it again, I said to your mate, and he did, on the table, and my mother stood up. It is the verse that we do not sing. She got there, captain! She was there on the beach before him. I have not slept. I have gone through the whole song and moved everybody up to make room."
+        },
+        {
+          "port": "Timbuktu",
+          "job": {
+            "kind": "parcel",
+            "destination": "Pará",
+            "crates": 10,
+            "reward": 26000,
+            "seconds": 1800
+          },
+          "pitch": "There are ten crates in the yard, and forty people are sitting on them. “A kora, and nine drums, and some earth from the place where nobody sits.” Bintou has a bag in her hand. She has never been further than the river. “I am coming with you, too. It has been six hundred years, captain. I think that somebody ought to go and tell them that he only meant to be a moment.”",
+          "letter": "We sat on the hill that is not a hill, all night, and the woman with the fish sang one line and I sang the next. Neither of us knew what the other was going to sing, and it fitted. I cannot prove it. The man with the pencil says so, and then he asked us to do the chorus again. The song has an end now. It goes: he stepped out of the boat, and his sister was there, and she said, “You took your time.” In the last verse there is an airship. I have made you a little taller."
+        }
+      ]
+    },
+    {
+      "id": "wires",
+      "giver": "Miss Philippa Roos of the Exchange",
+      "needs": {
+        "worth": 80000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Cape Town",
+          "job": {
+            "kind": "courier",
+            "destination": "Zanzibar",
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "Miss Roos has a telegraph key in her handbag, and taps on the table while she thinks. “This telegram says that the polo ponies are fat and that Aunt Maud has moved to Friday. I have sent forty like it this month. Nobody in this colony has an Aunt Maud. A friend of mine in Zanzibar is good at aunts.”",
+          "letter": "My friend says that the ponies are rifles, that Friday is a town, and that Aunt Maud is an invasion. Somebody rich is going to start a small war on a private account, and is discussing it at ninepence a word. I have not told the postmaster. He is in the polo team."
+        },
+        {
+          "port": "Cape Town",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              25.5,
+              -25.6
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“Five hundred men are said to be camping on the border for their health.” Tap, tap. “Fly over slowly, and count the tents. If they are ill, there will be a doctor. If there are guns, there will be a very different kind of doctor.”",
+          "letter": "Nine guns, and a barrel of champagne with a label that says it is for the victory. They have a doctor too, and he is in command. They mean to cut every wire before they ride, so that nobody can tell them to stop. I do think that is the most annoying part."
+        },
+        {
+          "port": "Cape Town",
+          "job": {
+            "kind": "supply",
+            "good": "clockwork",
+            "count": 8,
+            "reward": 12000,
+            "seconds": 5400
+          },
+          "pitch": "“I am going to run a wire that is not on their map. My brother has a farm, my cousin has a farm, and between them they have eleven miles of fence.” She has made a drawing of a sheep standing on a battery. “I need eight crates of clockwork for the relays. The sheep have been told nothing.”",
+          "letter": "The fence works. This morning I sent the price of wool from one end of the veld to the other through four hundred posts and a gate. The sheep have noticed that the grass hums, and have gathered along it to listen."
+        },
+        {
+          "port": "Cape Town",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              26.5,
+              -27.5
+            ],
+            "model": "gunboat",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Major Rupert Fanshawe",
+            "preyShip": "Good Clean Fun",
+            "reward": 20000,
+            "seconds": 1800
+          },
+          "pitch": "“They have sent an airship to cut whatever the horsemen miss. Major Fanshawe has a pair of golden shears, for a joke. If he finds the fence, Friday will come and nobody will know until Monday. Do please spoil his joke.”",
+          "letter": "I have the shears here, and they are only plated. The Major has written to complain that you did not salute before you fired. The rest of them have cut every wire in the country, drunk to it, and cut one that turned out to be a washing line. Mine is still humming."
+        },
+        {
+          "port": "Cape Town",
+          "job": {
+            "kind": "courier",
+            "destination": "London",
+            "reward": 34000,
+            "seconds": 1800
+          },
+          "pitch": "She has not slept, and the key is still for once. “They rode last night. By breakfast the other side knew the road, the hour and the name of the horse. It is over, and nobody has started a war. But the men who paid for it are in London, being surprised. Here are all the telegrams, captain, with who sent them. I kept the originals. One always does.”",
+          "letter": "I am told that several gentlemen have resigned in order to be with their families, who were not told either. The Post Office has written to dismiss me for reading the messages, and to promote me for remembering them. The letters came by the same post. I have accepted the second one. Aunt Maud sends her love."
+        }
+      ]
+    },
+    {
+      "id": "republic",
+      "giver": "Madame Zafy, Speaker of Libertalia",
+      "needs": {
+        "worth": 100000,
+        "crew": 3,
+        "rating": 3
+      },
+      "chapters": [
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              51,
+              -13
+            ],
+            "tier": 3,
+            "prey": "Captain Bartholomew Grieve",
+            "preyShip": "Majority of One",
+            "reward": 12000,
+            "seconds": 1800
+          },
+          "pitch": "Madame Zafy knocks on the table with a small hammer before she speaks. “Two hundred years ago some pirates in Madagascar founded a republic. They shared everything and voted on the rest. The historians say that it never existed. We voted on that too, and it passed. Captain Grieve has stolen the treasury and says that he is the government. Correct him.”",
+          "letter": "The treasury has been counted and is short by one spoon. Grieve claims that he won the election. He was the only voter, and we find that he spoiled his paper. The assembly has debated you for six hours, captain. You may come and be looked at."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              49.5,
+              -12.2
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“You will not see it unless you go slowly. That is the idea.” She draws a bay with a narrow mouth, and then rubs it out. “Fly over the north end of the island with your guns covered. If somebody hangs out a yellow sheet, you are welcome. If somebody hangs out a red one, it is washing day, and you are still welcome, but do come later.”",
+          "letter": "They hung out both. I regret to say that this was a compromise. You have now seen three hundred roofs, a school, a parliament under a mango tree and the only hospital on that coast. The French admiral is looking for a harbour, and has seen it as well."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "supply",
+            "good": "brass",
+            "count": 14,
+            "reward": 16000,
+            "seconds": 5400
+          },
+          "pitch": "“The motion was that we should defend ourselves. It was carried by a hundred and forty to nine.” She sighs. “The nine want it recorded that they will fight as hard as anybody, and that they told us so. We have eleven old cannon and nothing to mend them with. Fourteen crates of brass, captain. The republic will pay. We have voted on it.”",
+          "letter": "The cannon are mended. We have named them after the articles of the constitution, and the loudest is Freedom of Assembly. The nine have been put in charge of the battery. They still say that it is a mistake, and they polish it every morning."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "convoy",
+            "destination": "Colombo",
+            "tier": 3,
+            "prey": "Captain Tolotra Raveloson",
+            "preyShip": "Second Reading",
+            "reward": 22000,
+            "seconds": 2700
+          },
+          "pitch": "“If we are to be a country, somebody else must say so. Captain Raveloson has our declaration, in nine languages, and there is a judge in Colombo who enjoys a difficult question. Two navies and an auctioneer would like it to fall in the sea. It took us eleven weeks to agree about the commas.”",
+          "letter": "The judge has ruled that a place with a tax on arguing must be a state of some kind. He has asked for the constitution, because he would like to read it to his children. The admiral has not waited for the ruling. He has sold us, bay and all, to a company, and it is coming to collect."
+        },
+        {
+          "port": "Zanzibar",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              53,
+              -15
+            ],
+            "model": "battleship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 4,
+            "prey": "The Official Receiver",
+            "preyShip": "Vacant Possession",
+            "reward": 72000,
+            "seconds": 1800
+          },
+          "pitch": "There is no hammer today. “An ironclad and four cruisers. We could run. We are pirates, and we are very good at it. We put it to the vote at sunrise.” She unfolds a slip of paper, and there is a mark on it in a child's hand. “Three hundred and six to none, captain. Even the nine. Will you come?”",
+          "letter": "The Receiver has gone home without receiving anything. His ironclad is in our bay, and there is a motion to turn her into a library. You have been made a citizen, which means that you may speak for ten minutes on any subject and must then sit down. There is a chair under the mango tree with your name on it. It was carried unanimously, and we have never had one of those before. Nobody knew what to do, so we voted again."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "format": 1,
+  "id": "southamerica",
+  "title": "Tales of South America",
+  "devices": {
+    "homeNeedle": {
+      "name": "The needle that points home",
+      "gives": "Tighter turns, for the helm always knows the way back",
+      "effects": {
+        "turning": 0.12
+      }
+    }
+  },
+  "stories": [
+    {
+      "id": "dorado",
+      "giver": "Doña Clemencia Quimbay",
+      "needs": {
+        "worth": 30000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -73.8,
+              5
+            ],
+            "reward": 4500,
+            "seconds": 1800
+          },
+          "pitch": "Doña Clemencia is wearing a hat with a small gold frog on it, and she sees you looking. “El Dorado is not a city, captain. He was a man. He covered himself in gold dust and washed it off in our lake, and a great many foolish people have been trying to wash it back ever since. Somebody has built a shed there. Go and look at the shed.”",
+          "letter": "A steam engine, a tunnel, and a sign that says No Fishing. They have sold ten thousand shares in the bottom of my lake. I have looked at the prospectus. It has a picture of a palace on it, and I think that the palace is in Brighton."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -60.7,
+              4.8
+            ],
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "A botanist in Pará has kept a parcel for you, from a lady with a frog on her hat. “She asks you to look at the other one. It is on all the old maps: a great salt lake in Guiana, with a golden city on it. Sir Walter Raleigh lost his head over it. The same company is selling that lake too, at two pounds a share.” He coughs. “I bought three.”",
+          "letter": "Grass, you say, and mountains with flat tops like tables, and one very large puddle, because it had been raining. So that is the lake that they put on maps for two hundred years! I have written it all down for the shareholders. The poor botanist has asked if there might be some gold in the puddle."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "courier",
+            "destination": "London",
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "“I have bought one share. It cost me a pound, and it lets me ask questions at the meeting.” She folds a long list into an envelope and seals it with the frog. “My niece is in London. She is eleven years old and extremely rude. Please take her this.”",
+          "letter": "My niece asked the chairman how deep the lake was, and then who had measured it, and then why he was sweating. Four hundred people have asked for their money back. The chairman has left by the window and is coming here in person, with bigger pumps."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -76.5,
+              9.5
+            ],
+            "model": "coaster",
+            "guard": "cutter",
+            "tier": 2,
+            "guards": 3,
+            "prey": "Sir Digby Plank",
+            "preyShip": "Limited Liability",
+            "reward": 13000,
+            "seconds": 1800
+          },
+          "pitch": "“Sir Digby is flying the pumps in himself. They can empty a lake in nine days, and there are four villages that drink from it.” She takes the frog off her hat and puts it on yours. “It is only a loan. He is two hundred years old, and he does not like to lose.”",
+          "letter": "The pumps are at the bottom of the Caribbean, which Sir Digby is welcome to drain. He tells me that I do not understand business. I showed him my share certificate, and reminded him that he works for me. The frog says that you may keep him until Sunday."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "supply",
+            "good": "coal",
+            "count": 14,
+            "reward": 6500,
+            "seconds": 5400
+          },
+          "pitch": "“The tunnel is still open, and the water is still going down. The engineers have not been paid, and they are nice boys, so I have hired them. They say that one good engine can put it all back, if it does not stop for a month. Fourteen crates of coal, captain. I never thought that I should be buying coal for a lake.”",
+          "letter": "It rose by the width of a hand on the first night. The mud at the edge had begun to set like brick, and the boys had to break it with hammers. They found eleven gold pins in it. They brought me all eleven. I did tell you that they were nice."
+        },
+        {
+          "port": "Colón",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -77.5,
+              12.5
+            ],
+            "tier": 4,
+            "prey": "The Liquidator",
+            "preyShip": "Final Distribution",
+            "reward": 29000,
+            "seconds": 1800
+          },
+          "pitch": "“Somebody is still trying to be paid. The Liquidator has bought all the shares for a farthing each, and he has a barrel of powder for every one of them. He means to blow the side out of the mountain. It is legal, I am told. A great many things are. Go and find him before he finds us.”",
+          "letter": "The lake is full. We rowed out at dawn, and I put the eleven pins back in the water, and then the share certificate. It floated for a while. My niece has come to stay, and has asked the priest how deep heaven is and who measured it. Keep the frog, captain. He has looked very comfortable on your hat, and he says that he would like to see the world."
+        }
+      ]
+    },
+    {
+      "id": "knots",
+      "giver": "Mama Illari, Who Reads Knots",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -69.3,
+              -15.9
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "Mama Illari has a bunch of coloured strings across her knees, and she is reading it with her thumbs. “The Inca had no pen, captain. They wrote like this. My family has kept this one since the Spaniards came, and it says where the last of them went: to Paititi, in the forest. But they were not fools. They cut it into six, and sent the pieces to the ends of the continent. The first is in the lake.”",
+          "letter": "On an island made of reeds, you say, and a man was using it to tie up his duck. He was sorry to part with it, and so was the duck. It fits. It says: “Count the llamas, and go down to where the earth is white.” The next is in the south. It is my cousin's country, and nothing has ever died there of damp."
+        },
+        {
+          "port": "Valparaíso",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -67.6,
+              -20.3
+            ],
+            "reward": 8500,
+            "seconds": 1800
+          },
+          "pitch": "The cousin has salt in the creases of his face. “It's the salt plain, up over the Atacama. When there's been rain on it you can't tell which way up you are. The llama trains used to cross at night, with a star over them and a star under them. There's an island of cactus in the middle. Look for a knot that's too tidy to be a cactus.”",
+          "letter": "Your helmsman flew upside down for ten minutes, and nobody noticed until the soup did. But you have the second piece, and it is as dry as the day that it was tied. There is a blue thread in it. Blue is for the sea. I have never seen it. Did you know that? I have lived for seventy years with my back to it."
+        },
+        {
+          "port": "Valparaíso",
+          "job": {
+            "kind": "courier",
+            "destination": "Punta Arenas",
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "“The third was given to the canoe people, in the channels, where Chile comes to pieces.” She has come down to the harbour to look at the sea, and she is holding on to a post. “They have never written anything down, and they have never forgotten anything. Take them this shawl. Do not ask them for the string. Ask them how they are.”",
+          "letter": "They told you how they were, and it took two days. Then a grandmother took the string off a child's wrist. Every child there wears it for a year, so that they will know to look after it. She has asked me to make them another, and I have made nine. The knots say: “Follow the water that is thrown away.”"
+        },
+        {
+          "port": "Buenos Aires",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -54.4,
+              -25.7
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "A Guaraní schoolmistress is marking sums at the corner table. “The water that is thrown away? That's Iguazú. A whole river, over the edge, for no reason at all. There's a cave behind it where the swifts go. They fly straight in through the water. My pupils say that you'd have to be a swift, or very stupid. I said that I would ask.”",
+          "letter": "You went through the waterfall. In an airship! The schoolmistress says that school has been closed for the day, because no one would sit down. You have the fourth piece, and a swift, who does not wish to leave. It is a red string, and red is for blood. There is somebody else who can read, captain. Two of these knots have been untied and tied up again."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -59.9,
+              -3.1
+            ],
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "The botanist from Pará has a new hat, and no shares. “The black river and the white river meet at Manaus, and they won't mix. They go along side by side for miles, like a couple who aren't speaking. There's a village on the line where they touch. I've been asked to tell you that they are expecting you, and they've been expecting you since 1572.”",
+          "letter": "They had cooked. They had kept a place for you at every feast for three hundred years, and somebody's nephew always had to eat it. The fifth piece was in the roof. It has a man's name in it. Don Fabián Ocaña. He buys old gold and melts it, because it is easier to sell in bars. He has got the sixth."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -75.5,
+              -6.5
+            ],
+            "tier": 4,
+            "prey": "Don Fabián Ocaña",
+            "preyShip": "By Weight",
+            "reward": 24000,
+            "seconds": 1800
+          },
+          "pitch": "“He melted a sun once. My grandfather saw it go into the pot, and it had a face.” She has the five pieces round her neck. “He cannot read the last one, so he is flying up and down with it, over the mountains, and shooting at villages until somebody reads it to him. Nobody has. Some of them were very old, captain. I knew them.”",
+          "letter": "He had it tied round his hat. I have put all six together on my kitchen floor. It is as long as I am. I thought that it would say how much gold there was. It is names, captain: everybody who walked into the forest, and what they carried. A loom. Two guinea pigs. Seeds, seeds, seeds. A bad leg. A baby, not named yet."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -71,
+              -12.6
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "The House of Ocaña",
+            "preyShip": "Melting Point",
+            "reward": 52000,
+            "seconds": 1800
+          },
+          "pitch": "“His brothers have a cruiser, with a furnace in it. They followed your lamp home, and they have copied my kitchen floor. They are over the forest now.” She is putting on her shawl. “I do not know what is in Paititi. I have been afraid all my life that it would be nothing. I am coming to see. If there is somebody there, they should hear it from family.”",
+          "letter": "The furnace went into a swamp, and it hissed until morning. Then a man came out of the trees, in a very old hat, and he looked at the strings round my neck. I began to read. When I got to the baby, he said a name. It was his grandfather's grandfather's grandfather. They have potatoes there that I had only heard about in songs. There is no gold. They had swapped it all for salt, years ago. They have tied a new string, captain, and there is a knot in it for you: a big one, a little crooked, with a swift."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "giver": "Dr Benedita Rocha, Librarian",
+      "needs": {
+        "worth": 70000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -41.4,
+              -13
+            ],
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "Dr Rocha puts on gloves before she opens the folder. “Number 512. Some bandits wrote it in 1753. They had found a city in the hills, with arches and a statue, and nobody in it. Then the ants got at the paper, and they ate the part that says where. People have died looking for it. I have a new idea. I thought that somebody might look from above, and then come home for supper.”",
+          "letter": "Arches, and a great square, and a pillar with an arm! And it is all rock. The wind did it. I had to laugh. A hundred and forty years, and all those men, and it was the weather. But here is a strange thing. There is one line that the ants did not care for. “The Indians told us that this was nothing, and that the real ones were in the forest.” Nobody has ever quoted it."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "courier",
+            "destination": "Pará",
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "“In 1542 a friar went down the Amazon in a boat, and he said that there were cities all along the bank, one after another, for days. Everybody called him a liar, since nobody saw them again.” She has made a copy, and her cat has signed it. “I have a friend in Pará who digs up pots. Ask her if anybody lies about a thing like that for a hundred and sixty pages.”",
+          "letter": "My friend took your messenger's arm and walked him to her garden. She put a spade in, and it came up black. It is not forest soil, captain. Somebody made it, with charcoal and fish bones and broken pots, over a thousand years, and it goes on for miles. The farmers call it Indian earth. Everything grows in it. The friar told the truth. They were not empty when he saw them."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -53,
+              -12.4
+            ],
+            "reward": 10500,
+            "seconds": 1800
+          },
+          "pitch": "The friend with the spade has earth up to her elbows. “Go up the Xingu, on an evening with long shadows. You won't see towers. Everybody has looked for towers! Look for straight lines. A forest doesn't do straight lines.”",
+          "letter": "Roads! Forty yards wide, with kerbs, from one round square to the next, and ditches, and bridges, and fish ponds, all of them under the trees. It is as big as Rio. And there were people there, you say, sitting in the middle of it and having their supper. They asked you what you had lost. The poor bandits. They were so sure that a city is a thing made out of stone."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -67.4,
+              -9.9
+            ],
+            "reward": 12000,
+            "seconds": 1800
+          },
+          "pitch": "Inés, the river pilot, has sent word that you should hear this from a rubber tapper with one shoe. “They cleared a hill for cattle, over in Acre, and there was a circle on the ground. It was perfect, and as wide as a village. Next to it there was a square, with a circle inside it. My compass isn't as good as that. I thought it was for people in airships. But there weren't any, were there?”",
+          "letter": "Eleven of them, and they are as neat as geometry homework. My friend says that nobody lived inside them. They were for meeting. People came together there, over hundreds of years, and swept it, and went home. I have started to write it all up. I had a visitor today, who read it over my shoulder. He was charming, and I have not been able to find the map since."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "convoy",
+            "destination": "Rio de Janeiro",
+            "tier": 3,
+            "prey": "Captain Jurema Alves",
+            "preyShip": "Black Earth",
+            "reward": 21000,
+            "seconds": 2700
+          },
+          "pitch": "“Eight people from the Xingu want to go and see this library where it says that they are lost.” The friend is grinning. “The eldest has brought a map of his own, and he's drawn it on bark. It has got the names on. The charming man has offered a thousand pounds for him not to arrive. Captain Alves is taking them down the coast. Go with her, will you?”",
+          "letter": "They arrived. I showed them Number 512, with my gloves on. The eldest read it through my cousin, and he asked to see what the ants had left out. Then he put his bark on my desk, and all the holes were filled. He said that they had always known where it was. It was home. I have given it a number, captain. It is Number One."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -55.5,
+              -8.8
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "The Marquis of Belmonte",
+            "preyShip": "Unknown to Science",
+            "reward": 46000,
+            "seconds": 1800
+          },
+          "pitch": "“The charming man is a marquis. He has told the newspapers that he has discovered a lost city, and he is taking eleven reporters to see it.” Her gloves are off. “There must not be anybody living there, you understand. It would spoil it. He has sent three gunboats ahead, to see to that before the photographs.”",
+          "letter": "The reporters did get their picture. They came down in a tree, and it was the people from the lost city who got them out of it, and gave them fish. It was in every newspaper: “Not Lost, Say Inhabitants.” The Marquis has gone back to Europe, to be discovered by his creditors. I have retired Number 512 to a drawer with some ants, who seem fond of it. I went to the Xingu for the sweeping of the square. They gave me a broom. I have a doctorate, captain, and it is the first time that I have been any use to a city."
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "giver": "A Letter in Your Own Hand",
+      "needs": {
+        "worth": 30000,
+        "crew": 2,
+        "rating": 0
+      },
+      "chapters": [
+        {
+          "port": "Punta Arenas",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -72.8,
+              -49.5
+            ],
+            "reward": 5000,
+            "seconds": 1800
+          },
+          "pitch": "The barman gives you a letter that you left with him last winter. You have never been here before. It is in your writing. “You will not believe this, and I did not either. There is a city in the mountains, between a peak of gold and a peak of glass. I have been there. So have you. Go to the long glacier, fly slowly, and look for my scarf.”",
+          "letter": "It is your scarf. You have been wondering where you left it. There is a second letter pinned inside: “Good. Now you are cross, and that helps. They told me that nobody remembers the city once they have left it, so I am writing this down on the way out. I have already forgotten what colour the gates were.”"
+        },
+        {
+          "port": "Punta Arenas",
+          "job": {
+            "kind": "courier",
+            "destination": "Buenos Aires",
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "The next page was in your own coat pocket, under a ticket. “I gave my drawings to a watchmaker in Buenos Aires, and told him to hand them only to me. Ask for the clock that is wrong. Do not tell him that you have forgotten. He worries.”",
+          "letter": "He asked how your hand was. There is nothing the matter with your hand. He gave you eleven drawings of a gate, all different, and a bill for a repair that he says you will understand in March. On the back of the last drawing you have written: “It is not the gate that changes.”"
+        },
+        {
+          "port": "Buenos Aires",
+          "job": {
+            "kind": "supply",
+            "good": "lampOil",
+            "count": 10,
+            "reward": 8000,
+            "seconds": 5400
+          },
+          "pitch": "“Bring them oil,” says the page that was folded in the clock. “They have everything else. They have a library and an orchard and a bell that you can hear in your teeth. But the lamps were burning low when I left, and an old man asked me to come back with some. I promised. I should like us to be somebody who does.”",
+          "letter": "The oil is aboard, and there is a list tied to one of the crates, in your hand. It gives nine names, and beside each there is something small. Likes to be asked about the bees. Do not play him at chess. Her son is the one who sings. You do not know any of them. You find that you would like to."
+        },
+        {
+          "port": "Punta Arenas",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -71.6,
+              -44.5
+            ],
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "“You will want to give up at about this point,” says the letter, “because I did.” There is a map, and most of it is a thumb. “Fly over the green lake when the cloud is on it. Do not look for the city. Look for the place that you keep not looking at.”",
+          "letter": "You were gone for two days, and your crew say that it was an hour. The lamp oil is not in the hold. There are nine apples in your cabin, of a kind that your cook has never seen, and somebody has beaten you at chess: there is a note of the score. Below it, in your own hand, it says: “One more. Say goodbye properly this time.”"
+        },
+        {
+          "port": "Punta Arenas",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -72,
+              -46.3
+            ],
+            "reward": 24000,
+            "seconds": 1800
+          },
+          "device": "homeNeedle",
+          "pitch": "This letter is not in your writing. It is in a very old one, with long tails. “Captain, you have been here three times, and each time you have asked to stay, and each time you have said that your crew would worry. Come once more, slowly. We should like to give you something that you will not forget. It took us some time to think of a thing like that.”",
+          "letter": "You do not remember what they said. There is a needle in your compass that was not there before, and it does not point to the north. When you are lost, it points to the way home, and your helmsman says that it has not been wrong yet. You have written on the last page: “It was worth the scarf.” On cold nights, sometimes, your whole crew hums the same tune. Nobody knows where they learned it."
+        }
+      ]
+    },
+    {
+      "id": "prince",
+      "giver": "Baroness Ottilie, Chancellor of an Island",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -29.3,
+              -20.5
+            ],
+            "reward": 5500,
+            "seconds": 1800
+          },
+          "pitch": "The Baroness has a coat of arms on her suitcase, and the paint is wet. “I serve a prince, captain. He declared himself two years ago, on an island that nobody wanted. It has turtles, land crabs, and a very good view of nothing. He has printed stamps. Now somebody has put up a flag there, and it is not ours. Would you see whose?”",
+          "letter": "British! They want it for a telegraph cable. They say that an astronomer once landed there in 1700 and rather liked it. Brazil says that it is Brazil's. His Highness has written to both of them on the good notepaper. We have eleven sheets left."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "courier",
+            "destination": "New York",
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "“His Highness lives in New York, over a bookshop, because the island has no bookshop.” She gives you a hatbox, and it is much too heavy. “This is the crown. Do not laugh at it, please. He made it himself, and he burned his thumb. He ought to have it with him when he reads the newspapers.”",
+          "letter": "The newspapers were not kind. They have drawn him as a crab. He put the crown on, read every word aloud, and then asked after your journey. I have worked for four real courts, captain, and I have never seen it done as well. He would like you to be a Knight of the Turtle, second class."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              -30.5,
+              -18.5
+            ],
+            "tier": 3,
+            "prey": "Long Tom Salvador",
+            "preyShip": "Finders Keepers",
+            "reward": 14000,
+            "seconds": 1800
+          },
+          "pitch": "“There is a treasure. I had hoped not to mention it.” She looks at the ceiling. “An old sailor's story: the gold of Lima, under a red hill, behind a landslide. Eight expeditions have dug for it. Long Tom has brought dynamite. The turtles come ashore to lay this month, and they are, after all, our only subjects.”",
+          "letter": "The beach is quiet. Six hundred turtles came up last night, and nobody blew them to pieces. Long Tom had been digging in the wrong place, and I happen to know it, because His Highness found the right one two years ago. He covered it up again. He said that people would only come."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "convoy",
+            "destination": "Lisbon",
+            "tier": 3,
+            "prey": "Counsellor Amaral",
+            "preyShip": "Prior Claim",
+            "reward": 17000,
+            "seconds": 2700
+          },
+          "pitch": "“Portugal has the oldest map, and Portugal is willing to say so.” She has put on her travelling gloves. “If their minister stands up with it, the English will have to sit down, and the island will go to Brazil. Yes, captain, to Brazil. His Highness has thought about it. He says that a prince should want what is good for the turtles.”",
+          "letter": "The map was unrolled on a table in Lisbon, and an admiral spilled his tea. There is the island, there is the date, and there is a very small drawing of a turtle. The English have asked for time to consider. The cable company has not. It is on its way there with a crew and a great deal of wire."
+        },
+        {
+          "port": "Rio de Janeiro",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -31.5,
+              -21.5
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "The Superintendent of Cables",
+            "preyShip": "Right of Way",
+            "reward": 33000,
+            "seconds": 1800
+          },
+          "pitch": "“They will run the cable up the beach and argue afterwards. Once a thing is bolted down, it belongs to whoever has the spanner.” The coat of arms on her suitcase is dry now, and somebody has added a turtle. “This will be the last act of the Principality. I should like it to be a good one.”",
+          "letter": "The island is Brazil's, and it says so on the new charts. His Highness signed it over in the bookshop, and gave the pen to the consul's little girl. The crabs have not been told. He asked me to send you the last of the stamps, which are worth nothing at all, and a deed to one red hill. I would not dig if I were you. But it is nice to know, captain, is it not? He says that it always was."
+        }
+      ]
+    },
+    {
+      "id": "hill",
+      "giver": "Inés Huamán, River Pilot",
+      "needs": {
+        "worth": 60000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              -72.4,
+              -11.8
+            ],
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "Inés Huamán has drawn two rivers on the bar in spilled beer, and there is a hand's breadth of dry wood between them. “A rubber baron wants to take a steamship from this one to that one. There is a hill in the way. He is not going to go round it. Fly over and tell me how far he has got, and who is pulling.”",
+          "letter": "Three hundred people on the ropes, you say, and men with rifles walking beside them. Some of those are my cousins. He tells the newspapers that it is a triumph of the will. I have noticed that it is never his own back that is triumphant."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "parcel",
+            "destination": "Pará",
+            "crates": 12,
+            "reward": 11000,
+            "seconds": 1800
+          },
+          "pitch": "“The ship is in pieces, and the pieces have numbers. I was the pilot, so I have the list.” She has twelve crates, and they clank. “This is the boiler. He thinks that it fell in the river. It would be a pity if it turned up on the far side of the continent. It would be a terrible pity if it turned up at my sister's, in Pará.”",
+          "letter": "My sister has the boiler in her yard, and she is keeping chickens in it. He has a ship on top of a hill with nothing inside. He has offered a reward, and he has doubled the guard. Nobody has been allowed to go home. I had hoped that he would give up. I should have known better. He has seen himself in the newspapers."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -70.5,
+              -10
+            ],
+            "model": "gunboat",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Don Evaristo Luna",
+            "preyShip": "Progress",
+            "reward": 21000,
+            "seconds": 1800
+          },
+          "pitch": "“He has sent to Iquitos for a new boiler, and he is bringing it himself, in a gunboat called the Progress. If it gets there, they will be on the ropes until the rains.” She puts down her glass very gently. “I have piloted for that man for six years. I know what he is afraid of. It is being late.”",
+          "letter": "He is late. The new boiler is in the Madre de Dios, and the river has moved over to make room. The guards were paid by the month, and it is the end of the month. They have gone, and they left the rifles leaning on a tree. My cousins have let go of the ropes."
+        },
+        {
+          "port": "Pará",
+          "job": {
+            "kind": "convoy",
+            "destination": "Callao",
+            "tier": 3,
+            "prey": "Captain Rosa Ampuero",
+            "preyShip": "Way Home",
+            "reward": 24000,
+            "seconds": 2700
+          },
+          "pitch": "Inés has come down the whole length of the river to meet you, and she has not come alone. “Forty families. He moved them a thousand miles so that they could not walk back. Captain Ampuero says that she can fly them over the mountains, if somebody will go with her. They have packed. It did not take them long.”",
+          "letter": "They are home. One old man got down, walked to where his door had been, and stood in it. Then he asked who was going to help him to build the rest. Everybody did. Don Evaristo has sent word that they owe him for the journey."
+        },
+        {
+          "port": "Callao",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              -73.5,
+              -8
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "Don Evaristo Luna",
+            "preyShip": "Manifest Destiny",
+            "reward": 50000,
+            "seconds": 1800
+          },
+          "pitch": "“He has sold his house, his other house and his opera box, and he has bought a cruiser with the money. He says that he will have the ship over the hill or burn the hill.” She has painted something on the back of your chart. It is a small steamship on a green slope, with a bird in the funnel. “I should like it to stay where it is, captain.”",
+          "letter": "He asked me, at the end, whether people would remember him. I said that they would remember the ship. She is still up there. There are orchids along the rail, and the children use the bridge for a school. When the cloud comes down over the trees in the morning, you would swear that she was floating. My sister has sent you a dozen eggs."
+        }
+      ]
+    }
+  ]
+}

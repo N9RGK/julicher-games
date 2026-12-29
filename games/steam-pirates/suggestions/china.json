@@ -1,0 +1,421 @@
+{
+  "format": 1,
+  "id": "china",
+  "title": "Tales of the Middle Kingdom",
+  "stories": [
+    {
+      "id": "clay",
+      "giver": "Miss Shen Yulan, Inspector of Tombs",
+      "needs": {
+        "worth": 90000,
+        "crew": 3,
+        "rating": 3
+      },
+      "chapters": [
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              109.3,
+              34.4
+            ],
+            "reward": 8500,
+            "seconds": 1800
+          },
+          "pitch": "Miss Shen puts a clay ear on the table. It is the size of yours. “A farmer near Xi'an dug a well and took this to a doctor, because he thought that he had hurt somebody. The First Emperor is under that hill. The old books say that he has rivers of quicksilver in there, and stars made of pearl. They do not mention ears. Fly over, please, and see who else is interested.”",
+          "letter": "Three camps, two flags and a brass band! It was to have been a secret. The farmer has dug down a little further, with a spoon, out of respect. It is a whole man, captain, and he has a moustache. Behind him there is another man, and that one has a different moustache."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "courier",
+            "destination": "Yokohama",
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "“The Emperor did not wish to die. He sent a man called Xu Fu to the islands in the east, to ask the immortals for their medicine. He took three thousand children with him, and he did not come back.” She has copied out an old poem. “They say in Japan that he landed there, and taught them to plant rice. Somebody has begun to sell the medicine. I should like to know what is in it.”",
+          "letter": "They have a grave for him at Shingu, and there are always oranges on it. They say that he was a sensible man. He knew that there was no medicine, and that three thousand children would be better off in Japan than building a tomb. The bottle came from Singapore. It says Mr Quill's Perpetual Tonic, and it is quicksilver, with sugar in it."
+        },
+        {
+          "port": "Yokohama",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              120.8,
+              38.4
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "The keeper of the grave has brought an orange for you too. “Before Xu Fu sailed, he told the Emperor about three islands that float in the bay of Bohai. He had only seen them in the distance. On warm mornings people see them still, with towers on. Fly over, and tell Miss Shen what they are made of.”",
+          "letter": "Of air! I am very pleased. You flew into the gate of a palace, and your mate put out his hand to touch it, and it was wet. The Emperor had half the world, and he spent the last of his years being cross with a cloud. I have thirty-one farmers digging with spoons now. We have found an archer. He is kneeling, and one can see the tread on his shoe."
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              111,
+              15
+            ],
+            "tier": 4,
+            "prey": "Dr Lazarus Pym",
+            "preyShip": "Repeat Prescription",
+            "reward": 22000,
+            "seconds": 1800
+          },
+          "pitch": "A nurse from the hospital has asked for the captain with the clay ear. “We have forty people with the shakes, and their teeth are loose. Every one has been drinking Quill's Tonic, at a guinea a bottle, to live for ever. There's another nine thousand bottles coming up the coast tonight with a man who calls himself a doctor. He isn't one. I am, very nearly.”",
+          "letter": "Nine thousand bottles, and she has poured them into a lead tank with her own hands. Most of the forty will be well. I went to see one of them. He told me that he was sorry to have been so foolish, but that he has a daughter of two. I have thought about the Emperor differently since then. Not very differently."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "supply",
+            "good": "lumber",
+            "count": 14,
+            "reward": 16000,
+            "seconds": 5400
+          },
+          "pitch": "“The rain is coming, and we have opened too much.” There is mud on her good shoes. “There are thousands of them, captain, in ranks, and no two have the same face. Somebody made each of these, and looked at a friend while he did it. If the trench falls in, they will be broken. I need fourteen crates of timber. I have stopped sleeping, and the farmers have stopped going home.”",
+          "letter": "The roof held. We sat under it all night, the farmers and I and the front four ranks, and listened to it rain. One of the farmers has found his own nose, on a charioteer. The family has lived there for a very long time. And there is a mark behind the ear, where nobody would look: a man's name. They signed them."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              98.2,
+              39.8
+            ],
+            "reward": 14000,
+            "seconds": 1800
+          },
+          "pitch": "“Mr Quill does not want soldiers. He wants the quicksilver under the hill, a lake of it, for the tonic, and he will dig in from below.” She unrolls a rubbing. “The old books say that there is a plan of the tomb, and that the man who drew it was sent to the end of the Wall to keep him quiet. Look for the last tower, where the Wall stops. He may have scratched something. People do.”",
+          "letter": "He did. He scratched it on the inside of the last brick: a hill, a river, and a line of writing. I had expected a warning about crossbows. It says: “There are seven hundred thousand of us. He knows the name of one.” I have shown it to the farmers. We have closed the trench at the hill, and we have gone back to the soldiers."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              111.5,
+              36
+            ],
+            "model": "battleship",
+            "guard": "cruiser",
+            "tier": 4,
+            "guards": 3,
+            "prey": "Mr Ambrose Quill",
+            "preyShip": "Perpetual Interest",
+            "reward": 68000,
+            "seconds": 1800
+          },
+          "pitch": "“He is a hundred and four, he says. He takes the tonic himself, and he shakes so much that he cannot hold a pen.” Miss Shen has put the clay ear in her breast pocket. “He has an ironclad with a drill on the front, and he means to drink the Emperor's river. If he breaks the hill open, the vapour will kill every village down the wind. I do not think that he would mind. He has stopped counting other people.”",
+          "letter": "Mr Quill died on Thursday, in a clean bed, and he was fifty-three. The nurse held his hand, since nobody else had come. We have covered the soldiers up again, all but one, with good dry earth, and planted pomegranates. They will keep. I told the governor that there was nothing there but some farmers' pots, and all the farmers swore to it. One day somebody will dig a well, and I hope that they will bring a spoon. I have written down every name that we found behind an ear. There are eighty-seven. I read them aloud in the evenings. It seemed to be somebody's turn."
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "giver": "Tokhta, Ferryman of a Lake That Left",
+      "needs": {
+        "worth": 40000,
+        "crew": 2,
+        "rating": 1
+      },
+      "chapters": [
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              90.5,
+              40.4
+            ],
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "Tokhta has carried his boat into the bar, because he does not like to leave it outside. “I am the ferryman at Lop Nor. My father was, and his father. Last spring I got up, and the lake had gone. There was salt, and some fish who were as surprised as I was. It is forty miles across, captain. Somebody must have seen it.”",
+          "letter": "Salt, and the posts of my jetty, going down to nothing. You are kind to have looked. But you say that there are other posts, further off, much older, and houses, and poplars standing in rows with no leaves. So it has done this before. Nobody told me. I should have liked to be warned."
+        },
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              80.2,
+              42.1
+            ],
+            "reward": 8500,
+            "seconds": 1800
+          },
+          "pitch": "“It is fed by a river, and the river comes from the Mountains of Heaven. My wife says that one should ask the parents.” He has mended a net while he was waiting, from habit. “Fly up there, and see if they are still sending water. If it has only been held up, I do not mind. I am often late myself.”",
+          "letter": "There is plenty of water, then, and it is coming down. It goes into the desert and it does not come out. My wife says that it reminds her of my brother. We have asked the camels. They all face to the south in the evenings, and they put out their lips."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "courier",
+            "destination": "Tashkent",
+            "reward": 9000,
+            "seconds": 1800
+          },
+          "pitch": "A schoolmaster has kept a very old book open with a teacup. “Here it is! The Han put the lake in the north. Then here, the Tang have it in the south. Everybody has said that one of them was a fool. But what if they were both right? What if it swings, captain, like a pendulum, and takes a thousand years or so to do it? Please take him this. It will not fill his nets, but it may help.”",
+          "letter": "I read it to the boat. So it has not left. It has gone to its other house. The schoolmaster has done the sum, and it will be back at my jetty in about nine hundred years. My wife says that somebody ought to be there. In the meantime we are packing. We shall go and find it in the south, and say good morning."
+        },
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              94.8,
+              40.1
+            ],
+            "reward": 10000,
+            "seconds": 1800
+          },
+          "pitch": "“The people from those old houses walked east when the water went. There is a cliff at Dunhuang with a thousand caves, and they painted everything that they had lost, so as not to forget it.” He is a little shy about it. “My wife has never seen what was there the last time. Would you look at the walls for her?”",
+          "letter": "Boats! There were boats on the wall, in the middle of the sand, and a woman washing a pot, and ducks. A priest held up the lamp for you. My wife made you tell it twice. She has started to paint on our boat. She says that it is in case. The south is full of people that we do not know, and one of them has put a gate across the river."
+        },
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              86.5,
+              39.3
+            ],
+            "tier": 3,
+            "prey": "Barge-Master Orlok",
+            "preyShip": "Metered Supply",
+            "reward": 16000,
+            "seconds": 1800
+          },
+          "pitch": "“He has a gate, and he sells the river by the bucket. The new lake is two days below him. The people there are holding up their pots to look inside them.” Tokhta has never been angry before, and he is not sure how it is done. “It is not his. It is not even mine, captain, and it used to come to my house.”",
+          "letter": "The gate is firewood, and the river went past us in the night, very politely, like somebody who is late to church. Orlok says that he was only the manager. The gate belongs to a company, and the company has a plan with a ruler laid across it. It wants the whole river, from the mountains down, in a pipe."
+        },
+        {
+          "port": "Tashkent",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              84,
+              41
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 3,
+            "guards": 3,
+            "prey": "Mr Julius Drood",
+            "preyShip": "Perfectly Straight",
+            "reward": 36000,
+            "seconds": 1800
+          },
+          "pitch": "“He came to see me. He is not a bad man. He cannot bear it that the river bends.” He turns his cap round in his hands. “He is going to blow up the banks and put it all in his pipe, and it will be tidy, and nothing will ever move again. I tried to tell him about the nine hundred years. He asked me who would be answerable.”",
+          "letter": "Mr Drood stayed with us for a week, until his arm was better. On the last day I took him out on the lake. He asked where the edge was, and I said that it depended on the day. He was quiet, and then he took off his boots and put his feet in. I am the ferryman of the new lake now. We carry the boat back every spring to the old jetty, my wife and I, and we sit in it, on the salt, and have our lunch. The schoolmaster says that we are eight hundred and ninety-nine years early. My wife says that it is better than being late."
+        }
+      ]
+    },
+    {
+      "id": "gorge",
+      "giver": "Madame Qiu, Who Calls the Rapids",
+      "needs": {
+        "worth": 50000,
+        "crew": 2,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              110.4,
+              31
+            ],
+            "reward": 7000,
+            "seconds": 1800
+          },
+          "pitch": "Madame Qiu has the smallest body and the largest voice in Shanghai. “I stand on the rock with a drum, and four hundred men pull a boat up the river on ropes. If I call it wrong, they go in. I have called for forty years. Last month somebody painted a white cross on my rock. I think that they mean to blow it up. Go and count the crosses.”",
+          "letter": "Eighty-one, from Yichang to the top. They want to make the river flat, for steamers. I am not a fool, captain. Four hundred men should not have to pull a boat. But I know that river. If you take out the rock at the Ox's Liver, it will move the rapid down on to the town. I have told them, and they asked me for my diploma."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              107.2,
+              30.2
+            ],
+            "reward": 8000,
+            "seconds": 1800
+          },
+          "pitch": "“There are coffins hanging on the cliffs in the gorge, three hundred feet up, and nobody knows how they were put there. The people who did it have gone.” She lowers her voice, and several glasses stop ringing. “We say that they hung up their pilots, so that they could go on watching the water. Fly close, captain, but be polite.”",
+          "letter": "You saw marks cut under them, in rows? So it is true. My teacher's teacher used to say that the old pilots had written the river down: every rock, and where the water goes at every height. Nobody can climb to it. You could read it off as you went past, like a tram ticket."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "courier",
+            "destination": "Hong Kong",
+            "reward": 6500,
+            "seconds": 1800
+          },
+          "pitch": "She has had the marks copied on a roll of paper as long as the bar. “There is a girl from my village in the engineers' office in Hong Kong. She sweeps the floor, and she has read every book in the room. If I show this to the engineers they will laugh. If she leaves it open on the desk, they will think that it was their idea.”",
+          "letter": "They have had an idea! They are all very excited about it. They say that eleven rocks must go, and seventy must stay, and that is just what is written under the coffins. The girl has been given a desk. The chief engineer is not pleased. He had ordered the dynamite for eighty-one, and he gets a share of the dynamite."
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              91,
+              33.3
+            ],
+            "reward": 12500,
+            "seconds": 1800
+          },
+          "pitch": "The girl from the office has ink on her nose, and a hard hat. “I've got the river from the sea to the Leaping Tiger, but the old marks begin higher up. They say, ‘Listen at the first drop.’ I can't put that in a report. It's in Tibet, captain, where the glaciers are. Would you go and see if there's anything to listen to?”",
+          "letter": "You put down on the ice, and there was one drop, and then another one. Your helmsman timed it. It is the beat that I use on the drum. I was taught it by a man who was taught it by another man, and I never asked where it came from. I had to go and sit down by the water. It was saying it too, only with more people."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              103,
+              28
+            ],
+            "model": "cruiser",
+            "guard": "cutter",
+            "tier": 3,
+            "guards": 4,
+            "prey": "Chief Engineer Rufus Blatt",
+            "preyShip": "Improved Channel",
+            "reward": 28000,
+            "seconds": 1800
+          },
+          "pitch": "“He is not waiting for the report. He has loaded all the dynamite on to a cruiser, and he will start tonight from the top.” She has slung the drum on her back. “There are twenty-six boats on the ropes in the dark, captain, and two hundred towns under them. Get in front of him. I shall go to my rock. If you hear me, turn when I tell you.”",
+          "letter": "You heard me! I called you left at the Tiger and you went left. I have never called an airship before. You are a good deal lighter than coal. Mr Blatt went right. He is alive, and he has been pulled out by four hundred men on a rope. I am told that he asked them what they were paid, and that he then went very red."
+        },
+        {
+          "port": "Shanghai",
+          "job": {
+            "kind": "convoy",
+            "destination": "Hong Kong",
+            "tier": 4,
+            "prey": "Captain Tan Suyin",
+            "preyShip": "First Drop",
+            "reward": 30000,
+            "seconds": 2700
+          },
+          "pitch": "The river is open, and there is a small steamer in the harbour with flowers on her funnel. “Four hundred men have bought a boat. They will be the crew, and it will pull them, for once.” Madame Qiu has a new coat on. “She must go down to Hong Kong for her papers. Every pirate on the coast has heard that there is a boat with everybody's savings in it.”",
+          "letter": "She has her papers. She went up through the gorge on the first day of spring, and she stopped under the coffins and blew her whistle. The engineers had put a bell on my rock, so that nobody need stand there. It is a good bell. I went to listen to it. Then all of the four hundred leaned over the rail and shouted that it was flat. So I am back on the rock, captain, at twice the pay, and the girl from the office is learning the drum. She has a dreadful voice. It will be heard in Tibet."
+        }
+      ]
+    },
+    {
+      "id": "bones",
+      "giver": "Old Fan, Apothecary",
+      "needs": {
+        "worth": 70000,
+        "crew": 3,
+        "rating": 2
+      },
+      "chapters": [
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              114.3,
+              36.1
+            ],
+            "reward": 7500,
+            "seconds": 1800
+          },
+          "pitch": "Old Fan sells dragon bones, ground up, for coughs. He has stopped grinding. “Look at this one, captain. It has writing on it, and nobody has written like that for three thousand years. I have been in this trade since I was nine. I must have ground up a library. They come from a field by Anyang. Please go and see how much is left.”",
+          "letter": "Pits all over the field, and carts going away with sacks. They scrape off the writing, because the shops like them smooth. I have closed my shop. I have been reading the one on my counter for a month, and I believe that I have it. It is a question. It says: “Will the king's toothache get better?”"
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "bounty",
+            "spot": [
+              117.5,
+              33
+            ],
+            "tier": 3,
+            "prey": "Smooth Harry Pike",
+            "preyShip": "Patent Medicine",
+            "reward": 17000,
+            "seconds": 1800
+          },
+          "pitch": "“They wrote their questions on a bone, and put it in the fire, and it cracked, and the crack was the answer. Will it rain? Is the queen going to have a girl? What did I do to upset Grandfather?” His hands are not steady. “Harry Pike has nine sacks on board, for a mill in Singapore. That is nine sacks of people asking things.”",
+          "letter": "They are all over my floor, and I walk about in my socks. The king's name was Wu Ding, and he worried about everything. He had sixty-four wives, and he asked about one of them again and again: is she well, is she safe, will she come home from the war? She was a general. I am a bachelor, captain, and I am quite caught up in it."
+        },
+        {
+          "port": "Vladivostok",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              127.6,
+              49.6
+            ],
+            "reward": 9500,
+            "seconds": 1800
+          },
+          "pitch": "A Nanai fisherman has brought a tooth to the bar, in a basket, because it does not fit in a bag. “Your old man in Hong Kong wants to know about dragons. We have some on the Black Dragon River. They come out of the bank when it floods. My grandmother talks to them. Go and see. You will want to stand well back, to get it all in.”",
+          "letter": "As long as a tram, and it had a crest! It was not writing on anything, I suppose. So there are two sorts of dragon bone. One sort is made by people, and the other sort is made by dragons. I had been selling them both for coughs. I have written to everybody who ever bought some, to say that I am sorry. Several say that their cough got better."
+        },
+        {
+          "port": "Irkutsk",
+          "job": {
+            "kind": "survey",
+            "spot": [
+              103.7,
+              44.1
+            ],
+            "reward": 11500,
+            "seconds": 1800
+          },
+          "pitch": "A camel driver with sand in his ears is asking for whoever knows the bone man. “There is a red cliff in the Gobi that burns every evening, and does not burn up. The dragons are lying there as if they had gone to bed. One of them is sitting on her eggs, captain. A storm came, and she did not get up. I thought that he ought to be told.”",
+          "letter": "I read your letter in the shop, and then I pulled down the blind. I had always been told that dragons were for luck, or rain, or emperors. Nobody told me that they had been somebody's mother. The camel driver says that there is a man at the cliff now with a steam shovel, and he is not sitting down to look."
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "supply",
+            "good": "lumber",
+            "count": 12,
+            "reward": 13000,
+            "seconds": 5400
+          },
+          "pitch": "Old Fan has sold his shop, and he has bought the field at Anyang. “All of it, with the pits. The farmers will dig for me, and they will be paid for bones with writing on them, twice as much as for smooth ones. You would be surprised how quickly everybody has learned to read.” He needs shelves, and he has drawn a great many. “Twelve crates. I am sixty-eight. I should start with the low ones.”",
+          "letter": "The shelves are up, and the bones are in order. It goes: toothache, weather, the general, more weather. Yesterday I found the last one that is about her. He asks whether she is comfortable. She had died, captain. He had buried her near the house, with all her axes, and he went on asking. I have not dared to look for the answer."
+        },
+        {
+          "port": "Hong Kong",
+          "job": {
+            "kind": "foe",
+            "spot": [
+              107,
+              42.5
+            ],
+            "model": "cruiser",
+            "guard": "gunboat",
+            "tier": 4,
+            "guards": 3,
+            "prey": "Colonel Hiram T. Gantry",
+            "preyShip": "Biggest Ever Seen",
+            "reward": 48000,
+            "seconds": 1800
+          },
+          "pitch": "“The man with the steam shovel has a circus. He has broken up two of them already, to get one good one. He wants the mother next, and the eggs for paperweights.” Old Fan has a coat on, and a small hammer, and he has clearly packed in a hurry. “I ground them up for fifty-nine years. I should like to stand in front of one, please.”",
+          "letter": "He stood in front of her for the whole of the fight. I am the camel driver: I am writing it for him, because he has something in his eye. The Colonel has gone home with a plaster cast, and he says that it will look better under the lamps. We covered her over again, and the eggs. The old man had one bone with him that had never been written on. He scratched on it, and he put it in the fire, and it cracked right across. He would not tell me what he had asked. He looked at the crack for some time, and then he laughed, and he said, “She is quite comfortable.”"
+        }
+      ]
+    }
+  ]
+}
