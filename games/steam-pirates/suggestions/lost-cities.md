@@ -29,7 +29,28 @@ What to look for:
 | Kitezh, the invisible city | Lake Svetloyar, Russia | St Petersburg, 500 |
 | Quivira and the Seven Cities | The Great Plains | Berthoud, 329 |
 
-Seven more are finished quest lines in our suggestion for the wider world: El Dorado, the City of the Caesars, Manuscript 512, Libertalia, Nan Madol, the First Emperor's search for the immortals, and a hidden valley in Tibet. They are left out here.
+## Duplicates, tagged
+
+**DUPLICATE: use the version in #53.** These were in our first list of lost cities, and are now finished quest lines. Do not build them twice.
+
+| Tag | Lost city | Repeated by, in #53 | File |
+|---|---|---|---|
+| DUPLICATE | El Dorado | Doña Clemencia Quimbay | `southamerica.json` |
+| DUPLICATE | The City of the Caesars | A Letter in Your Own Hand | `southamerica.json` |
+| DUPLICATE | The city of Manuscript 512 | Dr Benedita Rocha, Librarian | `southamerica.json` |
+| DUPLICATE | Libertalia | Madame Zafy, Speaker of Libertalia | `africa.json` |
+| DUPLICATE | Nan Madol | Limwei, Keeper of the Reef | `isles.json` |
+| DUPLICATE | Shambhala | Ani Dolma, Who Lost a Valley | `himalaya.json` |
+| DUPLICATE | Penglai, and the medicine of immortality | Miss Shen Yulan, Inspector of Tombs | `china.json` |
+
+**SIMILAR: the same place or villain, with a different story.** Both can stay, but look at them side by side.
+
+| Tag | One | The other |
+|---|---|---|
+| SIMILAR | Kitezh, below: a governor after gold | The Tsar's ninth crate, in #47 |
+| SIMILAR | The six knots, in #53: Inca gold in Peru | The Sun's Share, in #47 |
+| SIMILAR | Manuscript 512, in #53: a city in the Amazon | The drowned city in the Amazon, in #47 |
+| SIMILAR | Nan Madol, in #53: the eastern Carolines | The heirs of Bully Hayes, in #52 |
 
 ## Two to start with
 
