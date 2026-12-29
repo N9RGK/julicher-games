@@ -58,3 +58,15 @@ The people, companies and plots are invented.
 2. **Speed.** The racers fly at 66. A fully improved ironclad with a master engineer reaches 83. A `speed` field would let the president be nearly right.
 3. **A flag.** A `foe` counts as a pirate, so robbing one near a town *improves* your standing there. A `power` field would make robbing British gold cost you with Britain.
 4. **Once per event.** Event missions can be taken again while the peak lasts. That is good for farming, but may pay too much.
+
+## Balance check before release
+
+Joseph tests the game's balance with simulations. **Please put this through the same tests before it goes in.** We do not know how they work, so these are only the numbers that we would look at:
+
+- **Pay for each hour**, beside trading and ordinary missions for a captain at the same stage.
+- **Strength of the enemies**, beside the ships that captains usually have when it opens.
+- **How often a captain wins**, alone, with three escorts, and with friends.
+- **Whether it can be repeated** for easy money.
+- **Upkeep**: does a big fleet earn more than its wages, coal, shot and repairs?
+
+Look hardest at missions that can be taken again while an event lasts, and at the repeating hunt from Pará, which pays £22,000, £30,000 and £48,000. The treasure ships themselves are weak (strength 1 or 2), so the guards are the fight.
