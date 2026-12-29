@@ -67,3 +67,15 @@ They would sit between 60 and 200, flee when badly hurt, and return with a repai
 - `workApparatus` runs only for captains. If enemies could use it too, a fortress could throw lightning.
 
 Pay should rise with it: see `ransom-and-prizes.md`.
+
+## Balance check before release
+
+Joseph tests the game's balance with simulations. **Please put this through the same tests before it goes in.** We do not know how they work, so these are only the numbers that we would look at:
+
+- **Pay for each hour**, beside trading and ordinary missions for a captain at the same stage.
+- **Strength of the enemies**, beside the ships that captains usually have when it opens.
+- **How often a captain wins**, alone, with three escorts, and with friends.
+- **Whether it can be repeated** for easy money.
+- **Upkeep**: does a big fleet earn more than its wages, coal, shot and repairs?
+
+Look hardest at the two bigger flagships. Their strengths, about 1,240 and 2,370, come from a formula and not from a fight.
